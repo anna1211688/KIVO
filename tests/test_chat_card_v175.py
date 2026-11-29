@@ -3,8 +3,7 @@
 真机根因 (用户圈出四角): 回复是「直角外框 Frame + 圆角气泡 Canvas」
 两层叠放, 气泡画布背景写死页面底色, 四角露出白色缺角, 外框又是直角。
 修复: 整卡一张 Canvas (圆角底/文字/分隔线直绘, 图标行同色内嵌 Frame
-承载), bubble() 画布背景改跟随父级。功能件 (复制/朗读/赞/踩/分享/
-继续/重新生成) 必须一个不少。
+承载), bubble() 画布背景改跟随父级。功能件按用户要求调整: 复制/朗读/回复/继续/重新生成在, 点赞/点踩/分享去掉。
 """
 import ast
 import pathlib
@@ -42,14 +41,21 @@ class ChatCardTests(unittest.TestCase):
         self.assertIn('background=parent.cget("background")', seg)
 
     def test_all_chips_survive(self):
-        for name in ('chip("copy"', 'chip("speak"', 'chip("share"',
-                     'chip("up_on" if', 'chip("down_on" if', 'chip("regen"'):
+        for name in ('chip("copy"', 'chip("speak"', 'chip("reply"', 'chip("regen"'):
             self.assertIn(name, self.panel)
         self.assertIn('last_regen["lbl"] = chip("regen"', self.panel)  # 摘旧 regen 的引用还在
         self.assertIn('self.t("ai_continue", "继续")', self.panel)
 
+    def test_thumbs_and_share_removed(self):
+        # 用户要求: 点赞/点踩/分享没实际作用, 去掉; 分享的位置改「回复」
+        for gone in ('chip("share"', 'chip("up_on"', 'chip("down_on"', "_ai_fb", "do_share"):
+            self.assertNotIn(gone, self.panel)
+        self.assertIn("def do_reply(t=text):", self.panel)
+        self.assertIn("【回复: {q}】", self.panel)  # 引用头写进输入框
+        self.assertIn('"reply": _chip_icon(_draw_reply)', SOURCE)
+
     def test_card_min_width_for_chips(self):
-        self.assertIn("acts_min = 5 * 34", self.panel)  # 短回复时卡不能窄于图标行
+        self.assertIn("acts_min = 3 * 34", self.panel)  # 短回复时卡不能窄于图标行 (现 3 个常驻图标)
 
 
 if __name__ == "__main__":
