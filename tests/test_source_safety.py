@@ -1305,7 +1305,8 @@ class ClipboardWatchTests(unittest.TestCase):
         app_node = next(n for n in TREE.body if isinstance(n, ast.ClassDef) and n.name == "App")
         ns = {}
         wanted = ("_mark_self_clip", "_init_clipboard_watch", "_start_clipboard_watch",
-                  "_stop_clipboard_watch", "_toggle_clip_watch", "_clipboard_tick")
+                  "_stop_clipboard_watch", "_toggle_clip_watch", "_clipboard_tick",
+                  "_start_clip_loop", "_clip_loop_active", "_ct_auto_enabled")  # v1.7.7: tick 与复制即译自动模式共用后新增的三个方法
         for name in wanted:
             node = next(n for n in app_node.body if isinstance(n, ast.FunctionDef) and n.name == name)
             exec(ast.get_source_segment(SOURCE, node), ns)
