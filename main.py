@@ -435,7 +435,7 @@ _BTN_ICONS_B64 = {
     "star": "iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAACeUlEQVR4nNWUQUhUURSG/3PfffNmTGdMxRQ3ErhoxsVkkW0EayEEtRxo0SIiWhRCRfvnrFyVqNUqaNUiWhpEKyMS2pQtzAgXtQkRLH0zOE/fu++cFk8Tx4EZI5DO6t7Lf7/733PPucDhhxBE6LBdNBKxy/Zr71ra7nztiZfqO1d1uYVYY5pbb5jIuACAMVj1ttXPmSsKANJrXz6CcDylg+6V+/mN+CYkjYPdWQ0Mx+NfSxbafkTp1a48OfZ7UtoiU7m4lll5je+9Gr29Jha+AYrnzMEcA2i9/fkp7OarEAaHlZelydylenu2wfG1Wm4ttquEvgMQi9kypEgBcCB0F4oSAEE48okwCWBLWJi0owFRHJiJ8qPszx3WrmNXFJY/WOlU6rrSqceUzEDCDYA0ZNMDsJ1OIpCTAcSA7COQTQ9s/Jsl33+C7lMRisQ1UhGflhn9dBKJ9CsCjklYCUHK3ivjkOwmW4AVBKUL3nR+vvoxq8qNBK5obzo/z+H6kEg0RzqpIcK7UGHSSS0SzXG4PuRN5+fhiq6ukP11XCSDwkKiPDWwpAJ/HNohEARABEgEQKAdUoE/Xp4aWEJhIYEimWpM7QbJ5hiuq1jrkdiJGLJTFjlpKz6AhLUegesqZHNcC1EbPIYIizkCR2chTJQ86nDgv5Wt8jNymhMgIjAPYjFHGEPUIFgUiKSjp7+T7KYzwpHHQWW0tHzivDeZvcJRcFnM5jLs1GBHT38niASQfZz94EJcKYHwsJCaEd44XZroe4gXYBTEKj3oex76qwMQmglku0ULjTUaAKDp3reuPxN3Vtca79EcLIR2PqG9y0I73+nfQf+J5n+J39QzDLg7vrq5AAAAAElFTkSuQmCC",
     "voice": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAfElEQVR4nO2WwQrAIAxDrez/f9lddhgjnctapWLfqWBoQ4NoKUlioF1YelTLcFRPM+DFJwPsqhl91wC7ala/RgTTDHhcqzdQ/3o/RLXncFTHiiANpIG9DYiIoNoLrf+hiUaA+seJQIONhtb3BBrP9+JvfPEjCM3o/0OyBydhRVv+p1U1MAAAAABJRU5ErkJggg==",
 }  # 按钮小图标 (22px, PIL 手绘线条风: 图标+文字并排, 与常见软件一致)
-VERSION = "1.7.5"  # v1.7.5: 语音转写自动转码 (用户真机反馈: 智谱转写只收 wav/mp3 且单次 ≤30 秒, ogg 被 1214 拒) — 构建打包 ffmpeg (GyanD 7.1.1 essentials, 构建时按 sha256 验哈希再 --add-binary 入包, LICENSE 一并入包), _voice_transcribe 上传前按 _voice_limits 的服务商约束自动备文件 (_voice_prepare: 受限服务商如智谱 bigmodel.cn/z.ai → ffmpeg 转 mp3 单声道 16kHz + 28 秒切片逐段转写拼回, 中文拼接不加空格/西文加空格; 时长先 ffmpeg -i 探, wav/mp3 且 ≤30 秒原样直传; 无约束的 OpenAI 兼容服务原样直传; ffmpeg 不可用时受限格式给人话报错); 另修 F4 切语言失败 (用户真机反馈: 浮动条/结果窗切目标语言只走免费通道, Google 免费接口与 MyMemory 同时限流/不通就整段失败, 配好的 AI 通道闲置): translate_text_to 免费通道全灭时加 AI 兜底 (复用 _ai_text_translate, 受「启用AI翻译」开关约束, 关了绝不调; 已 AI 优先的文本面板/F10/F11/自检调用点传 ai_fallback=False 防重复调用); 另修 AI 对话发图不显示 (用户真机反馈: 图本有存盘并发给 AI, 但气泡只显示 🖼 占位、从不渲染): 气泡按 image_paths 画真实缩略图 (单图 240/多图 150 三列网格, 点击看大图, PhotoImage 引用挂 row 防回收, 文件已清掉退回占位), 发送即时路径补传 msg_ref; 另修 AI 回复卡四角 (用户真机圈出: 直角外框 + 圆角气泡两层叠放, 气泡四角露页面底色成白色缺角): 回复合成一张 Canvas 圆角卡 (圆角底/文字/分隔线直绘, 图标行同色内嵌 Frame 承载), bubble() 画布背景改跟随父级; 另按用户要求去掉回复卡的点赞/点踩/分享 (没实际作用), 分享改为「回复」 (引用该条回复到输入框接着追问, 新增 _draw_reply 图标)。历史: v1.7.4: 时间天气改造 (用户定版) — ①「世界时钟」改名「时间天气」 ②卡片放大 (每行 3 张、大字号, 卡片+日历区可滚动) ③可添加城市上限 15→11 (本地不算) ④新增日历 (本地月历, 可翻月/回到今天, 今天高亮, 中国法定假日标在格子里) ⑤每张卡加当地节日行 (今日节日/下一个节日; 内置 24 个国家/地区节日数据: 固定日期+规则推算 (第N个周X/复活节偏移)+2026-2027 逐年表 (农历/宗教节日, 已逐项核对公开年历), 离线可用, 目录外城市按 tzdata 国家表匹配) ⑥AI 聊天输入框可直接粘贴图片 (Ctrl+V: 截图/复制的图片直接挂附件, 资源管理器里复制的图片文件也行, 文字粘贴不受影响, 走选图同一条管线含 9 张上限) ⑦检查更新改走网页直连 (用户反馈总是失败: 旧顺序先打 api.github.com, 它在不少网络下连不上; 改为先探 github.com/releases/latest 跳转拿版号, 安装包/.sig 地址按发布命名规则直拼 —— 已对真实仓库验证资产存在, 安装时仍有签名+哈希双重验证兜底; API 降为兜底, 另加跟随跳转看落点的第二探法) ⑧AI 助手新增「项目」 (仿 ChatGPT/豆包, 用户拍板): 侧边栏项目区 (列表/搜索外新建/置顶), 对话可归入项目 (右键移动到项目, 项目内新建直接归属), 项目页「聊天/数据源」双页签, 项目指令作为系统提示注入项目内所有对话, 数据源挂本地文件/文本/文件夹 (发消息时作背景资料注入, 总长封顶), 记忆模式二选一 (默认记忆/仅限项目记忆=不注入全局长期记忆), 删项目连其对话一起删 (带确认, GPT 原样); 存 ai_projects.json 并进备份清单; 测试 267 项。历史: v1.7.3 (未单独发布, 内容并入本版): 无水印下载增强 + F4 浮动条译文框高度修复 (真机反馈) — ①小红书改走内置直连解析 (手机 UA 拉 H5 页 __INITIAL_STATE__, 免登录拿图/视频, 短链与 rednote 域名同样路由, yt-dlp 降为兜底) ②新增「导入登录文件」: cookies.txt 导入后合并存数据目录 dl_cookies.txt, 下载时以 cookiefile 优先于 Chrome 登录状态 (绕开新版 Chrome App-Bound 加密导致 yt-dlp 解不开 cookie 的坑, 浏览器也不用关) ③报错按签名人话化 (DPAPI 解密失败/无格式/需登录/不支持分别给可执行提示 + 附原始报错) ④F4 浮动条译文框改按 Tk 真实折行定高 (旧版字符宽度估行数×固定 24px 行高, 中文最后一行被切; 结果窗 v1.7.1 已修, 浮动条漏网, 本版补齐; count 返回元组的 Python 版本也兼容) ⑤移除「项目」工作台 (用户定版不用: 侧边栏入口/面板/数据层/图标一并删除; 已有 projects.json 数据文件保留在数据目录不删); 测试 232 项。历史: v1.7.2: 修页面切换叠屏 (真机反馈) — AI 助手/剪贴板/汇率/开发者工具/图片批量五个视图入口的隐藏清单漏了后加的面板 (项目/语音等), 切走后旧面板赖着不走、页面叠罗汉; 全部 _show_* 入口收敛到共用 _forget_main_panels + 面板全集 _MAIN_PANELS, 新增 test_panel_switch 回归守卫 (AST 静态检查每个入口都藏全); 测试 224 项。历史: v1.7.1: 修复截图翻译结果窗中文译文显示不完整 — 译文框改用 Tk 真实折行(displaylines)定高度, 不再依赖手算行数(中文/字体度量偏差会把最后一行挤出框); 译文框改浅灰底 UI_SOFT 与原文白底区分, 高度随内容贴合、不再强制与原文框等高; 测试 221 项。历史: v1.7.0: 新增语音翻译工作台 — 左侧导航独立项, 选音频文件(OGG/Opus、M4A/AAC、MP3、WAV、WEBM、FLAC 等, ≤25MB)后走 OpenAI 兼容 /audio/transcriptions 云端转写(标准库手写 multipart, 转写模型可改, 复用现有服务商 Key, 新增 RouteVoice 分工), 再用现有 AI 通道译成目标语言, 原文/译文双卡片展示并支持复制与 Windows TTS 朗读; 测试 216 项。历史: v1.6.3: AI 助手七项优化 — ①token 预算上下文裁剪+早期对话自动摘要 ②长期记忆按相关性注入 TopN ③429 按 Retry-After 自动退避重试 ④提示词库/角色预设(本地 ai_prompts.json, 按会话持久化) ⑤图片统一压到长边 1568/JPEG q85+data URL 缓存+一轮多图 ⑥流式中断后断点续写 ⑦跨对话搜索+首轮自动标题; 测试 197 项。历史: v1.6.2: 九个新功能 — ①全局快捷面板(F12, 搜索记录/常用语/安全算术, 回车即粘贴) ②划词 AI(Ctrl+Alt+A, 光标浮窗: 翻译/润色/总结/解释/换语气, 自动还原剪贴板) ③截图贴图增强(取色器历史色板 HEX/RGB/HSL+屏幕取色、屏幕标尺、二维码生成) ④开发者工具箱(时间戳/JSON/正则/Base64/单位换算, 纯标准库) ⑤深色模式(31 个深色令牌, 重启生效) ⑥番茄钟(25/5, 时长可配) ⑦窗口管理(置顶/半透明/分屏/居中) ⑧更新镜像通道(GitHub 兼容反代, 镜像优先) ⑨图片批量处理(缩放/格式/质量/水印, 后台线程); 测试 170 项。历史: v1.4.22: ①去掉内置浏览器整套 (Jane 真机定版不好用: 面板/书签/历史/菜单/pywebview 子进程全删, 工具栏回 8 按钮, 自检减为六项, 打包去 pywebview) ②世界时间加「刷新」(绕过天气 15 分钟节流立即重拉) ③文本翻译框自适应高度 (默认 8 行, 随内容长高至 24 行封顶, 按钮行跟随) ④系统设置/软件自检/历史截图/城市选择全部改为主窗口内面板 (Jane 定版「能收的都收」, 不再弹独立窗口, 重复开窗问题从结构上消除) ⑤启动时清理浏览器残留文件 (bookmarks/browser_history/browser_profile) ⑥工具栏改一行 8 按钮 ⑦截图翻译学有道: F4 出无边框浮动条 (原文区透明盖选区透出真实截图对照/译文框在选区下方、不够翻上方/大小随内容/源语言可选/条内复制原文·译文·AI 智能回复), 完整结果窗保留给无选区入口; v1.4.23: ①修真 bug: 配置解析关 % 插值 (分隔符/路径/接口地址带 % 不再抛错) ②备份导入加固 (JSON 先验货后落盘, 坏备份整包拒绝) + 备份说明去掉书签残留文案 ③英文模式运行时漏网文案两批全清 (汇率/托盘/取色器/下载提示/识别结果窗/AI 气泡与接口报错/测试连接结果/计算器/截图浮层, 三个翻译助手改实例方法并本地化报错) ④F4 纯数字/符号截图提示「没有可翻译的文字」不再误报失败 ⑤删死代码, 新增边缘测试套件; v1.4.24: 修 AI 聊天真机 400 (Jane 实测): 智谱 glm-4v-flash 的 max_tokens 上限 1024, 聊天面板传 2048 被拒 (code 1210); 已在 _ai_chat_messages 对智谱统一钳制 [1,1024], 别家不受影响, test_edge 扩至 17 项含此用例; v1.4.25: ①F4 截图翻译合并引擎 (Jane 定案): 配了 AI Key 先 AI 看图翻译 (一次读图+翻译, 尝试上限 20 秒), AI 失效/没配 Key 立刻回退 OCR 通道 ②F4 提速: 免费翻译通道黏性 (通的通道 120 秒内优先)、Google 超时 12→8 秒、MyMemory 12→10 秒、逐行兜底改并发 ③文本翻译源语言改下拉可选 (自动检测+13 种, 改选即重译并真传引擎) ④文本翻译接 AI 通道 + 「启用AI翻译」勾选 (默认开: 勾上才优先 AI、失效回退在线; 不勾绝不调 AI; 选择落盘 TTUseAI) ⑤_ai_chat_image/_ai_chat_messages 加 timeout 参数 (默认 90 不变); v1.4.26: ①F4 修 AI 回复把提示词的「第一部分/第二部分」标签回声进正文 (改提示词措辞+解析层剥标签兜底) ②全部勾选/单选改圆点指示 (选中绿点/未选空心圈, PIL 生成 Dot.indicator, 含经典 tk 城市勾选) ③工具栏 8 按钮统一样式 (AI 功能去掉蓝色描边款) ④F4 第二轮提速: OCR 与 AI 并行 (回退零等待, Jane 定案保持并行)、OCR 引擎启动预热、「翻译中…」占位浮签 ⑤马赛克/模糊加强: 强度随区域自适应 (旧版几乎无效), F1 编辑器预览改真效果 ⑥全面审查修复 18 项: 多显示器坐标校正、长截图/F4 后台线程兜底、备份验 Config.ini+导出原子写、迷你窗脏值兜底、天气失败负缓存改 60 秒、画廊/预览句柄泄漏、计算器英文错误态、AI 空白返回、强力粘贴验返回值、GlobalLock 判空、WinOCR 逐行容错、import_txt 支持 UTF-16、复制反馈存活守卫、配置双编码全新 parser、分隔符脏值校验; 两 ini 438 键同集 (新增 long_fail); v1.4.27: 功能与 1.4.26 相同, 首次提供安装版 (Inno Setup: 按用户安装/原地升级/开始菜单与桌面快捷方式/设置里可卸载; 发布页同时附 KIVO.exe 单文件版与 KIVO-Setup 安装包, Jane 2026-11-25 定案); v1.4.28: ①修任务栏恢复闪黑 (列表补刷推迟到窗口画出后, 不再同步重建堵第一帧) ②截图/贴图设置并入系统设置 (截图翻译目标语言/对照翻译/延时秒数/UI 检测, 与主窗口共用同一变量两处同步) ③F4 浮动条重做: 原文框全透明只留 1px 细边、与选区等大, 译文框独立白卡与原文框像素等宽左对齐, 功能条独立成条保持自然宽度 ④F4 截图翻译不使用 UI 检测 (纯自由框选, F1 等不受影响) ⑤UI 检测三招: 悬停常驻 UIA 桥实时查元素、假框过滤 (占整窗 85% 以上的容器矩形不要)、拖拽边缘 8px 磁吸 ⑥AI 分工: AI 聊天/看图翻译/标注栏 AI/智能回复/文本翻译五路可各选一家 (缺省跟随当前服务, 指定的那家没 Key 自动回退当前服务), 预设扩到 14 家 (新增 OpenAI/Gemini/Claude/DeepSeek/Kimi/火山豆包/腾讯混元/百度千帆/Grok/Ollama 本地自建), 修 _ai_cfg 镜像串扰真 bug (读别家配置会串到当前服务的 key/地址/模型, 分工会把请求发错地方) ⑦第五轮审查优化: UIA 桥读行加 2.5 秒超时杀桥 (防挂起应用堵死检测)、历史截图画廊缩略图分批渲染 (打开不冻结)、备份导入单文件 64MB 上限、记录/常用语落盘改紧凑 JSON (文件小三成读写更快); v1.4.29: ①品牌升级为 KIVO 启沃 (新 Logo/配色/功能改名/启动页/关于 KIVO) ②左侧边栏导航 (Jane 定序: AI 助手第一/翻译中心第二, 世界时钟与货币汇率分开) ③Dots.ai 第 15 家预设 + 深度思考开关 (实测: 正文被思考吃空时自动关思考重试一次) ④AI 聊天 GPT/豆包式改造 (+菜单附件/建议行/最近对话置顶重命名删除/圆角弹窗/气泡内豆包式图标行含朗读) ⑤迷你翻译 F10 + 复制即译 F11 (独立开关与热键, 跟随文本翻译的 AI 开关, 复制即译只按热键触发不监听剪贴板) ⑥约时间换算 (含单语复制模式)/对方作息提示/复制双语 ⑦计算器放大居中+计算历史/汇率 30 币种国旗/世界时钟天气图标+温馨提醒+分享 ⑧全局圆角 (主窗口外框直角除外)+KIVO 配色+弹窗美化, 标注默认矩形 ⑨设置内检查更新+一键更新 (下载字节数检/MZ 验头/SHA256+RSA 签名双重验证, 无 .sig 的版本拒装) ⑩第六轮深度审查: 边栏最小高度 600 防裁设置项 v1.4.30: 千问审查整改 — OCR 引擎锁竞态 (锁改为类定义时建好)、F7 消费模式只在粘成功时删记录、F4 碎片合并框并集底边、下载链接剥尾标点、恢复 _ini_scalar/_http_base 护栏、save_config/save_phrases 落盘失败记 crash.log。 v1.5.0: AI 助手全面升级 — 模型中心 (多服务商多模型档案/任务级选模型/连接测试/同服务商故障切换)、聊天流式输出与停止生成、图片上下文与图片备份、长期记忆、PDF/Word/Excel 附件解析、附件与历史读取上限、深色边栏与品牌蓝统一、备份事务回滚、热键冲突提示、AI 报错脱敏加固。
+VERSION = "1.7.6"  # v1.7.6: 无水印下载解析画廊 (用户要求: 解析成功后把每个文件列成缩略图卡展示在下方, 每张图下有单独下载键, 可勾选后一键批量下载; 单文件抓取与整条下载共用 dl_fetch_file, 保存目录规则与「开始下载」一致 (含每次询问); yt-dlp 平台解析出的单个视频同样入画廊, 其下载键走原整条流程)。历史: v1.7.5: 语音转写自动转码 (用户真机反馈: 智谱转写只收 wav/mp3 且单次 ≤30 秒, ogg 被 1214 拒) — 构建打包 ffmpeg (GyanD 7.1.1 essentials, 构建时按 sha256 验哈希再 --add-binary 入包, LICENSE 一并入包), _voice_transcribe 上传前按 _voice_limits 的服务商约束自动备文件 (_voice_prepare: 受限服务商如智谱 bigmodel.cn/z.ai → ffmpeg 转 mp3 单声道 16kHz + 28 秒切片逐段转写拼回, 中文拼接不加空格/西文加空格; 时长先 ffmpeg -i 探, wav/mp3 且 ≤30 秒原样直传; 无约束的 OpenAI 兼容服务原样直传; ffmpeg 不可用时受限格式给人话报错); 另修 F4 切语言失败 (用户真机反馈: 浮动条/结果窗切目标语言只走免费通道, Google 免费接口与 MyMemory 同时限流/不通就整段失败, 配好的 AI 通道闲置): translate_text_to 免费通道全灭时加 AI 兜底 (复用 _ai_text_translate, 受「启用AI翻译」开关约束, 关了绝不调; 已 AI 优先的文本面板/F10/F11/自检调用点传 ai_fallback=False 防重复调用); 另修 AI 对话发图不显示 (用户真机反馈: 图本有存盘并发给 AI, 但气泡只显示 🖼 占位、从不渲染): 气泡按 image_paths 画真实缩略图 (单图 240/多图 150 三列网格, 点击看大图, PhotoImage 引用挂 row 防回收, 文件已清掉退回占位), 发送即时路径补传 msg_ref; 另修 AI 回复卡四角 (用户真机圈出: 直角外框 + 圆角气泡两层叠放, 气泡四角露页面底色成白色缺角): 回复合成一张 Canvas 圆角卡 (圆角底/文字/分隔线直绘, 图标行同色内嵌 Frame 承载), bubble() 画布背景改跟随父级; 另按用户要求去掉回复卡的点赞/点踩/分享 (没实际作用), 分享改为「回复」 (引用该条回复到输入框接着追问, 新增 _draw_reply 图标)。历史: v1.7.4: 时间天气改造 (用户定版) — ①「世界时钟」改名「时间天气」 ②卡片放大 (每行 3 张、大字号, 卡片+日历区可滚动) ③可添加城市上限 15→11 (本地不算) ④新增日历 (本地月历, 可翻月/回到今天, 今天高亮, 中国法定假日标在格子里) ⑤每张卡加当地节日行 (今日节日/下一个节日; 内置 24 个国家/地区节日数据: 固定日期+规则推算 (第N个周X/复活节偏移)+2026-2027 逐年表 (农历/宗教节日, 已逐项核对公开年历), 离线可用, 目录外城市按 tzdata 国家表匹配) ⑥AI 聊天输入框可直接粘贴图片 (Ctrl+V: 截图/复制的图片直接挂附件, 资源管理器里复制的图片文件也行, 文字粘贴不受影响, 走选图同一条管线含 9 张上限) ⑦检查更新改走网页直连 (用户反馈总是失败: 旧顺序先打 api.github.com, 它在不少网络下连不上; 改为先探 github.com/releases/latest 跳转拿版号, 安装包/.sig 地址按发布命名规则直拼 —— 已对真实仓库验证资产存在, 安装时仍有签名+哈希双重验证兜底; API 降为兜底, 另加跟随跳转看落点的第二探法) ⑧AI 助手新增「项目」 (仿 ChatGPT/豆包, 用户拍板): 侧边栏项目区 (列表/搜索外新建/置顶), 对话可归入项目 (右键移动到项目, 项目内新建直接归属), 项目页「聊天/数据源」双页签, 项目指令作为系统提示注入项目内所有对话, 数据源挂本地文件/文本/文件夹 (发消息时作背景资料注入, 总长封顶), 记忆模式二选一 (默认记忆/仅限项目记忆=不注入全局长期记忆), 删项目连其对话一起删 (带确认, GPT 原样); 存 ai_projects.json 并进备份清单; 测试 267 项。历史: v1.7.3 (未单独发布, 内容并入本版): 无水印下载增强 + F4 浮动条译文框高度修复 (真机反馈) — ①小红书改走内置直连解析 (手机 UA 拉 H5 页 __INITIAL_STATE__, 免登录拿图/视频, 短链与 rednote 域名同样路由, yt-dlp 降为兜底) ②新增「导入登录文件」: cookies.txt 导入后合并存数据目录 dl_cookies.txt, 下载时以 cookiefile 优先于 Chrome 登录状态 (绕开新版 Chrome App-Bound 加密导致 yt-dlp 解不开 cookie 的坑, 浏览器也不用关) ③报错按签名人话化 (DPAPI 解密失败/无格式/需登录/不支持分别给可执行提示 + 附原始报错) ④F4 浮动条译文框改按 Tk 真实折行定高 (旧版字符宽度估行数×固定 24px 行高, 中文最后一行被切; 结果窗 v1.7.1 已修, 浮动条漏网, 本版补齐; count 返回元组的 Python 版本也兼容) ⑤移除「项目」工作台 (用户定版不用: 侧边栏入口/面板/数据层/图标一并删除; 已有 projects.json 数据文件保留在数据目录不删); 测试 232 项。历史: v1.7.2: 修页面切换叠屏 (真机反馈) — AI 助手/剪贴板/汇率/开发者工具/图片批量五个视图入口的隐藏清单漏了后加的面板 (项目/语音等), 切走后旧面板赖着不走、页面叠罗汉; 全部 _show_* 入口收敛到共用 _forget_main_panels + 面板全集 _MAIN_PANELS, 新增 test_panel_switch 回归守卫 (AST 静态检查每个入口都藏全); 测试 224 项。历史: v1.7.1: 修复截图翻译结果窗中文译文显示不完整 — 译文框改用 Tk 真实折行(displaylines)定高度, 不再依赖手算行数(中文/字体度量偏差会把最后一行挤出框); 译文框改浅灰底 UI_SOFT 与原文白底区分, 高度随内容贴合、不再强制与原文框等高; 测试 221 项。历史: v1.7.0: 新增语音翻译工作台 — 左侧导航独立项, 选音频文件(OGG/Opus、M4A/AAC、MP3、WAV、WEBM、FLAC 等, ≤25MB)后走 OpenAI 兼容 /audio/transcriptions 云端转写(标准库手写 multipart, 转写模型可改, 复用现有服务商 Key, 新增 RouteVoice 分工), 再用现有 AI 通道译成目标语言, 原文/译文双卡片展示并支持复制与 Windows TTS 朗读; 测试 216 项。历史: v1.6.3: AI 助手七项优化 — ①token 预算上下文裁剪+早期对话自动摘要 ②长期记忆按相关性注入 TopN ③429 按 Retry-After 自动退避重试 ④提示词库/角色预设(本地 ai_prompts.json, 按会话持久化) ⑤图片统一压到长边 1568/JPEG q85+data URL 缓存+一轮多图 ⑥流式中断后断点续写 ⑦跨对话搜索+首轮自动标题; 测试 197 项。历史: v1.6.2: 九个新功能 — ①全局快捷面板(F12, 搜索记录/常用语/安全算术, 回车即粘贴) ②划词 AI(Ctrl+Alt+A, 光标浮窗: 翻译/润色/总结/解释/换语气, 自动还原剪贴板) ③截图贴图增强(取色器历史色板 HEX/RGB/HSL+屏幕取色、屏幕标尺、二维码生成) ④开发者工具箱(时间戳/JSON/正则/Base64/单位换算, 纯标准库) ⑤深色模式(31 个深色令牌, 重启生效) ⑥番茄钟(25/5, 时长可配) ⑦窗口管理(置顶/半透明/分屏/居中) ⑧更新镜像通道(GitHub 兼容反代, 镜像优先) ⑨图片批量处理(缩放/格式/质量/水印, 后台线程); 测试 170 项。历史: v1.4.22: ①去掉内置浏览器整套 (Jane 真机定版不好用: 面板/书签/历史/菜单/pywebview 子进程全删, 工具栏回 8 按钮, 自检减为六项, 打包去 pywebview) ②世界时间加「刷新」(绕过天气 15 分钟节流立即重拉) ③文本翻译框自适应高度 (默认 8 行, 随内容长高至 24 行封顶, 按钮行跟随) ④系统设置/软件自检/历史截图/城市选择全部改为主窗口内面板 (Jane 定版「能收的都收」, 不再弹独立窗口, 重复开窗问题从结构上消除) ⑤启动时清理浏览器残留文件 (bookmarks/browser_history/browser_profile) ⑥工具栏改一行 8 按钮 ⑦截图翻译学有道: F4 出无边框浮动条 (原文区透明盖选区透出真实截图对照/译文框在选区下方、不够翻上方/大小随内容/源语言可选/条内复制原文·译文·AI 智能回复), 完整结果窗保留给无选区入口; v1.4.23: ①修真 bug: 配置解析关 % 插值 (分隔符/路径/接口地址带 % 不再抛错) ②备份导入加固 (JSON 先验货后落盘, 坏备份整包拒绝) + 备份说明去掉书签残留文案 ③英文模式运行时漏网文案两批全清 (汇率/托盘/取色器/下载提示/识别结果窗/AI 气泡与接口报错/测试连接结果/计算器/截图浮层, 三个翻译助手改实例方法并本地化报错) ④F4 纯数字/符号截图提示「没有可翻译的文字」不再误报失败 ⑤删死代码, 新增边缘测试套件; v1.4.24: 修 AI 聊天真机 400 (Jane 实测): 智谱 glm-4v-flash 的 max_tokens 上限 1024, 聊天面板传 2048 被拒 (code 1210); 已在 _ai_chat_messages 对智谱统一钳制 [1,1024], 别家不受影响, test_edge 扩至 17 项含此用例; v1.4.25: ①F4 截图翻译合并引擎 (Jane 定案): 配了 AI Key 先 AI 看图翻译 (一次读图+翻译, 尝试上限 20 秒), AI 失效/没配 Key 立刻回退 OCR 通道 ②F4 提速: 免费翻译通道黏性 (通的通道 120 秒内优先)、Google 超时 12→8 秒、MyMemory 12→10 秒、逐行兜底改并发 ③文本翻译源语言改下拉可选 (自动检测+13 种, 改选即重译并真传引擎) ④文本翻译接 AI 通道 + 「启用AI翻译」勾选 (默认开: 勾上才优先 AI、失效回退在线; 不勾绝不调 AI; 选择落盘 TTUseAI) ⑤_ai_chat_image/_ai_chat_messages 加 timeout 参数 (默认 90 不变); v1.4.26: ①F4 修 AI 回复把提示词的「第一部分/第二部分」标签回声进正文 (改提示词措辞+解析层剥标签兜底) ②全部勾选/单选改圆点指示 (选中绿点/未选空心圈, PIL 生成 Dot.indicator, 含经典 tk 城市勾选) ③工具栏 8 按钮统一样式 (AI 功能去掉蓝色描边款) ④F4 第二轮提速: OCR 与 AI 并行 (回退零等待, Jane 定案保持并行)、OCR 引擎启动预热、「翻译中…」占位浮签 ⑤马赛克/模糊加强: 强度随区域自适应 (旧版几乎无效), F1 编辑器预览改真效果 ⑥全面审查修复 18 项: 多显示器坐标校正、长截图/F4 后台线程兜底、备份验 Config.ini+导出原子写、迷你窗脏值兜底、天气失败负缓存改 60 秒、画廊/预览句柄泄漏、计算器英文错误态、AI 空白返回、强力粘贴验返回值、GlobalLock 判空、WinOCR 逐行容错、import_txt 支持 UTF-16、复制反馈存活守卫、配置双编码全新 parser、分隔符脏值校验; 两 ini 438 键同集 (新增 long_fail); v1.4.27: 功能与 1.4.26 相同, 首次提供安装版 (Inno Setup: 按用户安装/原地升级/开始菜单与桌面快捷方式/设置里可卸载; 发布页同时附 KIVO.exe 单文件版与 KIVO-Setup 安装包, Jane 2026-11-25 定案); v1.4.28: ①修任务栏恢复闪黑 (列表补刷推迟到窗口画出后, 不再同步重建堵第一帧) ②截图/贴图设置并入系统设置 (截图翻译目标语言/对照翻译/延时秒数/UI 检测, 与主窗口共用同一变量两处同步) ③F4 浮动条重做: 原文框全透明只留 1px 细边、与选区等大, 译文框独立白卡与原文框像素等宽左对齐, 功能条独立成条保持自然宽度 ④F4 截图翻译不使用 UI 检测 (纯自由框选, F1 等不受影响) ⑤UI 检测三招: 悬停常驻 UIA 桥实时查元素、假框过滤 (占整窗 85% 以上的容器矩形不要)、拖拽边缘 8px 磁吸 ⑥AI 分工: AI 聊天/看图翻译/标注栏 AI/智能回复/文本翻译五路可各选一家 (缺省跟随当前服务, 指定的那家没 Key 自动回退当前服务), 预设扩到 14 家 (新增 OpenAI/Gemini/Claude/DeepSeek/Kimi/火山豆包/腾讯混元/百度千帆/Grok/Ollama 本地自建), 修 _ai_cfg 镜像串扰真 bug (读别家配置会串到当前服务的 key/地址/模型, 分工会把请求发错地方) ⑦第五轮审查优化: UIA 桥读行加 2.5 秒超时杀桥 (防挂起应用堵死检测)、历史截图画廊缩略图分批渲染 (打开不冻结)、备份导入单文件 64MB 上限、记录/常用语落盘改紧凑 JSON (文件小三成读写更快); v1.4.29: ①品牌升级为 KIVO 启沃 (新 Logo/配色/功能改名/启动页/关于 KIVO) ②左侧边栏导航 (Jane 定序: AI 助手第一/翻译中心第二, 世界时钟与货币汇率分开) ③Dots.ai 第 15 家预设 + 深度思考开关 (实测: 正文被思考吃空时自动关思考重试一次) ④AI 聊天 GPT/豆包式改造 (+菜单附件/建议行/最近对话置顶重命名删除/圆角弹窗/气泡内豆包式图标行含朗读) ⑤迷你翻译 F10 + 复制即译 F11 (独立开关与热键, 跟随文本翻译的 AI 开关, 复制即译只按热键触发不监听剪贴板) ⑥约时间换算 (含单语复制模式)/对方作息提示/复制双语 ⑦计算器放大居中+计算历史/汇率 30 币种国旗/世界时钟天气图标+温馨提醒+分享 ⑧全局圆角 (主窗口外框直角除外)+KIVO 配色+弹窗美化, 标注默认矩形 ⑨设置内检查更新+一键更新 (下载字节数检/MZ 验头/SHA256+RSA 签名双重验证, 无 .sig 的版本拒装) ⑩第六轮深度审查: 边栏最小高度 600 防裁设置项 v1.4.30: 千问审查整改 — OCR 引擎锁竞态 (锁改为类定义时建好)、F7 消费模式只在粘成功时删记录、F4 碎片合并框并集底边、下载链接剥尾标点、恢复 _ini_scalar/_http_base 护栏、save_config/save_phrases 落盘失败记 crash.log。 v1.5.0: AI 助手全面升级 — 模型中心 (多服务商多模型档案/任务级选模型/连接测试/同服务商故障切换)、聊天流式输出与停止生成、图片上下文与图片备份、长期记忆、PDF/Word/Excel 附件解析、附件与历史读取上限、深色边栏与品牌蓝统一、备份事务回滚、热键冲突提示、AI 报错脱敏加固。
 # v1.4.20: 瘦身版, 功能零变化 — 打包侧剔除未用组件 (cv2 视频插件/级联数据、numpy 测试集、onnxruntime 的 transformers/tools/quantization/datasets/backend), 已模拟验证删除后 OCR 中英文识别正常
 # v1.4.19: ①AI 面板侧边栏去掉「AI 功能」快捷入口组 (功能本体全保留) ②修复 v1.4.18 的 F4 截图翻译主流程 (_translate_lines 误标 @staticmethod 致后台线程静默失败) ③记录上限改硬线 (全锁定时不再突破 2000) ④截图翻译目标语言扩到 13 种 ⑤内嵌微型浏览器 (WebView2 子进程收编: 谷歌翻译主页/书签栏前 8+书签管理/浏览历史/清除数据/页面缩放/下载说明) ⑥文本翻译面板 (打字停笔 350ms 自动翻译, 无缓存每次实时译) + 工具栏按序重排为两行并配线条图标 ⑦品牌头重排 (系统设置移左上挨着 KIVO, 副标题「多功能工作台」居中, 右上留空) + 软件图标换 Jane 的樱花小女孩原图 ⑧窗口最小高度解锁 (最大化/缩放恢复正常) ⑨全界面双语化补齐 (约 330 条文案入语言文件, 英文模式复检残留中文 0 条) + 第八轮深查 (线程/网络/浏览器生命周期/热键英文保存往返全过)
 # v1.4.18: ①截图翻译修复 (OCR 碎片合并+整段翻译, 结果窗改纯文本) ②翻译结果窗内嵌 AI 智能回复 ③AI/热键/翻译设置全并入系统设置 ④AI 功能改内嵌面板+豆包式侧边栏+最近对话存档 (圆角气泡) ⑤主窗口简约重设计 (方角) ⑥货币汇率 ⑦计算器 ⑧常用语库面板化+序号 ⑨世界时间 (全球城市自选+当地天气) ⑩无水印下载 (FB/IG/小红书等, 保存位置可每次询问或固定) ⑪历史截图保存设置 (张数/不保存, 含 GIF) ⑫移除网络搜索 ⑬三轮深查整改: AI 回复防串话/时钟计时链/天气失败重试/设置窗滚轮隔离/下载实际文件名/汇率过期刷新/AI 回复增量渲染 (320ms→24ms)/单实例保护/单对话存档封顶 200 条
@@ -9268,7 +9268,43 @@ try {
         bar.pack(fill="x", padx=12, pady=(6, 0))
         st_var = tk.StringVar(value=self.t("dl_hint", "把在 App 里复制的分享链接粘贴进来 (整段分享文案也行, 会自动提取链接), 点「开始下载」。"))
         tk.Label(card, textvariable=st_var, font=self._ui_font(9), background=W, foreground=self.UI_MUTED, wraplength=720, justify="left").pack(anchor="w", padx=12, pady=(2, 2))
-        tree = ttk.Treeview(card, columns=("title", "site", "file"), show="headings", selectmode="browse", height=6)
+        # 解析结果画廊 (v1.7.6, 用户要求): 解析成功后把每个文件列成缩略图卡 — 每张图下有单独下载键,
+        # 也可勾选后一键批量下载; 下面原来的列表保留作下载记录 (高度让位给画廊)。
+        gallery = {"items": [], "cards": [], "photos": [], "cols": None, "title": "", "site": ""}
+        gal_bar = ttk.Frame(card, style="Card.TFrame"); gal_bar.pack(fill="x", padx=12, pady=(4, 0))
+        gal_all_var = tk.BooleanVar(value=True)
+        gal_all_ck = ttk.Checkbutton(gal_bar, text=self.t("dl_sel_all", "全选"), variable=gal_all_var, style="Card.TCheckbutton")
+        gal_all_ck.pack(side="left")
+        gal_batch_btn = ttk.Button(gal_bar, text=self.t("dl_batch", "批量下载选中"), style="Outline.TButton")
+        gal_batch_btn.pack(side="left", padx=(8, 0))
+        gal_hint = tk.Label(gal_bar, text="", font=self._ui_font(8), background=W, foreground=self.UI_MUTED)
+        gal_hint.pack(side="left", padx=(8, 0))
+        gal_wrap = tk.Frame(card, background=W); gal_wrap.pack(fill="both", expand=True, padx=12, pady=(4, 4))
+        gal_cv = tk.Canvas(gal_wrap, background=W, highlightthickness=0)
+        gal_sb = ttk.Scrollbar(gal_wrap, orient="vertical", command=gal_cv.yview)
+        gal_cv.configure(yscrollcommand=gal_sb.set)
+        gal_sb.pack(side="right", fill="y"); gal_cv.pack(side="left", fill="both", expand=True)
+        gal_inner = tk.Frame(gal_cv, background=W)
+        gal_win = gal_cv.create_window((0, 0), window=gal_inner, anchor="nw")
+        def _gal_regrid():
+            cards = gallery["cards"]
+            if not cards: return
+            w = gal_cv.winfo_width()
+            cols = max(1, (w - 4) // 176) if w > 10 else 3
+            if gallery["cols"] == cols: return
+            gallery["cols"] = cols
+            for i, c in enumerate(cards):
+                c.grid(row=i // cols, column=i % cols, padx=4, pady=4, sticky="nw")
+        def _gal_cfg(_e=None):
+            gal_cv.configure(scrollregion=gal_cv.bbox("all"))
+            w = gal_cv.winfo_width()
+            if w > 10: gal_cv.itemconfigure(gal_win, width=w)
+            _gal_regrid()
+        gal_inner.bind("<Configure>", _gal_cfg)
+        gal_cv.bind("<Configure>", _gal_cfg)
+        gal_cv.bind("<Enter>", lambda e: self.bind_all("<MouseWheel>", lambda ev: gal_cv.yview_scroll(int(-ev.delta / 120), "units")))
+        gal_cv.bind("<Leave>", lambda e: self.unbind_all("<MouseWheel>"))
+        tree = ttk.Treeview(card, columns=("title", "site", "file"), show="headings", selectmode="browse", height=3)
         tree.heading("title", text=self.t("dl_col_title", "标题")); tree.heading("site", text=self.t("dl_col_site", "平台")); tree.heading("file", text=self.t("dl_col_file", "文件"))
         tree.column("title", width=340); tree.column("site", width=90); tree.column("file", width=260)
         tree.pack(fill="both", expand=True, padx=12, pady=(4, 4))
@@ -9317,6 +9353,146 @@ try {
                 st_var.set(f"{self.t('dl_failed', '失败')}: {e}")
         ckfile_btn.configure(command=do_import_cookies)
         refresh_ckfile_label()
+        # ---- 解析画廊的下载 machinery (v1.7.6): 单文件抓取与 work_xhs 的整条下载共用同一实现 ----
+        def dl_fetch_file(mu, path, idx, total):
+            """下载单个直链文件到 path (手机 UA + 小红书 Referer, 4GB 上限, 进度回主线程)。"""
+            import urllib.request as _ur
+            req = _ur.Request(mu, headers={"User-Agent": _DL_XHS_UA, "Referer": "https://www.xiaohongshu.com/"})
+            got = 0
+            with _open_url_loose(req, timeout=30) as resp, open(path, "wb") as fp:
+                total_bytes = int(resp.headers.get("Content-Length") or 0)
+                while True:
+                    chunk = resp.read(262144)
+                    if not chunk: break
+                    got += len(chunk)
+                    if got > 4 * 1024 * 1024 * 1024: raise ValueError("单个文件超过 4GB 上限")
+                    fp.write(chunk)
+                    frac = (got / total_bytes) if total_bytes else 0.0
+                    pct = (idx + frac) * 100.0 / total
+                    self._ui_queue.put(lambda p=pct, g=got: (bar.configure(value=p),
+                        st_var.set(f"{self.t('dl_downloading', '下载中')} {p:.0f}%  ({g / 1048576:.1f} MB)")))
+        def resolve_outdir():
+            """画廊下载的保存目录: 与「开始下载」同规则 — 勾了每次询问就先弹一次选择框, 取消返回 None。"""
+            save_dir = dir_var.get() or self._dl_dir()
+            if ask_var.get():
+                picked = filedialog.askdirectory(title=self.t("dl_pick_title", "选择保存位置 (桌面或任意文件夹)"),
+                                                 initialdir=save_dir if os.path.isdir(save_dir) else os.path.expanduser("~"), parent=self)
+                if not picked: return None
+                dir_var.set(picked)
+                if not self.cfg.has_section("Config"): self.cfg.add_section("Config")
+                self.cfg.set("Config", "DownloadDir", picked); self.save_config()
+                return picked
+            return save_dir
+        def gallery_set_busy(b):
+            try: gal_batch_btn.state(["disabled"] if b else ["!disabled"])
+            except Exception: pass
+            for it in gallery["items"]:
+                btn = it.get("btn")
+                if btn is None: continue
+                try: btn.state(["disabled"] if (b or it.get("saved")) else ["!disabled"])
+                except Exception: pass
+        def load_thumbs(items):
+            """后台逐张拉缩略图 (图片直链本身; 视频只在有封面直链时拉), 拉到一张贴一张。"""
+            def work():
+                for it in items:
+                    src = it.get("thumb") or (it["url"] if it["kind"] == "jpg" else "")
+                    if not src: continue
+                    try:
+                        import io as _io, urllib.request as _ur
+                        hdrs = {"User-Agent": _DL_XHS_UA}
+                        if it.get("via") == "xhs": hdrs["Referer"] = "https://www.xiaohongshu.com/"
+                        req = _ur.Request(src, headers=hdrs)
+                        with _open_url_loose(req, timeout=15) as resp:
+                            raw = resp.read(6 * 1024 * 1024 + 1)
+                        if len(raw) > 6 * 1024 * 1024: continue
+                        with Image.open(_io.BytesIO(raw)) as im:
+                            pic = im.convert("RGB")
+                        pic.thumbnail((150, 150), Image.LANCZOS)
+                    except Exception:
+                        continue
+                    def _set(it2=it, p=pic):
+                        if not any(it2 is x for x in gallery["items"]): return  # 画廊已被新一次解析替换
+                        try:
+                            ph = ImageTk.PhotoImage(p)
+                            gallery["photos"].append(ph)  # PhotoImage 必须留引用防回收
+                            it2["thumb_lb"].configure(image=ph, text="", width=0, height=0)
+                        except Exception: pass
+                    self._ui_queue.put(_set)
+            import threading
+            threading.Thread(target=work, daemon=True).start()
+        def show_gallery(title, site, items):
+            """解析成功后 (主线程调用) 把文件列成缩略图卡: 图卡 + 名称 + 勾选 + 单张下载键。"""
+            for c in gallery["cards"]: c.destroy()
+            gallery.update(items=items, cards=[], photos=[], cols=None, title=title, site=site)
+            gal_hint.configure(text=f"{title[:40]} · {site} · {len(items)} {self.t('dl_files_unit', '个文件')}")
+            for idx, it in enumerate(items):
+                card_i = tk.Frame(gal_inner, background=W)
+                th = tk.Label(card_i, background=W, foreground=self.UI_MUTED, font=self._ui_font(9),
+                              text=("▶ " + self.t("dl_item_video", "视频")) if it["kind"] != "jpg" else self.t("dl_loading_img", "加载中…"),
+                              width=20, height=7)
+                th.pack(padx=2, pady=2)
+                tk.Label(card_i, text=it.get("label", ""), font=self._ui_font(8), background=W, foreground=self.UI_MUTED).pack()
+                rowb = tk.Frame(card_i, background=W); rowb.pack(pady=(2, 4))
+                var = tk.BooleanVar(value=True)
+                it["sel"] = var; it["saved"] = False
+                ttk.Checkbutton(rowb, variable=var, style="Card.TCheckbutton").pack(side="left")
+                btn = ttk.Button(rowb, text=self.t("dl_one", "下载"), style="Outline.TButton",
+                                 command=lambda i2=idx: gallery_download([i2]))
+                btn.pack(side="left", padx=(4, 0))
+                it["btn"] = btn; it["thumb_lb"] = th
+                gallery["cards"].append(card_i)
+            gal_all_var.set(True)
+            _gal_regrid()
+            load_thumbs(items)
+        def gallery_download(indices):
+            items = gallery["items"]
+            todo = [items[i] for i in indices if 0 <= i < len(items) and items[i].get("via") == "xhs" and not items[i].get("saved")]
+            ytdl = [items[i] for i in indices if 0 <= i < len(items) and items[i].get("via") == "ytdlp"]
+            if ytdl and not todo:
+                start(True)  # yt-dlp 平台解析出的就是一个视频文件: 走原整条下载流程
+                return
+            if not todo or state["busy"]: return
+            outdir = resolve_outdir()
+            if outdir is None:
+                st_var.set(self.t("dl_cancelled", "已取消下载")); return
+            try: os.makedirs(outdir, exist_ok=True)
+            except Exception: pass
+            set_busy(True); gallery_set_busy(True)
+            bar.configure(value=0)
+            def work():
+                done = 0
+                try:
+                    for n, it in enumerate(todo):
+                        try:
+                            dl_fetch_file(it["url"], os.path.join(outdir, it["fname"]), n, len(todo))
+                            done += 1
+                            it["saved"] = True
+                            def _mark(it2=it):
+                                try:
+                                    it2["btn"].configure(text="✓ " + self.t("dl_saved_word", "已保存"))
+                                    it2["btn"].state(["disabled"])
+                                except Exception: pass
+                                tree.insert("", 0, values=(gallery["title"], gallery["site"], it2["fname"]))
+                            self._ui_queue.put(_mark)
+                        except Exception as e:
+                            msg = str(e)[:100]
+                            self._ui_queue.put(lambda m=msg: st_var.set(f"{self.t('dl_failed', '失败')}: {m}"))
+                    def _fin():
+                        set_busy(False); gallery_set_busy(False)
+                        bar.configure(value=100)
+                        st_var.set(f"{self.t('dl_saved', '已保存')}: {done}/{len(todo)} {self.t('dl_files_unit', '个文件')}")
+                    self._ui_queue.put(_fin)
+                except Exception:
+                    self._ui_queue.put(lambda: (set_busy(False), gallery_set_busy(False)))
+            import threading
+            threading.Thread(target=work, daemon=True).start()
+        def gallery_batch():
+            idx = [i for i, it in enumerate(gallery["items"]) if it["sel"].get() and not it.get("saved")]
+            if not idx:
+                st_var.set(self.t("dl_none_selected", "先勾选要下载的文件")); return
+            gallery_download(idx)
+        gal_batch_btn.configure(command=gallery_batch)
+        gal_all_ck.configure(command=lambda: [it["sel"].set(gal_all_var.get()) for it in gallery["items"]])
         got_file = {}
         def hook(d):
             if d.get("status") == "finished" and d.get("filename"):
@@ -9338,37 +9514,30 @@ try {
             title = note["title"]
             media = [(u, "jpg") for u in note["images"]] + [(u, "mp4") for u in note["videos"]]
             site = self.t("dl_xhs", "小红书")
+            import re as _re
+            safe = _re.sub(r'[\\/:*?"<>|\r\n]+', "_", title).strip()[:60] or "小红书笔记"
+            def _fname(i, mu, kind):
+                ext = kind
+                m = _re.search(r"\.(jpg|jpeg|png|webp|mp4|mov)$", mu.split("!")[0].split("?")[0], _re.I)
+                if m: ext = m.group(1).lower()
+                return f"{safe} {i + 1}.{ext}" if len(media) > 1 else f"{safe}.{ext}"
             if not download:
-                def _pd(n=len(media)):
+                items = [{"url": mu, "kind": kind, "via": "xhs", "fname": _fname(i, mu, kind),
+                          "label": f"{self.t('dl_item_image', '图片') if kind == 'jpg' else self.t('dl_item_video', '视频')} {i + 1}"}
+                         for i, (mu, kind) in enumerate(media)]
+                def _pd(items=items):
                     set_busy(False)
-                    st_var.set(f"{self.t('dl_parse_ok', '解析成功')}: {title[:60]} ({self.t('dl_platform_word', '平台')}: {site}, {n} {self.t('dl_files_unit', '个文件')}) —— {self.t('dl_click_dl', '点「开始下载」保存')}")
+                    show_gallery(title, site, items)
+                    st_var.set(f"{self.t('dl_parse_ok', '解析成功')}: {title[:60]} ({self.t('dl_platform_word', '平台')}: {site}, {len(items)} {self.t('dl_files_unit', '个文件')}) —— {self.t('dl_gallery_hint', '已列在下方, 可单张下载或勾选批量下载')}")
                 self._ui_queue.put(_pd)
                 return True
-            import re as _re, urllib.request as _ur
-            safe = _re.sub(r'[\\/:*?"<>|\r\n]+', "_", title).strip()[:60] or "小红书笔记"
             done_files = []
             total = len(media)
             try:
                 for i, (mu, kind) in enumerate(media):
-                    ext = kind
-                    m = _re.search(r"\.(jpg|jpeg|png|webp|mp4|mov)$", mu.split("!")[0].split("?")[0], _re.I)
-                    if m: ext = m.group(1).lower()
-                    fname = f"{safe} {i + 1}.{ext}" if total > 1 else f"{safe}.{ext}"
+                    fname = _fname(i, mu, kind)
                     path = os.path.join(outdir, fname)
-                    req = _ur.Request(mu, headers={"User-Agent": _DL_XHS_UA, "Referer": "https://www.xiaohongshu.com/"})
-                    got = 0
-                    with _open_url_loose(req, timeout=30) as resp, open(path, "wb") as fp:
-                        total_bytes = int(resp.headers.get("Content-Length") or 0)
-                        while True:
-                            chunk = resp.read(262144)
-                            if not chunk: break
-                            got += len(chunk)
-                            if got > 4 * 1024 * 1024 * 1024: raise ValueError("单个文件超过 4GB 上限")
-                            fp.write(chunk)
-                            frac = (got / total_bytes) if total_bytes else 0.0
-                            pct = (i + frac) * 100.0 / total
-                            self._ui_queue.put(lambda p=pct, g=got: (bar.configure(value=p),
-                                st_var.set(f"{self.t('dl_downloading', '下载中')} {p:.0f}%  ({g / 1048576:.1f} MB)")))
+                    dl_fetch_file(mu, path, i, total)
                     done_files.append(fname)
                     self._ui_queue.put(lambda f=fname: tree.insert("", 0, values=(title, site, f)))
             except Exception as e:
@@ -9427,7 +9596,10 @@ try {
                 else:
                     dur = info.get("duration")
                     extra = f"{self.t('dl_dur_pre', ', 时长 ')}{int(dur)//60}:{int(dur)%60:02d}" if dur else ""
-                    st_var.set(f"{self.t('dl_parse_ok', '解析成功')}: {title[:60]} ({self.t('dl_platform_word', '平台')}: {site}{extra}) —— {self.t('dl_click_dl', '点「开始下载」保存')}")
+                    st_var.set(f"{self.t('dl_parse_ok', '解析成功')}: {title[:60]} ({self.t('dl_platform_word', '平台')}: {site}{extra}) —— {self.t('dl_gallery_hint', '已列在下方, 可单张下载或勾选批量下载')}")
+                    show_gallery(title, site, [{"url": url, "kind": "video", "via": "ytdlp",
+                                                 "thumb": info.get("thumbnail") or "", "fname": "",
+                                                 "label": self.t("dl_item_video", "视频")}])
             def done_err(msg):
                 set_busy(False)
                 human = self._dl_error_text(msg)
