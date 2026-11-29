@@ -1291,7 +1291,9 @@ class UpdateFallbackTests(unittest.TestCase):
         seg = method_text("_fetch_latest_release")
         self.assertIn("_probe_latest_tag", seg)
         self.assertIn("upd_fail_hint", seg)
-        self.assertIn("for attempt_timeout in (10, 12)", seg)
+        # v1.7.4: 网页直连优先后, API 重试循环搬进 _fetch_release_via_api 兜底通道, 守卫跟着搬
+        self.assertIn("_fetch_release_via_api", seg)
+        self.assertIn("for attempt_timeout in (10, 12)", method_text("_fetch_release_via_api"))
 
 
 class ClipboardWatchTests(unittest.TestCase):
