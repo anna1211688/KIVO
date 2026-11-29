@@ -46,8 +46,10 @@ class DlGalleryTests(unittest.TestCase):
         self.assertIn('"via": "ytdlp"', self.panel)
         self.assertIn("start(True)  # yt-dlp 平台解析出的就是一个视频文件", self.panel)
 
-    def test_tree_shrunk_for_gallery(self):
-        self.assertIn('height=3)', self.panel)
+    def test_record_tree_removed(self):
+        # v1.7.7 用户定版: 「标题/平台/文件」下载记录列表没有实际意义, 整块去掉
+        self.assertNotIn("Treeview", self.panel)
+        self.assertNotIn("tree.insert", self.panel)
 
     def test_version_bumped(self):
         self.assertRegex(SOURCE, r'VERSION = "1\.7\.[6-9]"')  # 画廊自 1.7.6 起; 后续小版本继续带着它
