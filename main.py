@@ -1488,18 +1488,18 @@ class App(tk.Tk):
             st.configure("TLabelframe.Label", background=bg, foreground=self.UI_TEXT_2, font=fb)
             st.configure("TButton", background=self.UI_SURFACE, foreground=tx, bordercolor=bd,
                          padding=(12, 6), relief="solid", borderwidth=1, focusthickness=0)  # 统一 12/6 内边距, 按钮不再忽胖忽瘦
-            st.map("TButton", background=[("active", self.UI_HOVER), ("pressed", self.UI_PRESS)],
+            st.map("TButton", background=[("active", self.UI_SOFT), ("pressed", self.UI_BORDER)],
                    bordercolor=[("focus", self.UI_ACCENT)])
-            st.configure("Outline.TButton", background=self.UI_SURFACE, foreground=self.UI_ACCENT,
-                         bordercolor=self.UI_ACCENT_LINE, padding=(10, 5), relief="solid", borderwidth=1, focusthickness=0)
-            st.map("Outline.TButton", background=[("active", self.UI_ACCENT_TINT), ("pressed", self.UI_HOVER)])
+            st.configure("Outline.TButton", background=self.UI_ACCENT_TINT, foreground=self.UI_ACCENT,
+                         bordercolor=self.UI_ACCENT_TINT, padding=(10, 5), relief="flat", borderwidth=0, focusthickness=0)  # iOS bordered 式: 浅蓝填充 + 蓝字, 不再描硬边
+            st.map("Outline.TButton", background=[("active", self.UI_HOVER), ("pressed", self.UI_PRESS)])
             st.configure("Tool.TButton", background=self.UI_SURFACE, foreground=tx, bordercolor=bd,
                          padding=(6, 5), relief="solid", borderwidth=1, focusthickness=0)
-            st.map("Tool.TButton", background=[("active", self.UI_HOVER), ("pressed", self.UI_PRESS)],
+            st.map("Tool.TButton", background=[("active", self.UI_SOFT), ("pressed", self.UI_BORDER)],
                    bordercolor=[("focus", self.UI_ACCENT)])
-            st.configure("ToolOutline.TButton", background=self.UI_SURFACE, foreground=self.UI_ACCENT,
-                         bordercolor=self.UI_ACCENT_LINE, padding=(6, 5), relief="solid", borderwidth=1, focusthickness=0)
-            st.map("ToolOutline.TButton", background=[("active", self.UI_ACCENT_TINT), ("pressed", self.UI_HOVER)])
+            st.configure("ToolOutline.TButton", background=self.UI_ACCENT_TINT, foreground=self.UI_ACCENT,
+                         bordercolor=self.UI_ACCENT_TINT, padding=(6, 5), relief="flat", borderwidth=0, focusthickness=0)
+            st.map("ToolOutline.TButton", background=[("active", self.UI_HOVER), ("pressed", self.UI_PRESS)])
             st.configure("Danger.TButton", background=self.UI_DANGER_BG, foreground=self.UI_DANGER, bordercolor=self.UI_DANGER_LINE,
                          padding=(10, 5), relief="solid", borderwidth=1, focusthickness=0)
             st.map("Danger.TButton", background=[("active", self.UI_DANGER_HOVER), ("pressed", self.UI_DANGER_PRESS)])
@@ -1518,9 +1518,10 @@ class App(tk.Tk):
             st.map("CalcAccent.TButton", background=[("active", self.UI_ACCENT_HOVER), ("pressed", self.UI_ACCENT_PRESS)])
             st.configure("Small.TButton", background=self.UI_SURFACE, foreground=tx, bordercolor=bd,
                          padding=(10, 4), font=self._ui_font(9), relief="solid", borderwidth=1, focusthickness=0)
-            st.map("Small.TButton", background=[("active", self.UI_HOVER), ("pressed", self.UI_PRESS)])
+            st.map("Small.TButton", background=[("active", self.UI_SOFT), ("pressed", self.UI_BORDER)])
             st.configure("Accent.TButton", background=self.UI_ACCENT, foreground="#FFFFFF",
-                         bordercolor=self.UI_ACCENT, padding=(16, 7), font=fb, focusthickness=0)  # 主按钮比次级按钮大一号
+                         bordercolor=self.UI_ACCENT, padding=(16, 7), font=fb, focusthickness=0,
+                         relief="flat", borderwidth=0)  # 主按钮比次级按钮大一号; 纯蓝填充无边
             st.map("Accent.TButton", background=[("active", self.UI_ACCENT_HOVER), ("pressed", self.UI_ACCENT_PRESS)],
                    foreground=[("active", "#FFFFFF"), ("pressed", "#FFFFFF")])
             st.configure("TEntry", fieldbackground=self.UI_SURFACE, bordercolor=bd, padding=4)
@@ -1561,11 +1562,13 @@ class App(tk.Tk):
             st.configure("Treeview.Heading", background=self.UI_HEAD_BG, foreground=self.UI_MUTED,
                          font=self._ui_font(9, True), relief="flat", borderwidth=0)  # 表头用小字重, 不与正文抢
             st.map("Treeview", background=[("selected", self.UI_SEL_BG)], foreground=[("selected", self.UI_ACCENT_PRESS)])
-            st.map("Treeview.Heading", background=[("active", "#D8E6FA")])
-            st.configure("TScrollbar", background="#DDE5EF", troughcolor=bg, bordercolor=bg, arrowcolor=self.UI_MUTED_2, width=10)
+            st.map("Treeview.Heading", background=[("active", self.UI_SOFT)])
+            st.configure("TScrollbar", background=self.UI_MUTED_2, troughcolor=bg, bordercolor=bg, arrowcolor=self.UI_MUTED_2, width=10)
             st.configure("TNotebook", background=bg, bordercolor=bd)
-            st.configure("TNotebook.Tab", background="#E3EBF7", padding=(10, 4))
-            st.map("TNotebook.Tab", background=[("selected", self.UI_SURFACE)])
+            st.configure("TNotebook.Tab", background=self.UI_SOFT, foreground=self.UI_TEXT_2, padding=(14, 5))
+            st.map("TNotebook.Tab", background=[("selected", self.UI_SURFACE)], foreground=[("selected", tx)])
+            st.configure("TProgressbar", background=self.UI_ACCENT, troughcolor=self.UI_SOFT,
+                         bordercolor=self.UI_SOFT, relief="flat", borderwidth=0)
             st.configure("TSeparator", background=bd)
             self.configure(background=bg)
             self.option_add("*Toplevel.background", bg)  # 对话框底色与主窗一致, 不露系统灰边

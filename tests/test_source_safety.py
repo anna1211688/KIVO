@@ -1106,7 +1106,8 @@ class UiPhase3Tests(unittest.TestCase):
         self.assertNotIn('"#CFE2FF"', self.src)  # 旧按下底
         self.assertNotIn('"#FDECEC"', self.src)  # 旧危险底
         self.assertNotIn('bordercolor="#BCD6FF"', self.src)
-        self.assertIn('st.map("TButton", background=[("active", self.UI_HOVER), ("pressed", self.UI_PRESS)]', self.src)
+        # 2026-11-29 UI 一期 (苹果风): 次级按钮 hover/按下改中性灰 (UI_SOFT/UI_BORDER), 不再用蓝 tint
+        self.assertIn('st.map("TButton", background=[("active", self.UI_SOFT), ("pressed", self.UI_BORDER)]', self.src)
         self.assertIn('st.configure("Danger.TButton", background=self.UI_DANGER_BG, foreground=self.UI_DANGER', self.src)
 
     def test_old_muted_gray_replaced(self):
