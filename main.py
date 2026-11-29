@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-KIVO 启沃 · 智能工作台 - 剪贴板队列、截图翻译、AI 助手、世界时钟、汇率换算
+KIVO 启沃 · 智能工作台 - 剪贴板队列、截图翻译、AI 助手、时间天气、汇率换算
 ================================================
 由「一键复制粘贴工具」(2012, Delphi 加壳版) 重写、并合入 Snipaste 核心功能而来:
   文字: 多次复制队列 / 顺序·全部粘贴 / 分割·正则 / 大小写 / 搜索 / 去重 / 锁定
@@ -435,7 +435,7 @@ _BTN_ICONS_B64 = {
     "star": "iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAACeUlEQVR4nNWUQUhUURSG/3PfffNmTGdMxRQ3ErhoxsVkkW0EayEEtRxo0SIiWhRCRfvnrFyVqNUqaNUiWhpEKyMS2pQtzAgXtQkRLH0zOE/fu++cFk8Tx4EZI5DO6t7Lf7/733PPucDhhxBE6LBdNBKxy/Zr71ra7nztiZfqO1d1uYVYY5pbb5jIuACAMVj1ttXPmSsKANJrXz6CcDylg+6V+/mN+CYkjYPdWQ0Mx+NfSxbafkTp1a48OfZ7UtoiU7m4lll5je+9Gr29Jha+AYrnzMEcA2i9/fkp7OarEAaHlZelydylenu2wfG1Wm4ttquEvgMQi9kypEgBcCB0F4oSAEE48okwCWBLWJi0owFRHJiJ8qPszx3WrmNXFJY/WOlU6rrSqceUzEDCDYA0ZNMDsJ1OIpCTAcSA7COQTQ9s/Jsl33+C7lMRisQ1UhGflhn9dBKJ9CsCjklYCUHK3ivjkOwmW4AVBKUL3nR+vvoxq8qNBK5obzo/z+H6kEg0RzqpIcK7UGHSSS0SzXG4PuRN5+fhiq6ukP11XCSDwkKiPDWwpAJ/HNohEARABEgEQKAdUoE/Xp4aWEJhIYEimWpM7QbJ5hiuq1jrkdiJGLJTFjlpKz6AhLUegesqZHNcC1EbPIYIizkCR2chTJQ86nDgv5Wt8jNymhMgIjAPYjFHGEPUIFgUiKSjp7+T7KYzwpHHQWW0tHzivDeZvcJRcFnM5jLs1GBHT38niASQfZz94EJcKYHwsJCaEd44XZroe4gXYBTEKj3oex76qwMQmglku0ULjTUaAKDp3reuPxN3Vtca79EcLIR2PqG9y0I73+nfQf+J5n+J39QzDLg7vrq5AAAAAElFTkSuQmCC",
     "voice": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAfElEQVR4nO2WwQrAIAxDrez/f9lddhgjnctapWLfqWBoQ4NoKUlioF1YelTLcFRPM+DFJwPsqhl91wC7ala/RgTTDHhcqzdQ/3o/RLXncFTHiiANpIG9DYiIoNoLrf+hiUaA+seJQIONhtb3BBrP9+JvfPEjCM3o/0OyBydhRVv+p1U1MAAAAABJRU5ErkJggg==",
 }  # 按钮小图标 (22px, PIL 手绘线条风: 图标+文字并排, 与常见软件一致)
-VERSION = "1.7.3"  # v1.7.3: 无水印下载增强 + F4 浮动条译文框高度修复 (真机反馈) — ①小红书改走内置直连解析 (手机 UA 拉 H5 页 __INITIAL_STATE__, 免登录拿图/视频, 短链与 rednote 域名同样路由, yt-dlp 降为兜底) ②新增「导入登录文件」: cookies.txt 导入后合并存数据目录 dl_cookies.txt, 下载时以 cookiefile 优先于 Chrome 登录状态 (绕开新版 Chrome App-Bound 加密导致 yt-dlp 解不开 cookie 的坑, 浏览器也不用关) ③报错按签名人话化 (DPAPI 解密失败/无格式/需登录/不支持分别给可执行提示 + 附原始报错) ④F4 浮动条译文框改按 Tk 真实折行定高 (旧版字符宽度估行数×固定 24px 行高, 中文最后一行被切; 结果窗 v1.7.1 已修, 浮动条漏网, 本版补齐; count 返回元组的 Python 版本也兼容) ⑤移除「项目」工作台 (用户定版不用: 侧边栏入口/面板/数据层/图标一并删除; 已有 projects.json 数据文件保留在数据目录不删); 测试 232 项。历史: v1.7.2: 修页面切换叠屏 (真机反馈) — AI 助手/剪贴板/汇率/开发者工具/图片批量五个视图入口的隐藏清单漏了后加的面板 (项目/语音等), 切走后旧面板赖着不走、页面叠罗汉; 全部 _show_* 入口收敛到共用 _forget_main_panels + 面板全集 _MAIN_PANELS, 新增 test_panel_switch 回归守卫 (AST 静态检查每个入口都藏全); 测试 224 项。历史: v1.7.1: 修复截图翻译结果窗中文译文显示不完整 — 译文框改用 Tk 真实折行(displaylines)定高度, 不再依赖手算行数(中文/字体度量偏差会把最后一行挤出框); 译文框改浅灰底 UI_SOFT 与原文白底区分, 高度随内容贴合、不再强制与原文框等高; 测试 221 项。历史: v1.7.0: 新增语音翻译工作台 — 左侧导航独立项, 选音频文件(OGG/Opus、M4A/AAC、MP3、WAV、WEBM、FLAC 等, ≤25MB)后走 OpenAI 兼容 /audio/transcriptions 云端转写(标准库手写 multipart, 转写模型可改, 复用现有服务商 Key, 新增 RouteVoice 分工), 再用现有 AI 通道译成目标语言, 原文/译文双卡片展示并支持复制与 Windows TTS 朗读; 测试 216 项。历史: v1.6.3: AI 助手七项优化 — ①token 预算上下文裁剪+早期对话自动摘要 ②长期记忆按相关性注入 TopN ③429 按 Retry-After 自动退避重试 ④提示词库/角色预设(本地 ai_prompts.json, 按会话持久化) ⑤图片统一压到长边 1568/JPEG q85+data URL 缓存+一轮多图 ⑥流式中断后断点续写 ⑦跨对话搜索+首轮自动标题; 测试 197 项。历史: v1.6.2: 九个新功能 — ①全局快捷面板(F12, 搜索记录/常用语/安全算术, 回车即粘贴) ②划词 AI(Ctrl+Alt+A, 光标浮窗: 翻译/润色/总结/解释/换语气, 自动还原剪贴板) ③截图贴图增强(取色器历史色板 HEX/RGB/HSL+屏幕取色、屏幕标尺、二维码生成) ④开发者工具箱(时间戳/JSON/正则/Base64/单位换算, 纯标准库) ⑤深色模式(31 个深色令牌, 重启生效) ⑥番茄钟(25/5, 时长可配) ⑦窗口管理(置顶/半透明/分屏/居中) ⑧更新镜像通道(GitHub 兼容反代, 镜像优先) ⑨图片批量处理(缩放/格式/质量/水印, 后台线程); 测试 170 项。历史: v1.4.22: ①去掉内置浏览器整套 (Jane 真机定版不好用: 面板/书签/历史/菜单/pywebview 子进程全删, 工具栏回 8 按钮, 自检减为六项, 打包去 pywebview) ②世界时间加「刷新」(绕过天气 15 分钟节流立即重拉) ③文本翻译框自适应高度 (默认 8 行, 随内容长高至 24 行封顶, 按钮行跟随) ④系统设置/软件自检/历史截图/城市选择全部改为主窗口内面板 (Jane 定版「能收的都收」, 不再弹独立窗口, 重复开窗问题从结构上消除) ⑤启动时清理浏览器残留文件 (bookmarks/browser_history/browser_profile) ⑥工具栏改一行 8 按钮 ⑦截图翻译学有道: F4 出无边框浮动条 (原文区透明盖选区透出真实截图对照/译文框在选区下方、不够翻上方/大小随内容/源语言可选/条内复制原文·译文·AI 智能回复), 完整结果窗保留给无选区入口; v1.4.23: ①修真 bug: 配置解析关 % 插值 (分隔符/路径/接口地址带 % 不再抛错) ②备份导入加固 (JSON 先验货后落盘, 坏备份整包拒绝) + 备份说明去掉书签残留文案 ③英文模式运行时漏网文案两批全清 (汇率/托盘/取色器/下载提示/识别结果窗/AI 气泡与接口报错/测试连接结果/计算器/截图浮层, 三个翻译助手改实例方法并本地化报错) ④F4 纯数字/符号截图提示「没有可翻译的文字」不再误报失败 ⑤删死代码, 新增边缘测试套件; v1.4.24: 修 AI 聊天真机 400 (Jane 实测): 智谱 glm-4v-flash 的 max_tokens 上限 1024, 聊天面板传 2048 被拒 (code 1210); 已在 _ai_chat_messages 对智谱统一钳制 [1,1024], 别家不受影响, test_edge 扩至 17 项含此用例; v1.4.25: ①F4 截图翻译合并引擎 (Jane 定案): 配了 AI Key 先 AI 看图翻译 (一次读图+翻译, 尝试上限 20 秒), AI 失效/没配 Key 立刻回退 OCR 通道 ②F4 提速: 免费翻译通道黏性 (通的通道 120 秒内优先)、Google 超时 12→8 秒、MyMemory 12→10 秒、逐行兜底改并发 ③文本翻译源语言改下拉可选 (自动检测+13 种, 改选即重译并真传引擎) ④文本翻译接 AI 通道 + 「启用AI翻译」勾选 (默认开: 勾上才优先 AI、失效回退在线; 不勾绝不调 AI; 选择落盘 TTUseAI) ⑤_ai_chat_image/_ai_chat_messages 加 timeout 参数 (默认 90 不变); v1.4.26: ①F4 修 AI 回复把提示词的「第一部分/第二部分」标签回声进正文 (改提示词措辞+解析层剥标签兜底) ②全部勾选/单选改圆点指示 (选中绿点/未选空心圈, PIL 生成 Dot.indicator, 含经典 tk 城市勾选) ③工具栏 8 按钮统一样式 (AI 功能去掉蓝色描边款) ④F4 第二轮提速: OCR 与 AI 并行 (回退零等待, Jane 定案保持并行)、OCR 引擎启动预热、「翻译中…」占位浮签 ⑤马赛克/模糊加强: 强度随区域自适应 (旧版几乎无效), F1 编辑器预览改真效果 ⑥全面审查修复 18 项: 多显示器坐标校正、长截图/F4 后台线程兜底、备份验 Config.ini+导出原子写、迷你窗脏值兜底、天气失败负缓存改 60 秒、画廊/预览句柄泄漏、计算器英文错误态、AI 空白返回、强力粘贴验返回值、GlobalLock 判空、WinOCR 逐行容错、import_txt 支持 UTF-16、复制反馈存活守卫、配置双编码全新 parser、分隔符脏值校验; 两 ini 438 键同集 (新增 long_fail); v1.4.27: 功能与 1.4.26 相同, 首次提供安装版 (Inno Setup: 按用户安装/原地升级/开始菜单与桌面快捷方式/设置里可卸载; 发布页同时附 KIVO.exe 单文件版与 KIVO-Setup 安装包, Jane 2026-11-25 定案); v1.4.28: ①修任务栏恢复闪黑 (列表补刷推迟到窗口画出后, 不再同步重建堵第一帧) ②截图/贴图设置并入系统设置 (截图翻译目标语言/对照翻译/延时秒数/UI 检测, 与主窗口共用同一变量两处同步) ③F4 浮动条重做: 原文框全透明只留 1px 细边、与选区等大, 译文框独立白卡与原文框像素等宽左对齐, 功能条独立成条保持自然宽度 ④F4 截图翻译不使用 UI 检测 (纯自由框选, F1 等不受影响) ⑤UI 检测三招: 悬停常驻 UIA 桥实时查元素、假框过滤 (占整窗 85% 以上的容器矩形不要)、拖拽边缘 8px 磁吸 ⑥AI 分工: AI 聊天/看图翻译/标注栏 AI/智能回复/文本翻译五路可各选一家 (缺省跟随当前服务, 指定的那家没 Key 自动回退当前服务), 预设扩到 14 家 (新增 OpenAI/Gemini/Claude/DeepSeek/Kimi/火山豆包/腾讯混元/百度千帆/Grok/Ollama 本地自建), 修 _ai_cfg 镜像串扰真 bug (读别家配置会串到当前服务的 key/地址/模型, 分工会把请求发错地方) ⑦第五轮审查优化: UIA 桥读行加 2.5 秒超时杀桥 (防挂起应用堵死检测)、历史截图画廊缩略图分批渲染 (打开不冻结)、备份导入单文件 64MB 上限、记录/常用语落盘改紧凑 JSON (文件小三成读写更快); v1.4.29: ①品牌升级为 KIVO 启沃 (新 Logo/配色/功能改名/启动页/关于 KIVO) ②左侧边栏导航 (Jane 定序: AI 助手第一/翻译中心第二, 世界时钟与货币汇率分开) ③Dots.ai 第 15 家预设 + 深度思考开关 (实测: 正文被思考吃空时自动关思考重试一次) ④AI 聊天 GPT/豆包式改造 (+菜单附件/建议行/最近对话置顶重命名删除/圆角弹窗/气泡内豆包式图标行含朗读) ⑤迷你翻译 F10 + 复制即译 F11 (独立开关与热键, 跟随文本翻译的 AI 开关, 复制即译只按热键触发不监听剪贴板) ⑥约时间换算 (含单语复制模式)/对方作息提示/复制双语 ⑦计算器放大居中+计算历史/汇率 30 币种国旗/世界时钟天气图标+温馨提醒+分享 ⑧全局圆角 (主窗口外框直角除外)+KIVO 配色+弹窗美化, 标注默认矩形 ⑨设置内检查更新+一键更新 (下载字节数检/MZ 验头/SHA256+RSA 签名双重验证, 无 .sig 的版本拒装) ⑩第六轮深度审查: 边栏最小高度 600 防裁设置项 v1.4.30: 千问审查整改 — OCR 引擎锁竞态 (锁改为类定义时建好)、F7 消费模式只在粘成功时删记录、F4 碎片合并框并集底边、下载链接剥尾标点、恢复 _ini_scalar/_http_base 护栏、save_config/save_phrases 落盘失败记 crash.log。 v1.5.0: AI 助手全面升级 — 模型中心 (多服务商多模型档案/任务级选模型/连接测试/同服务商故障切换)、聊天流式输出与停止生成、图片上下文与图片备份、长期记忆、PDF/Word/Excel 附件解析、附件与历史读取上限、深色边栏与品牌蓝统一、备份事务回滚、热键冲突提示、AI 报错脱敏加固。
+VERSION = "1.7.4"  # v1.7.4: 时间天气改造 (用户定版) — ①「世界时钟」改名「时间天气」 ②卡片放大 (每行 3 张、大字号, 卡片+日历区可滚动) ③可添加城市上限 15→11 (本地不算) ④新增日历 (本地月历, 可翻月/回到今天, 今天高亮, 中国法定假日标在格子里) ⑤每张卡加当地节日行 (今日节日/下一个节日; 内置 24 个国家/地区节日数据: 固定日期+规则推算 (第N个周X/复活节偏移)+2026-2027 逐年表 (农历/宗教节日, 已逐项核对公开年历), 离线可用, 目录外城市按 tzdata 国家表匹配); 测试 243 项。历史: v1.7.3 (未单独发布, 内容并入本版): 无水印下载增强 + F4 浮动条译文框高度修复 (真机反馈) — ①小红书改走内置直连解析 (手机 UA 拉 H5 页 __INITIAL_STATE__, 免登录拿图/视频, 短链与 rednote 域名同样路由, yt-dlp 降为兜底) ②新增「导入登录文件」: cookies.txt 导入后合并存数据目录 dl_cookies.txt, 下载时以 cookiefile 优先于 Chrome 登录状态 (绕开新版 Chrome App-Bound 加密导致 yt-dlp 解不开 cookie 的坑, 浏览器也不用关) ③报错按签名人话化 (DPAPI 解密失败/无格式/需登录/不支持分别给可执行提示 + 附原始报错) ④F4 浮动条译文框改按 Tk 真实折行定高 (旧版字符宽度估行数×固定 24px 行高, 中文最后一行被切; 结果窗 v1.7.1 已修, 浮动条漏网, 本版补齐; count 返回元组的 Python 版本也兼容) ⑤移除「项目」工作台 (用户定版不用: 侧边栏入口/面板/数据层/图标一并删除; 已有 projects.json 数据文件保留在数据目录不删); 测试 232 项。历史: v1.7.2: 修页面切换叠屏 (真机反馈) — AI 助手/剪贴板/汇率/开发者工具/图片批量五个视图入口的隐藏清单漏了后加的面板 (项目/语音等), 切走后旧面板赖着不走、页面叠罗汉; 全部 _show_* 入口收敛到共用 _forget_main_panels + 面板全集 _MAIN_PANELS, 新增 test_panel_switch 回归守卫 (AST 静态检查每个入口都藏全); 测试 224 项。历史: v1.7.1: 修复截图翻译结果窗中文译文显示不完整 — 译文框改用 Tk 真实折行(displaylines)定高度, 不再依赖手算行数(中文/字体度量偏差会把最后一行挤出框); 译文框改浅灰底 UI_SOFT 与原文白底区分, 高度随内容贴合、不再强制与原文框等高; 测试 221 项。历史: v1.7.0: 新增语音翻译工作台 — 左侧导航独立项, 选音频文件(OGG/Opus、M4A/AAC、MP3、WAV、WEBM、FLAC 等, ≤25MB)后走 OpenAI 兼容 /audio/transcriptions 云端转写(标准库手写 multipart, 转写模型可改, 复用现有服务商 Key, 新增 RouteVoice 分工), 再用现有 AI 通道译成目标语言, 原文/译文双卡片展示并支持复制与 Windows TTS 朗读; 测试 216 项。历史: v1.6.3: AI 助手七项优化 — ①token 预算上下文裁剪+早期对话自动摘要 ②长期记忆按相关性注入 TopN ③429 按 Retry-After 自动退避重试 ④提示词库/角色预设(本地 ai_prompts.json, 按会话持久化) ⑤图片统一压到长边 1568/JPEG q85+data URL 缓存+一轮多图 ⑥流式中断后断点续写 ⑦跨对话搜索+首轮自动标题; 测试 197 项。历史: v1.6.2: 九个新功能 — ①全局快捷面板(F12, 搜索记录/常用语/安全算术, 回车即粘贴) ②划词 AI(Ctrl+Alt+A, 光标浮窗: 翻译/润色/总结/解释/换语气, 自动还原剪贴板) ③截图贴图增强(取色器历史色板 HEX/RGB/HSL+屏幕取色、屏幕标尺、二维码生成) ④开发者工具箱(时间戳/JSON/正则/Base64/单位换算, 纯标准库) ⑤深色模式(31 个深色令牌, 重启生效) ⑥番茄钟(25/5, 时长可配) ⑦窗口管理(置顶/半透明/分屏/居中) ⑧更新镜像通道(GitHub 兼容反代, 镜像优先) ⑨图片批量处理(缩放/格式/质量/水印, 后台线程); 测试 170 项。历史: v1.4.22: ①去掉内置浏览器整套 (Jane 真机定版不好用: 面板/书签/历史/菜单/pywebview 子进程全删, 工具栏回 8 按钮, 自检减为六项, 打包去 pywebview) ②世界时间加「刷新」(绕过天气 15 分钟节流立即重拉) ③文本翻译框自适应高度 (默认 8 行, 随内容长高至 24 行封顶, 按钮行跟随) ④系统设置/软件自检/历史截图/城市选择全部改为主窗口内面板 (Jane 定版「能收的都收」, 不再弹独立窗口, 重复开窗问题从结构上消除) ⑤启动时清理浏览器残留文件 (bookmarks/browser_history/browser_profile) ⑥工具栏改一行 8 按钮 ⑦截图翻译学有道: F4 出无边框浮动条 (原文区透明盖选区透出真实截图对照/译文框在选区下方、不够翻上方/大小随内容/源语言可选/条内复制原文·译文·AI 智能回复), 完整结果窗保留给无选区入口; v1.4.23: ①修真 bug: 配置解析关 % 插值 (分隔符/路径/接口地址带 % 不再抛错) ②备份导入加固 (JSON 先验货后落盘, 坏备份整包拒绝) + 备份说明去掉书签残留文案 ③英文模式运行时漏网文案两批全清 (汇率/托盘/取色器/下载提示/识别结果窗/AI 气泡与接口报错/测试连接结果/计算器/截图浮层, 三个翻译助手改实例方法并本地化报错) ④F4 纯数字/符号截图提示「没有可翻译的文字」不再误报失败 ⑤删死代码, 新增边缘测试套件; v1.4.24: 修 AI 聊天真机 400 (Jane 实测): 智谱 glm-4v-flash 的 max_tokens 上限 1024, 聊天面板传 2048 被拒 (code 1210); 已在 _ai_chat_messages 对智谱统一钳制 [1,1024], 别家不受影响, test_edge 扩至 17 项含此用例; v1.4.25: ①F4 截图翻译合并引擎 (Jane 定案): 配了 AI Key 先 AI 看图翻译 (一次读图+翻译, 尝试上限 20 秒), AI 失效/没配 Key 立刻回退 OCR 通道 ②F4 提速: 免费翻译通道黏性 (通的通道 120 秒内优先)、Google 超时 12→8 秒、MyMemory 12→10 秒、逐行兜底改并发 ③文本翻译源语言改下拉可选 (自动检测+13 种, 改选即重译并真传引擎) ④文本翻译接 AI 通道 + 「启用AI翻译」勾选 (默认开: 勾上才优先 AI、失效回退在线; 不勾绝不调 AI; 选择落盘 TTUseAI) ⑤_ai_chat_image/_ai_chat_messages 加 timeout 参数 (默认 90 不变); v1.4.26: ①F4 修 AI 回复把提示词的「第一部分/第二部分」标签回声进正文 (改提示词措辞+解析层剥标签兜底) ②全部勾选/单选改圆点指示 (选中绿点/未选空心圈, PIL 生成 Dot.indicator, 含经典 tk 城市勾选) ③工具栏 8 按钮统一样式 (AI 功能去掉蓝色描边款) ④F4 第二轮提速: OCR 与 AI 并行 (回退零等待, Jane 定案保持并行)、OCR 引擎启动预热、「翻译中…」占位浮签 ⑤马赛克/模糊加强: 强度随区域自适应 (旧版几乎无效), F1 编辑器预览改真效果 ⑥全面审查修复 18 项: 多显示器坐标校正、长截图/F4 后台线程兜底、备份验 Config.ini+导出原子写、迷你窗脏值兜底、天气失败负缓存改 60 秒、画廊/预览句柄泄漏、计算器英文错误态、AI 空白返回、强力粘贴验返回值、GlobalLock 判空、WinOCR 逐行容错、import_txt 支持 UTF-16、复制反馈存活守卫、配置双编码全新 parser、分隔符脏值校验; 两 ini 438 键同集 (新增 long_fail); v1.4.27: 功能与 1.4.26 相同, 首次提供安装版 (Inno Setup: 按用户安装/原地升级/开始菜单与桌面快捷方式/设置里可卸载; 发布页同时附 KIVO.exe 单文件版与 KIVO-Setup 安装包, Jane 2026-11-25 定案); v1.4.28: ①修任务栏恢复闪黑 (列表补刷推迟到窗口画出后, 不再同步重建堵第一帧) ②截图/贴图设置并入系统设置 (截图翻译目标语言/对照翻译/延时秒数/UI 检测, 与主窗口共用同一变量两处同步) ③F4 浮动条重做: 原文框全透明只留 1px 细边、与选区等大, 译文框独立白卡与原文框像素等宽左对齐, 功能条独立成条保持自然宽度 ④F4 截图翻译不使用 UI 检测 (纯自由框选, F1 等不受影响) ⑤UI 检测三招: 悬停常驻 UIA 桥实时查元素、假框过滤 (占整窗 85% 以上的容器矩形不要)、拖拽边缘 8px 磁吸 ⑥AI 分工: AI 聊天/看图翻译/标注栏 AI/智能回复/文本翻译五路可各选一家 (缺省跟随当前服务, 指定的那家没 Key 自动回退当前服务), 预设扩到 14 家 (新增 OpenAI/Gemini/Claude/DeepSeek/Kimi/火山豆包/腾讯混元/百度千帆/Grok/Ollama 本地自建), 修 _ai_cfg 镜像串扰真 bug (读别家配置会串到当前服务的 key/地址/模型, 分工会把请求发错地方) ⑦第五轮审查优化: UIA 桥读行加 2.5 秒超时杀桥 (防挂起应用堵死检测)、历史截图画廊缩略图分批渲染 (打开不冻结)、备份导入单文件 64MB 上限、记录/常用语落盘改紧凑 JSON (文件小三成读写更快); v1.4.29: ①品牌升级为 KIVO 启沃 (新 Logo/配色/功能改名/启动页/关于 KIVO) ②左侧边栏导航 (Jane 定序: AI 助手第一/翻译中心第二, 世界时钟与货币汇率分开) ③Dots.ai 第 15 家预设 + 深度思考开关 (实测: 正文被思考吃空时自动关思考重试一次) ④AI 聊天 GPT/豆包式改造 (+菜单附件/建议行/最近对话置顶重命名删除/圆角弹窗/气泡内豆包式图标行含朗读) ⑤迷你翻译 F10 + 复制即译 F11 (独立开关与热键, 跟随文本翻译的 AI 开关, 复制即译只按热键触发不监听剪贴板) ⑥约时间换算 (含单语复制模式)/对方作息提示/复制双语 ⑦计算器放大居中+计算历史/汇率 30 币种国旗/世界时钟天气图标+温馨提醒+分享 ⑧全局圆角 (主窗口外框直角除外)+KIVO 配色+弹窗美化, 标注默认矩形 ⑨设置内检查更新+一键更新 (下载字节数检/MZ 验头/SHA256+RSA 签名双重验证, 无 .sig 的版本拒装) ⑩第六轮深度审查: 边栏最小高度 600 防裁设置项 v1.4.30: 千问审查整改 — OCR 引擎锁竞态 (锁改为类定义时建好)、F7 消费模式只在粘成功时删记录、F4 碎片合并框并集底边、下载链接剥尾标点、恢复 _ini_scalar/_http_base 护栏、save_config/save_phrases 落盘失败记 crash.log。 v1.5.0: AI 助手全面升级 — 模型中心 (多服务商多模型档案/任务级选模型/连接测试/同服务商故障切换)、聊天流式输出与停止生成、图片上下文与图片备份、长期记忆、PDF/Word/Excel 附件解析、附件与历史读取上限、深色边栏与品牌蓝统一、备份事务回滚、热键冲突提示、AI 报错脱敏加固。
 # v1.4.20: 瘦身版, 功能零变化 — 打包侧剔除未用组件 (cv2 视频插件/级联数据、numpy 测试集、onnxruntime 的 transformers/tools/quantization/datasets/backend), 已模拟验证删除后 OCR 中英文识别正常
 # v1.4.19: ①AI 面板侧边栏去掉「AI 功能」快捷入口组 (功能本体全保留) ②修复 v1.4.18 的 F4 截图翻译主流程 (_translate_lines 误标 @staticmethod 致后台线程静默失败) ③记录上限改硬线 (全锁定时不再突破 2000) ④截图翻译目标语言扩到 13 种 ⑤内嵌微型浏览器 (WebView2 子进程收编: 谷歌翻译主页/书签栏前 8+书签管理/浏览历史/清除数据/页面缩放/下载说明) ⑥文本翻译面板 (打字停笔 350ms 自动翻译, 无缓存每次实时译) + 工具栏按序重排为两行并配线条图标 ⑦品牌头重排 (系统设置移左上挨着 KIVO, 副标题「多功能工作台」居中, 右上留空) + 软件图标换 Jane 的樱花小女孩原图 ⑧窗口最小高度解锁 (最大化/缩放恢复正常) ⑨全界面双语化补齐 (约 330 条文案入语言文件, 英文模式复检残留中文 0 条) + 第八轮深查 (线程/网络/浏览器生命周期/热键英文保存往返全过)
 # v1.4.18: ①截图翻译修复 (OCR 碎片合并+整段翻译, 结果窗改纯文本) ②翻译结果窗内嵌 AI 智能回复 ③AI/热键/翻译设置全并入系统设置 ④AI 功能改内嵌面板+豆包式侧边栏+最近对话存档 (圆角气泡) ⑤主窗口简约重设计 (方角) ⑥货币汇率 ⑦计算器 ⑧常用语库面板化+序号 ⑨世界时间 (全球城市自选+当地天气) ⑩无水印下载 (FB/IG/小红书等, 保存位置可每次询问或固定) ⑪历史截图保存设置 (张数/不保存, 含 GIF) ⑫移除网络搜索 ⑬三轮深查整改: AI 回复防串话/时钟计时链/天气失败重试/设置窗滚轮隔离/下载实际文件名/汇率过期刷新/AI 回复增量渲染 (320ms→24ms)/单实例保护/单对话存档封顶 200 条
@@ -1559,7 +1559,7 @@ class App(tk.Tk):
         # ===== 设计: 深色边栏 + 浅色工作区 + 圆角胶囊按钮 + 白色卡片分区 (2026-11-27 UI 第一批: 边栏深色化, 修 GPT PR #6 只改子元素漏改外框/品牌区/导航文字色的三处) =====
         W = self.UI_SURFACE
         SIDE = self.UI_SIDE  # 边栏底 (令牌): 外框/品牌区/导航项必须同色, 漏一处就深一块白一块
-        # ---------- 左侧边栏导航 (Jane 2026-11-27 拍板边栏版; 排序按她定: AI 助手第一, 翻译第二, 世界时钟与货币汇率分开不合并) ----------
+        # ---------- 左侧边栏导航 (Jane 2026-11-27 拍板边栏版; 排序按她定: AI 助手第一, 翻译第二, 时间天气与货币汇率分开不合并) ----------
         side = tk.Frame(self, background=SIDE, width=216, highlightthickness=0)  # 204→216: 导航行左右留白够, 不再贴边; 去 1px 描边改用色差分隔
         side.pack(side="left", fill="y"); side.pack_propagate(False)
         tk.Frame(self, background=self.UI_BORDER, width=1).pack(side="left", fill="y")
@@ -1601,7 +1601,7 @@ class App(tk.Tk):
         _nav("phrases", self.t("phrase_library", "常用语"), "phrases", self.open_phrases)
         _nav_group(self.t("nav_group_tools", "工具"))
         _nav("fx", self.t("fx_rates", "汇率换算"), "fx", self.open_fx)
-        _nav("clock", self.t("world_clock", "世界时钟"), "clock", self.open_world_clock)
+        _nav("clock", self.t("world_clock", "时间天气"), "clock", self.open_world_clock)
         _nav("calc", self.t("calculator", "计算器"), "calc", self.open_calc)
         _nav("dl", self.t("media_dl", "无水印下载"), "download", self.open_media_dl)
         _nav("dev", self.t("dev_title", "开发者工具箱"), "star", self.open_dev_tools)
@@ -7433,9 +7433,199 @@ try {
             from datetime import timezone, timedelta
             return timezone(timedelta(hours=std_hours))
 
+    # ---------- 当地节日 (v1.7.4 新增: 内置数据离线推算 — 固定日期 + 规则 (第N个周X/复活节偏移) + 逐年表 (农历/宗教节日, 覆盖 2026-2027, 日期已逐项核对公开年历)) ----------
+    _CLOCK_TZ_COUNTRY = {"Asia/Shanghai": "CN", "Asia/Hong_Kong": "HK", "Asia/Taipei": "TW", "Asia/Singapore": "SG",
+                         "Asia/Bangkok": "TH", "Asia/Jakarta": "ID", "Asia/Manila": "PH", "Asia/Tokyo": "JP",
+                         "Asia/Seoul": "KR", "Asia/Kolkata": "IN", "Australia/Sydney": "AU", "Australia/Melbourne": "AU",
+                         "Pacific/Auckland": "NZ", "Asia/Dubai": "AE", "Europe/Istanbul": "TR", "Europe/Moscow": "RU",
+                         "Africa/Cairo": "EG", "Africa/Johannesburg": "ZA", "Europe/London": "GB", "Europe/Paris": "FR",
+                         "Europe/Berlin": "DE", "Europe/Rome": "IT", "America/New_York": "US", "America/Toronto": "CA",
+                         "America/Chicago": "US", "America/Denver": "US", "America/Los_Angeles": "US",
+                         "America/Vancouver": "CA", "America/Sao_Paulo": "BR"}
+    # 固定日期节日: 国家 -> [(月, 日, 中文名, 英文名)]
+    _HOL_FIXED = {
+        "CN": [(1, 1, "元旦", "New Year's Day"), (5, 1, "劳动节", "Labour Day"), (10, 1, "国庆节", "National Day")],
+        "HK": [(1, 1, "元旦", "New Year's Day"), (5, 1, "劳动节", "Labour Day"), (7, 1, "香港特区成立纪念日", "HKSAR Establishment Day"), (10, 1, "国庆日", "National Day"), (12, 25, "圣诞节", "Christmas Day")],
+        "TW": [(1, 1, "开国纪念日", "Foundation Day"), (2, 28, "和平纪念日", "Peace Memorial Day"), (10, 10, "国庆日", "National Day")],
+        "TH": [(1, 1, "元旦", "New Year's Day"), (4, 6, "查克里王朝日", "Chakri Day"), (4, 13, "宋干节", "Songkran"), (5, 1, "劳动节", "Labour Day"), (5, 4, "加冕日", "Coronation Day"), (6, 3, "王后诞辰", "Queen's Birthday"), (7, 28, "国王诞辰", "King's Birthday"), (8, 12, "母亲节", "Mother's Day"), (10, 13, "拉玛九世纪念日", "King Bhumibol Memorial Day"), (10, 23, "朱拉隆功日", "Chulalongkorn Day"), (12, 5, "父亲节", "Father's Day"), (12, 10, "宪法日", "Constitution Day"), (12, 31, "除夕", "New Year's Eve")],
+        "ID": [(1, 1, "元旦", "New Year's Day"), (5, 1, "劳动节", "Labour Day"), (6, 1, "班察西拉日", "Pancasila Day"), (8, 17, "独立日", "Independence Day"), (12, 25, "圣诞节", "Christmas Day")],
+        "PH": [(1, 1, "元旦", "New Year's Day"), (4, 9, "巴丹日", "Day of Valor"), (5, 1, "劳动节", "Labour Day"), (6, 12, "独立日", "Independence Day"), (11, 30, "文尼法寿日", "Bonifacio Day"), (12, 25, "圣诞节", "Christmas Day"), (12, 30, "黎刹日", "Rizal Day")],
+        "JP": [(1, 1, "元日", "New Year's Day"), (2, 11, "建国纪念日", "Foundation Day"), (2, 23, "天皇诞生日", "Emperor's Birthday"), (4, 29, "昭和日", "Showa Day"), (5, 3, "宪法纪念日", "Constitution Day"), (5, 4, "绿日", "Greenery Day"), (5, 5, "儿童日", "Children's Day"), (8, 11, "山日", "Mountain Day"), (11, 3, "文化日", "Culture Day"), (11, 23, "勤劳感谢日", "Labor Thanksgiving Day")],
+        "KR": [(1, 1, "新年", "New Year's Day"), (3, 1, "三一节", "Independence Movement Day"), (5, 5, "儿童节", "Children's Day"), (6, 6, "显忠日", "Memorial Day"), (8, 15, "光复节", "Liberation Day"), (10, 3, "开天节", "National Foundation Day"), (10, 9, "韩文日", "Hangul Day"), (12, 25, "圣诞节", "Christmas Day")],
+        "IN": [(1, 26, "共和国日", "Republic Day"), (8, 15, "独立日", "Independence Day"), (10, 2, "甘地诞辰", "Gandhi Jayanti"), (12, 25, "圣诞节", "Christmas Day")],
+        "AU": [(1, 1, "元旦", "New Year's Day"), (1, 26, "澳大利亚日", "Australia Day"), (4, 25, "澳新军团日", "Anzac Day"), (12, 25, "圣诞节", "Christmas Day"), (12, 26, "节礼日", "Boxing Day")],
+        "NZ": [(1, 1, "元旦", "New Year's Day"), (1, 2, "元旦次日", "Day after New Year's Day"), (2, 6, "怀唐伊日", "Waitangi Day"), (4, 25, "澳新军团日", "Anzac Day"), (12, 25, "圣诞节", "Christmas Day"), (12, 26, "节礼日", "Boxing Day")],
+        "AE": [(1, 1, "元旦", "New Year's Day"), (12, 2, "国庆日", "National Day")],
+        "TR": [(1, 1, "元旦", "New Year's Day"), (4, 23, "国家主权和儿童节", "National Sovereignty Day"), (5, 1, "劳动节", "Labour Day"), (5, 19, "青年体育节", "Youth and Sports Day"), (7, 15, "民主和国家团结日", "Democracy Day"), (8, 30, "胜利日", "Victory Day"), (10, 29, "共和国日", "Republic Day")],
+        "RU": [(1, 1, "新年", "New Year"), (1, 7, "圣诞节", "Orthodox Christmas"), (2, 23, "祖国保卫者日", "Defender of the Fatherland Day"), (3, 8, "国际妇女节", "Women's Day"), (5, 1, "春天和劳动节", "Spring and Labour Day"), (5, 9, "胜利日", "Victory Day"), (6, 12, "俄罗斯日", "Russia Day"), (11, 4, "民族团结日", "Unity Day")],
+        "EG": [(1, 7, "科普特圣诞节", "Coptic Christmas"), (1, 25, "革命日", "Revolution Day"), (4, 25, "西奈解放日", "Sinai Liberation Day"), (5, 1, "劳动节", "Labour Day"), (6, 30, "革命日", "Revolution Day"), (7, 23, "革命日", "Revolution Day"), (10, 6, "武装部队日", "Armed Forces Day")],
+        "ZA": [(1, 1, "元旦", "New Year's Day"), (3, 21, "人权日", "Human Rights Day"), (4, 27, "自由日", "Freedom Day"), (5, 1, "工人节", "Workers' Day"), (6, 16, "青年节", "Youth Day"), (8, 9, "全国妇女节", "Women's Day"), (9, 24, "遗产日", "Heritage Day"), (12, 16, "和解日", "Day of Reconciliation"), (12, 25, "圣诞节", "Christmas Day"), (12, 26, "友好日", "Day of Goodwill")],
+        "GB": [(1, 1, "元旦", "New Year's Day"), (12, 25, "圣诞节", "Christmas Day"), (12, 26, "节礼日", "Boxing Day")],
+        "FR": [(1, 1, "元旦", "New Year's Day"), (5, 1, "劳动节", "Labour Day"), (5, 8, "二战胜利日", "Victory Day"), (7, 14, "国庆日", "Bastille Day"), (8, 15, "圣母升天日", "Assumption Day"), (11, 1, "万圣节", "All Saints' Day"), (11, 11, "停战日", "Armistice Day"), (12, 25, "圣诞节", "Christmas Day")],
+        "DE": [(1, 1, "元旦", "New Year's Day"), (5, 1, "劳动节", "Labour Day"), (10, 3, "德国统一日", "German Unity Day"), (12, 25, "圣诞节", "Christmas Day"), (12, 26, "圣诞节次日", "Boxing Day")],
+        "IT": [(1, 1, "元旦", "New Year's Day"), (1, 6, "主显节", "Epiphany"), (4, 25, "解放日", "Liberation Day"), (5, 1, "劳动节", "Labour Day"), (6, 2, "共和国日", "Republic Day"), (8, 15, "圣母升天日", "Ferragosto"), (11, 1, "万圣节", "All Saints' Day"), (12, 8, "圣母无染原罪", "Immaculate Conception"), (12, 25, "圣诞节", "Christmas Day"), (12, 26, "圣斯特凡日", "St Stephen's Day")],
+        "US": [(1, 1, "元旦", "New Year's Day"), (6, 19, "六月节", "Juneteenth"), (7, 4, "独立日", "Independence Day"), (11, 11, "退伍军人节", "Veterans Day"), (12, 25, "圣诞节", "Christmas Day")],
+        "CA": [(1, 1, "元旦", "New Year's Day"), (7, 1, "加拿大日", "Canada Day"), (11, 11, "国殇纪念日", "Remembrance Day"), (12, 25, "圣诞节", "Christmas Day"), (12, 26, "节礼日", "Boxing Day")],
+        "BR": [(1, 1, "元旦", "New Year's Day"), (4, 21, "蒂拉登特斯日", "Tiradentes Day"), (5, 1, "劳动节", "Labour Day"), (9, 7, "独立日", "Independence Day"), (10, 12, "圣母显灵日", "Our Lady of Aparecida"), (11, 2, "万灵节", "All Souls' Day"), (11, 15, "共和国宣告日", "Proclamation of the Republic"), (11, 20, "黑人意识日", "Black Consciousness Day"), (12, 25, "圣诞节", "Christmas Day")],
+    }
+    # 规则节日: ("nth", 月, 周X(0=周一), 第几个, 名) / ("last", 月, 周X, 名) / ("easter", 偏移天数, 名)
+    _HOL_RULES = {
+        "JP": [("nth", 1, 0, 2, "成人之日", "Coming of Age Day"), ("nth", 7, 0, 3, "海之日", "Marine Day"), ("nth", 9, 0, 3, "敬老之日", "Respect for the Aged Day"), ("nth", 10, 0, 2, "体育之日", "Sports Day")],
+        "US": [("nth", 1, 0, 3, "马丁·路德·金日", "MLK Day"), ("nth", 2, 0, 3, "总统日", "Presidents' Day"), ("last", 5, 0, "阵亡将士纪念日", "Memorial Day"), ("nth", 9, 0, 1, "劳动节", "Labor Day"), ("nth", 10, 0, 2, "哥伦布日", "Columbus Day"), ("nth", 11, 3, 4, "感恩节", "Thanksgiving")],
+        "CA": [("easter", -2, "耶稣受难日", "Good Friday"), ("nth", 9, 0, 1, "劳动节", "Labour Day"), ("nth", 10, 0, 2, "感恩节", "Thanksgiving")],
+        "GB": [("easter", -2, "耶稣受难日", "Good Friday"), ("nth", 5, 0, 1, "五月银行假日", "Early May Bank Holiday"), ("last", 5, 0, "春季银行假日", "Spring Bank Holiday"), ("last", 8, 0, "夏季银行假日", "Summer Bank Holiday")],
+        "FR": [("easter", 1, "复活节星期一", "Easter Monday"), ("easter", 39, "耶稣升天日", "Ascension Day")],
+        "DE": [("easter", -2, "耶稣受难日", "Good Friday"), ("easter", 1, "复活节星期一", "Easter Monday"), ("easter", 39, "耶稣升天日", "Ascension Day"), ("easter", 50, "圣灵降临节星期一", "Whit Monday")],
+        "IT": [("easter", 1, "复活节星期一", "Easter Monday")],
+        "AU": [("easter", -2, "耶稣受难日", "Good Friday"), ("easter", 1, "复活节星期一", "Easter Monday"), ("nth", 6, 0, 2, "国王诞生日", "King's Birthday")],
+        "NZ": [("easter", -2, "耶稣受难日", "Good Friday"), ("easter", 1, "复活节星期一", "Easter Monday"), ("nth", 6, 0, 1, "国王诞生日", "King's Birthday")],
+        "ZA": [("easter", -2, "耶稣受难日", "Good Friday")],
+        "PH": [("easter", -3, "圣周四", "Maundy Thursday"), ("easter", -2, "耶稣受难日", "Good Friday"), ("last", 8, 0, "国家英雄日", "National Heroes Day")],
+        "HK": [("easter", 1, "复活节星期一", "Easter Monday")],
+        "BR": [("easter", -47, "狂欢节", "Carnival"), ("easter", -2, "耶稣受难日", "Good Friday"), ("easter", 60, "圣体节", "Corpus Christi")],
+    }
+    # 逐年表 (农历/宗教节日等无法规则推算的): 国家 -> {年: [(月, 日, 中文名, 英文名)]}; 伊斯兰节日按当地官方日历 (迪拜/土耳其/埃及从 Umm al-Qura, 东南亚从当地政府公告)
+    _HOL_TABLE = {
+        "CN": {2026: [(2, 17, "春节", "Spring Festival"), (4, 5, "清明节", "Qingming Festival"), (6, 19, "端午节", "Dragon Boat Festival"), (9, 25, "中秋节", "Mid-Autumn Festival")],
+               2027: [(2, 6, "春节", "Spring Festival"), (4, 5, "清明节", "Qingming Festival"), (6, 9, "端午节", "Dragon Boat Festival"), (9, 15, "中秋节", "Mid-Autumn Festival")]},
+        "HK": {2026: [(2, 17, "农历新年", "Lunar New Year"), (4, 5, "清明节", "Ching Ming Festival"), (5, 24, "佛诞", "Buddha's Birthday"), (6, 19, "端午节", "Dragon Boat Festival"), (9, 26, "中秋节翌日", "Day after Mid-Autumn Festival"), (10, 19, "重阳节", "Chung Yeung Festival")],
+               2027: [(2, 6, "农历新年", "Lunar New Year"), (4, 5, "清明节", "Ching Ming Festival"), (5, 13, "佛诞", "Buddha's Birthday"), (6, 9, "端午节", "Dragon Boat Festival"), (9, 16, "中秋节翌日", "Day after Mid-Autumn Festival"), (10, 8, "重阳节", "Chung Yeung Festival")]},
+        "TW": {2026: [(2, 17, "春节", "Spring Festival"), (4, 4, "儿童节", "Children's Day"), (4, 5, "清明节", "Qingming Festival"), (6, 19, "端午节", "Dragon Boat Festival"), (9, 25, "中秋节", "Mid-Autumn Festival")],
+               2027: [(2, 6, "春节", "Spring Festival"), (4, 4, "儿童节", "Children's Day"), (4, 5, "清明节", "Qingming Festival"), (6, 9, "端午节", "Dragon Boat Festival"), (9, 15, "中秋节", "Mid-Autumn Festival")]},
+        "SG": {2026: [(1, 1, "元旦", "New Year's Day"), (2, 17, "华人新年", "Chinese New Year"), (3, 21, "开斋节", "Hari Raya Puasa"), (4, 3, "耶稣受难日", "Good Friday"), (5, 1, "劳动节", "Labour Day"), (5, 27, "哈芝节", "Hari Raya Haji"), (5, 31, "卫塞节", "Vesak Day"), (8, 9, "国庆日", "National Day"), (11, 8, "屠妖节", "Deepavali"), (12, 25, "圣诞节", "Christmas Day")],
+               2027: [(1, 1, "元旦", "New Year's Day"), (2, 6, "华人新年", "Chinese New Year"), (3, 10, "开斋节", "Hari Raya Puasa"), (3, 26, "耶稣受难日", "Good Friday"), (5, 1, "劳动节", "Labour Day"), (5, 17, "哈芝节", "Hari Raya Haji"), (5, 20, "卫塞节", "Vesak Day"), (8, 9, "国庆日", "National Day"), (10, 28, "屠妖节", "Deepavali"), (12, 25, "圣诞节", "Christmas Day")]},
+        "JP": {2026: [(3, 20, "春分日", "Vernal Equinox Day"), (9, 23, "秋分日", "Autumnal Equinox Day")],
+               2027: [(3, 20, "春分日", "Vernal Equinox Day"), (9, 23, "秋分日", "Autumnal Equinox Day")]},
+        "KR": {2026: [(2, 17, "农历新年", "Seollal"), (5, 24, "佛诞", "Buddha's Birthday"), (9, 25, "中秋节", "Chuseok")],
+               2027: [(2, 6, "农历新年", "Seollal"), (5, 13, "佛诞", "Buddha's Birthday"), (9, 15, "中秋节", "Chuseok")]},
+        "ID": {2026: [(2, 17, "春节", "Chinese New Year"), (3, 19, "静居日", "Nyepi"), (3, 21, "开斋节", "Eid al-Fitr"), (4, 3, "耶稣受难日", "Good Friday"), (5, 27, "古尔邦节", "Eid al-Adha")],
+               2027: [(2, 6, "春节", "Chinese New Year"), (3, 10, "开斋节", "Eid al-Fitr"), (5, 17, "古尔邦节", "Eid al-Adha")]},
+        "PH": {2026: [(2, 17, "华人新年", "Chinese New Year"), (3, 21, "开斋节", "Eid'l Fitr"), (5, 27, "古尔邦节", "Eid'l Adha")],
+               2027: [(2, 6, "华人新年", "Chinese New Year"), (3, 10, "开斋节", "Eid'l Fitr"), (5, 17, "古尔邦节", "Eid'l Adha")]},
+        "IN": {2026: [(3, 4, "洒红节", "Holi"), (3, 20, "开斋节", "Eid al-Fitr"), (5, 27, "古尔邦节", "Eid al-Adha"), (10, 20, "十胜节", "Dussehra"), (11, 8, "排灯节", "Diwali")],
+               2027: [(3, 10, "开斋节", "Eid al-Fitr"), (3, 22, "洒红节", "Holi"), (5, 17, "古尔邦节", "Eid al-Adha"), (10, 28, "排灯节", "Diwali")]},
+        "NZ": {2026: [(7, 10, "毛利新年", "Matariki")]},
+        "AE": {2026: [(3, 20, "开斋节", "Eid al-Fitr"), (5, 27, "古尔邦节", "Eid al-Adha")],
+               2027: [(3, 9, "开斋节", "Eid al-Fitr"), (5, 16, "古尔邦节", "Eid al-Adha")]},
+        "TR": {2026: [(3, 20, "开斋节", "Eid al-Fitr"), (5, 27, "古尔邦节", "Eid al-Adha")],
+               2027: [(3, 9, "开斋节", "Eid al-Fitr"), (5, 16, "古尔邦节", "Eid al-Adha")]},
+        "EG": {2026: [(3, 20, "开斋节", "Eid al-Fitr"), (5, 27, "古尔邦节", "Eid al-Adha")],
+               2027: [(3, 9, "开斋节", "Eid al-Fitr"), (5, 16, "古尔邦节", "Eid al-Adha")]},
+    }
+
+    @staticmethod
+    def _easter_sunday(year):
+        """公历复活节 (Gregorian computus), 供规则节日推算"""
+        a, b, c = year % 19, year // 100, year % 100
+        d, e = b // 4, b % 4
+        f = (b + 8) // 25
+        g = (b - f + 1) // 3
+        h = (19 * a + b - d - g + 15) % 30
+        i, k = c // 4, c % 4
+        l = (32 + 2 * e + 2 * i - h - k) % 7
+        m = (a + 11 * h + 22 * l) // 451
+        month = (h + l - 7 * m + 114) // 31
+        day = (h + l - 7 * m + 114) % 31 + 1
+        from datetime import date as _d
+        return _d(year, month, day)
+
+    @classmethod
+    def _holidays_for(cls, cc, year):
+        """某国家某年的节日列表 [(date, 中文名, 英文名)] 按日期排序; 无数据返回空表"""
+        from datetime import date as _d, timedelta as _td
+        out, seen = [], set()
+        def add(dt, zh, en):
+            if dt is not None and (dt, zh) not in seen:
+                seen.add((dt, zh)); out.append((dt, zh, en))
+        for mo, dy, zh, en in cls._HOL_FIXED.get(cc, []):
+            try: add(_d(year, mo, dy), zh, en)
+            except ValueError: pass
+        for rule in cls._HOL_RULES.get(cc, []):
+            kind = rule[0]
+            if kind == "easter":
+                add(cls._easter_sunday(year) + _td(days=rule[1]), rule[2], rule[3])
+            elif kind == "nth":
+                _k, mo, wd, n, zh, en = rule
+                first = _d(year, mo, 1)
+                add(first + _td(days=(wd - first.weekday()) % 7 + 7 * (n - 1)), zh, en)
+            elif kind == "last":
+                _k, mo, wd, zh, en = rule
+                last = _d(year, 12, 31) if mo == 12 else _d(year, mo + 1, 1) - _td(days=1)
+                add(last - _td(days=(last.weekday() - wd) % 7), zh, en)
+        for mo, dy, zh, en in cls._HOL_TABLE.get(cc, {}).get(year, []):
+            try: add(_d(year, mo, dy), zh, en)
+            except ValueError: pass
+        out.sort(key=lambda x: x[0])
+        return out
+
+    def _clock_country(self, tzname):
+        """时区名 -> 节日数据国家码: 精选城市内置映射, 其余查 tzdata 的 zone1979.tab, 查不到返回 None"""
+        if tzname is None: return "CN" if self.lang != "English" else "US"  # 本地卡: 按界面语言取 (中文=中国, 英文=美国)
+        cc = self._CLOCK_TZ_COUNTRY.get(tzname)
+        if cc: return cc
+        cache = getattr(self, "_zone_cc_cache", None)
+        if cache is None:
+            cache = {}
+            try:
+                import importlib.resources as _ir
+                txt = _ir.files("tzdata").joinpath("zone1979.tab").read_text(encoding="utf-8")
+                for ln in txt.splitlines():
+                    if ln and not ln.startswith("#"):
+                        p = ln.split("\t")
+                        if len(p) >= 3 and p[2] not in cache: cache[p[2]] = p[0]
+            except Exception: pass
+            self._zone_cc_cache = cache
+        return cache.get(tzname)
+
+    def _holiday_text(self, cc, day):
+        """卡片节日行文案: 今天是节日 -> 「今日节日: X」; 否则 -> 「下一个节日: X · M月D日」; 无数据返回空串"""
+        if not cc: return ""
+        en = self.lang == "English"
+        for yr in (day.year, day.year + 1):
+            for dt, zh, nm in self._holidays_for(cc, yr):
+                if dt == day:
+                    return f"{self.t('clk_hol_today', '今日节日')}: {nm if en else zh}"
+                if dt > day:
+                    ds = dt.strftime("%b %d") if en else f"{dt.month}月{dt.day}日"
+                    return f"{self.t('clk_hol_next', '下一个节日')}: {nm if en else zh} · {ds}"
+        return ""
+
+    def _cal_render(self):
+        """日历渲染 (本地月历): 今天高亮, 周末红字, 本地节日标在格子里; _cal_ym 为 None 时显示本月"""
+        grid = getattr(self, "_cal_grid", None)
+        if grid is None: return
+        import calendar as _calmod
+        from datetime import date as _d
+        for w in grid.winfo_children(): w.destroy()
+        today = _d.today()
+        ym = getattr(self, "_cal_ym", None) or (today.year, today.month)
+        y, m = ym
+        self._cal_ym = ym
+        try: self._cal_title.set(f"{_calmod.month_name[m]} {y}" if self.lang == "English" else f"{y}年{m}月")
+        except Exception: pass
+        cc = "CN" if self.lang != "English" else "US"
+        hols = {(dt.month, dt.day): (zh, en) for dt, zh, en in self._holidays_for(cc, y)}
+        en = self.lang == "English"
+        wds = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] if en else ["一", "二", "三", "四", "五", "六", "日"]
+        for di, wdn in enumerate(wds):
+            tk.Label(grid, text=wdn, font=self._ui_font(9, True), background="#FFFFFF",
+                     foreground="#C44536" if di >= 5 else self.UI_MUTED).grid(row=0, column=di, sticky="ew", pady=(0, 2))
+        for c in range(7): grid.columnconfigure(c, weight=1, uniform="cal")
+        for wi, wk in enumerate(_calmod.monthcalendar(y, m)):
+            for di, dd in enumerate(wk):
+                if dd == 0: continue
+                is_today = (y, m, dd) == (today.year, today.month, today.day)
+                cellbg = self.UI_ACCENT if is_today else "#FFFFFF"
+                cell = tk.Frame(grid, background=cellbg); cell.grid(row=wi + 1, column=di, sticky="ew", padx=1, pady=1)
+                tk.Label(cell, text=str(dd), font=self._ui_font(11, True), background=cellbg,
+                         foreground="#FFFFFF" if is_today else ("#C44536" if di >= 5 else self.UI_TEXT)).pack(anchor="w", padx=6, pady=(3, 0))
+                h = hols.get((m, dd))
+                tk.Label(cell, text=(h[1] if en else h[0]) if h else "", font=self._ui_font(8), background=cellbg,
+                         foreground="#FFFFFF" if is_today else "#C44536").pack(anchor="w", padx=6, pady=(0, 3))
+
     def open_world_clock(self):
         self._nav_show("clock")
-        """世界时间 (工具栏按钮): 盖住主窗口下半区"""
+        """时间天气 (工具栏按钮): 盖住主窗口下半区"""
         self._show_clock_panel()
 
     def _wx_icon(self, cat):
@@ -7556,6 +7746,12 @@ try {
         self._calc_bind(False)
         self._forget_aux_panels()
         self._clock_panel.pack(fill="both", expand=True, before=self._status_sep)
+        def _clock_wheel(e):
+            cv = getattr(self, "_clock_scv", None)
+            if cv is not None:
+                try: cv.yview_scroll(int(-e.delta / 120), "units")
+                except Exception: pass
+        self.bind_all("<MouseWheel>", _clock_wheel)
         aid = getattr(self, "_clock_after", None)
         if aid:
             try: self.after_cancel(aid)
@@ -7611,7 +7807,7 @@ try {
         panel = tk.Frame(self._content, background=self.UI_BG); self._clock_panel = panel
         W = self.UI_SURFACE
         head = tk.Frame(panel, background=self.UI_BG); head.pack(fill="x", padx=14, pady=(10, 4))
-        self._panel_title(head, self.t("world_clock", "世界时钟"), "clock")
+        self._panel_title(head, self.t("world_clock", "时间天气"), "clock")
         back = tk.Label(head, text=self.t("cmn_back", "返回"), font=self._ui_font(9), background=self.UI_BG, foreground=self.UI_MUTED, cursor="hand2")
         back.pack(side="right")
         back.bind("<Button-1>", lambda e: self._show_main_view())
@@ -7674,16 +7870,25 @@ try {
         self._conv_warn = tk.StringVar(value="")
         tk.Label(conv, textvariable=self._conv_warn, font=self._ui_font(9), background="#FFFFFF", foreground="#D64545").pack(anchor="w", padx=12, pady=(0, 6))
         self._conv_msg = ""
-        gridf = tk.Frame(panel, background=self.UI_BG); gridf.pack(fill="both", expand=True, padx=10, pady=(4, 10))
+        scv = tk.Canvas(panel, background=self.UI_BG, highlightthickness=0, borderwidth=0); self._clock_scv = scv
+        ssb = ttk.Scrollbar(panel, orient="vertical", command=scv.yview)
+        scv.configure(yscrollcommand=ssb.set)
+        ssb.pack(side="right", fill="y"); scv.pack(fill="both", expand=True, padx=(10, 0), pady=(4, 10))
+        inner = tk.Frame(scv, background=self.UI_BG)
+        swin = scv.create_window((0, 0), window=inner, anchor="nw")
+        inner.bind("<Configure>", lambda e: scv.configure(scrollregion=scv.bbox("all")))
+        scv.bind("<Configure>", lambda e: scv.itemconfigure(swin, width=e.width))
+        gridf = tk.Frame(inner, background=self.UI_BG); gridf.pack(fill="x", padx=2, pady=(2, 6))
         items = []
         weather = []
+        hols = []
         cities = [(self.t("clk_local", "本地"), None, None)] + list(self._clock_selected())
         for idx, (name, tzname, stdh) in enumerate(cities):
-            r, c = divmod(idx, 4)
+            r, c = divmod(idx, 3)
             gridf.columnconfigure(c, weight=1); gridf.rowconfigure(r, weight=1)
             # 圆角卡片 (Jane 2026-11-27: 和文本翻译框一样不要直角): 底层 Canvas 画圆角白底+边框
             card = tk.Frame(gridf, background=self.UI_BG)
-            card.grid(row=r, column=c, sticky="nsew", padx=4, pady=4)
+            card.grid(row=r, column=c, sticky="new", padx=6, pady=6)
             ccv = tk.Canvas(card, background=self.UI_BG, highlightthickness=0, borderwidth=0)
             ccv.place(x=0, y=0, relwidth=1, relheight=1)
             def draw_card_round(_e=None, cv_=ccv):
@@ -7693,31 +7898,33 @@ try {
                 pid = cv_.create_polygon(_rrect_pts(w - 2, h - 2, 12), smooth=True, fill="#FFFFFF", outline=self.UI_BORDER, tags="rr")
                 cv_.move(pid, 1, 1)
             ccv.bind("<Configure>", draw_card_round)
-            trow2 = tk.Frame(card, background=W); trow2.pack(fill="x", padx=12, pady=(10, 0))
-            tk.Label(trow2, text=name, font=self._ui_font(11, True), background=W, foreground=self.UI_ACCENT if idx == 0 else self.UI_TEXT).pack(side="left")
+            trow2 = tk.Frame(card, background=W); trow2.pack(fill="x", padx=14, pady=(12, 0))
+            tk.Label(trow2, text=name, font=self._ui_font(13, True), background=W, foreground=self.UI_ACCENT if idx == 0 else self.UI_TEXT).pack(side="left")
             sh = tk.Label(trow2, text=self.t("clk_share", "分享"), font=self._ui_font(9), background=W, foreground=self.UI_MUTED, cursor="hand2")
             sh.pack(side="right")
             sh.bind("<Enter>", lambda e, w=sh: w.configure(foreground=self.UI_ACCENT))
             sh.bind("<Leave>", lambda e, w=sh: w.configure(foreground=self.UI_MUTED))
-            tl = tk.Label(card, text="--:--:--", font=self._ui_font(19, True), background=W, foreground=self.UI_TEXT)
+            tl = tk.Label(card, text="--:--:--", font=self._ui_font(24, True), background=W, foreground=self.UI_TEXT)
             tl.pack(anchor="w", padx=12)
-            dl = tk.Label(card, text="", font=self._ui_font(9), background=W, foreground=self.UI_MUTED)
+            dl = tk.Label(card, text="", font=self._ui_font(10), background=W, foreground=self.UI_MUTED)
             dl.pack(anchor="w", padx=12)
-            fl = tk.Label(card, text="", font=self._ui_font(9), background=W, foreground=self.UI_MUTED)
+            fl = tk.Label(card, text="", font=self._ui_font(10), background=W, foreground=self.UI_MUTED)
             fl.pack(anchor="w", padx=12)
             prow = tk.Frame(card, background=W); prow.pack(anchor="w", padx=12)
             pdot = tk.Label(prow, text="●", font=self._ui_font(8), background=W, foreground=self.UI_MUTED)
             pdot.pack(side="left")
-            plab = tk.Label(prow, text="", font=self._ui_font(9), background=W, foreground=self.UI_MUTED)
+            plab = tk.Label(prow, text="", font=self._ui_font(10), background=W, foreground=self.UI_MUTED)
             plab.pack(side="left", padx=(3, 0))
             wrow = tk.Frame(card, background=W); wrow.pack(anchor="w", padx=12, pady=(4, 0))
             il = tk.Label(wrow, background=W); il.pack(side="left")
-            wl = tk.Label(wrow, text="", font=self._ui_font(12, True), background=W, foreground="#3D4756")
+            wl = tk.Label(wrow, text="", font=self._ui_font(15, True), background=W, foreground="#3D4756")
             wl.pack(side="left", padx=(5, 0))
-            dl2 = tk.Label(wrow, text="", font=self._ui_font(10), background=W, foreground=self.UI_MUTED)
+            dl2 = tk.Label(wrow, text="", font=self._ui_font(11), background=W, foreground=self.UI_MUTED)
             dl2.pack(side="left", padx=(4, 0))
-            tip = tk.Label(card, text="", font=self._ui_font(9), background=W, foreground="#B26A00", wraplength=215, justify="left")
-            tip.pack(anchor="w", padx=12, pady=(3, 10))
+            hl = tk.Label(card, text="", font=self._ui_font(10), background=W, foreground="#C44536")
+            hl.pack(anchor="w", padx=14, pady=(3, 0))
+            tip = tk.Label(card, text="", font=self._ui_font(9), background=W, foreground="#B26A00", wraplength=300, justify="left")
+            tip.pack(anchor="w", padx=14, pady=(3, 12))
             tz = None if tzname is None else self._clock_tz(tzname, stdh)
             items.append((tz, tl, dl, fl, pdot, plab))
             wkey = tzname if tzname is not None else "__local__"
@@ -7744,8 +7951,38 @@ try {
             cached = getattr(self, "_wx_data", {}).get(wkey)
             if cached: self._wx_fill_row(row3, cached)
             weather.append((wkey, tzname, name, row3))
+            hols.append((hl, tzname))
         self._clock_items = items
         self._clock_weather = weather
+        self._clock_hols = [(hl, self._clock_country(tzn)) for hl, tzn in hols]
+        self._clock_hol_dates = {}
+        # 日历 (本地月历, 在卡片区下方; 跟随滚动区一起滚)
+        calf = tk.Frame(inner, background=self.UI_BG); calf.pack(fill="x", padx=2, pady=(2, 4))
+        self._rounded_backing(calf, radius=10, fill="#FFFFFF")
+        chead = tk.Frame(calf, background="#FFFFFF"); chead.pack(fill="x", padx=12, pady=(10, 2))
+        tk.Label(chead, text=self.t("clk_cal", "日历"), font=self._ui_font(11, True), background="#FFFFFF", foreground=self.UI_TEXT).pack(side="left")
+        self._cal_title = tk.StringVar(value="")
+        tk.Label(chead, textvariable=self._cal_title, font=self._ui_font(10), background="#FFFFFF", foreground=self.UI_MUTED).pack(side="left", padx=8)
+        def _cal_shift(delta):
+            from datetime import date as _d
+            y, m = getattr(self, "_cal_ym", None) or (_d.today().year, _d.today().month)
+            m += delta
+            y, m = y + (m - 1) // 12, (m - 1) % 12 + 1
+            self._cal_ym = (y, m); self._cal_render()
+        def _cal_home():
+            self._cal_ym = None; self._cal_render()
+        for txt, cmd in (("›", lambda: _cal_shift(1)), ("‹", lambda: _cal_shift(-1))):
+            lb = tk.Label(chead, text=txt, font=self._ui_font(13, True), background="#FFFFFF", foreground=self.UI_MUTED, cursor="hand2")
+            lb.pack(side="right", padx=4); lb.bind("<Button-1>", lambda e, f=cmd: f())
+            lb.bind("<Enter>", lambda e, w=lb: w.configure(foreground=self.UI_ACCENT))
+            lb.bind("<Leave>", lambda e, w=lb: w.configure(foreground=self.UI_MUTED))
+        hb = tk.Label(chead, text=self.t("clk_today_btn", "回到今天"), font=self._ui_font(9), background="#FFFFFF", foreground=self.UI_MUTED, cursor="hand2")
+        hb.pack(side="right", padx=4); hb.bind("<Button-1>", lambda e: _cal_home())
+        hb.bind("<Enter>", lambda e: hb.configure(foreground=self.UI_ACCENT))
+        hb.bind("<Leave>", lambda e: hb.configure(foreground=self.UI_MUTED))
+        self._cal_grid = tk.Frame(calf, background="#FFFFFF"); self._cal_grid.pack(fill="x", padx=12, pady=(2, 10))
+        self._cal_ym = None
+        self._cal_render()
 
     def _clock_selected(self):
         """当前要显示的城市 (目录顺序): 读 [Config] ClockCities (逗号分隔的时区名), 没设置过用默认 11 城; 本地卡片永远第一张, 不在这里面"""
@@ -7760,7 +7997,7 @@ try {
             if e is not None: picked.append(e)
         if not picked:
             picked = [e for e in (self._clock_entry(t) for t in self._CLOCK_DEFAULT) if e is not None]
-        return picked[:15]
+        return picked[:11]
 
     def _rebuild_clock_panel(self):
         p = getattr(self, "_clock_panel", None)
@@ -7826,10 +8063,10 @@ try {
         try: self._clockset_entry.focus_set()
         except Exception: pass
     def _build_clockset_panel(self):
-        """世界时间城市选择面板: 精选城市直接勾, 也可搜索全球所有时区城市 (英文名如 Tokyo); 最多 15 个 (本地不算)"""
+        """时间天气城市选择面板: 精选城市直接勾, 也可搜索全球所有时区城市 (英文名如 Tokyo); 最多 11 个 (本地不算)"""
         panel = tk.Frame(self._content, background=self.UI_BG); self._clockset_panel = panel
         head = tk.Frame(panel, background=self.UI_BG); head.pack(fill="x", padx=14, pady=(10, 4))
-        self._panel_title(head, self.t("clk_pick_title", "选择世界时间城市"), "clock")
+        self._panel_title(head, self.t("clk_pick_title", "选择时间天气城市"), "clock")
         back = tk.Label(head, text=self.t("cmn_back", "返回"), font=self._ui_font(9), background=self.UI_BG, foreground=self.UI_MUTED, cursor="hand2")
         back.pack(side="right")
         back.bind("<Button-1>", lambda e: self._show_clock_panel())
@@ -7858,7 +8095,7 @@ try {
         ttk.Button(bar, text=self.t("cmn_ok", "确定"), style="Accent.TButton", command=self._clockset_ok).pack(side="right")
         ttk.Button(bar, text=self.t("cmn_cancel", "取消"), command=self._show_clock_panel).pack(side="right", padx=6)
     def _clockset_refresh_cnt(self):
-        self._clockset_cnt.config(text=f"{self.t('clk_selected', '已选')} {len(self._clockset_selected)} / 15")
+        self._clockset_cnt.config(text=f"{self.t('clk_selected', '已选')} {len(self._clockset_selected)} / 11")
     def _clockset_render(self):
         inner = self._clockset_inner; selected = self._clockset_selected
         for w in inner.winfo_children(): w.destroy()
@@ -7883,9 +8120,9 @@ try {
             v = tk.BooleanVar(value=tz in selected)
             def on_toggle(t=tz, var=v):
                 if var.get():
-                    if len(selected) >= 15:
+                    if len(selected) >= 11:
                         var.set(False)
-                        messagebox.showinfo(self.t("world_clock", "世界时钟"), self.t("clk_max", "最多选 15 个城市（本地不算）"), parent=self)
+                        messagebox.showinfo(self.t("world_clock", "时间天气"), self.t("clk_max", "最多选 11 个城市（本地不算）"), parent=self)
                         return
                     selected.add(t)
                 else:
@@ -7907,12 +8144,12 @@ try {
             messagebox.showinfo(self.t("world_clock", "世界时钟"), self.t("clk_min", "至少选一个城市"), parent=self); return
         cat_order = [tz for _n, tz, _h in self._CLOCK_CATALOG if tz in selected]
         others = sorted(tz for tz in selected if tz not in set(cat_order))
-        picked = (cat_order + others)[:15]
+        picked = (cat_order + others)[:11]
         if not self.cfg.has_section("Config"): self.cfg.add_section("Config")
         self.cfg.set("Config", "ClockCities", ",".join(picked)); self.save_config()
         self._rebuild_clock_panel()
         self._show_clock_panel()
-        self.status.set(f"{self.t('clk_set_done', '世界时间已设置')} {len(picked)} {self.t('clk_cities', '个城市')}")
+        self.status.set(f"{self.t('clk_set_done', '时间天气已设置')} {len(picked)} {self.t('clk_cities', '个城市')}")
 
     # ---------- 卡片天气 (wttr.in 首选, Open-Meteo 兜底; 坐标: 精选城市内置, 其余按地名查, 本地按 IP 定位) ----------
     _CLOCK_GEO = {"Asia/Shanghai": (39.90, 116.40), "Asia/Hong_Kong": (22.32, 114.17), "Asia/Taipei": (25.03, 121.57),
@@ -8126,7 +8363,7 @@ try {
         from datetime import datetime
         now_local = datetime.now().astimezone()
         loff = now_local.utcoffset()
-        for tz, tl, dl, fl, pdot, plab in getattr(self, "_clock_items", []):
+        for idx, (tz, tl, dl, fl, pdot, plab) in enumerate(getattr(self, "_clock_items", [])):
             try:
                 dt = now_local if tz is None else now_local.astimezone(tz)
                 tl.config(text=dt.strftime("%H:%M:%S"))
@@ -8141,6 +8378,18 @@ try {
                     else:
                         ds = f"{abs(diff):.1f}".rstrip("0").rstrip(".")
                         fl.config(text=f"{self.t('clk_ahead', '比本地快') if diff > 0 else self.t('clk_behind', '比本地慢')} {ds} {self.t('clk_hours', '小时')}")
+                _hols = getattr(self, "_clock_hols", [])
+                if idx < len(_hols):
+                    _hl, _cc = _hols[idx]
+                    _dk = dt.date()
+                    if getattr(self, "_clock_hol_dates", {}).get(idx) != _dk:
+                        self._clock_hol_dates[idx] = _dk
+                        _hl.config(text=self._holiday_text(_cc, _dk))
+            except Exception: pass
+        _ld = now_local.date()
+        if getattr(self, "_cal_seen_date", None) != _ld:
+            self._cal_seen_date = _ld
+            try: self._cal_render()
             except Exception: pass
         self._maybe_fetch_weather()
         self._clock_after = self.after(1000, lambda: self._clock_tick(gen))
