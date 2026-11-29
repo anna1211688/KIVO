@@ -41,18 +41,18 @@ class ChatCardTests(unittest.TestCase):
         self.assertIn('background=parent.cget("background")', seg)
 
     def test_all_chips_survive(self):
-        for name in ('chip("copy"', 'chip("speak"', 'chip("reply"', 'chip("regen"'):
+        for name in ('chip("copy"', 'chip("speak"', 'chip("ask"', 'chip("regen"'):
             self.assertIn(name, self.panel)
         self.assertIn('last_regen["lbl"] = chip("regen"', self.panel)  # 摘旧 regen 的引用还在
         self.assertIn('self.t("ai_continue", "继续")', self.panel)
 
     def test_thumbs_and_share_removed(self):
-        # 用户要求: 点赞/点踩/分享没实际作用, 去掉; 分享的位置改「回复」
+        # 用户要求: 点赞/点踩/分享没实际作用, 去掉; 分享的位置先改「回复」, v1.7.7 再改豆包式「追问」
         for gone in ('chip("share"', 'chip("up_on"', 'chip("down_on"', "_ai_fb", "do_share"):
             self.assertNotIn(gone, self.panel)
-        self.assertIn("def do_reply(t=text):", self.panel)
-        self.assertIn("【回复: {q}】", self.panel)  # 引用头写进输入框
-        self.assertIn('"reply": _chip_icon(_draw_reply)', SOURCE)
+        self.assertIn("def do_ask(t=text):", self.panel)
+        self.assertIn("【追问: {q}】", self.panel)  # 发送时引用头拼进消息 (见 test_ai_ask_v177)
+        self.assertIn('"ask": _chip_icon(_draw_quote)', SOURCE)
 
     def test_card_min_width_for_chips(self):
         self.assertIn("acts_min = 3 * 34", self.panel)  # 短回复时卡不能窄于图标行 (现 3 个常驻图标)
