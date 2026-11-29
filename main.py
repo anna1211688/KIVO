@@ -644,6 +644,8 @@ def _open_url_loose(req, timeout=None):
     """普通打开方式: 允许正常跨主机跳转, 同样自动跟随代理 (天气/汇率/更新/在线翻译等)。"""
     return _build_net_opener(False).open(req, timeout=timeout)
 
+
+
 # ---------- v1.7.3 无水印下载增强: 小红书直连解析 + cookies.txt 合并 (纯函数, 可单测) ----------
 # 小红书对桌面 UA 会把帖子页甩到登录页, 但手机 UA 打开分享链接时帖子数据 (__INITIAL_STATE__)
 # 就写在 H5 页面里, 免登录可解析; yt-dlp 走桌面路线必然撞登录墙, 故小红书改走这里直连,
@@ -655,8 +657,9 @@ def _dl_is_xhs_url(url):
     from urllib.parse import urlsplit as _us
     try: host = _us(url or "").hostname or ""
     except Exception: return False
-    return (host.endswith("xiaohongshu.com") or host.endswith("xhslink.cn")
-            or host.endswith("xhslink.com") or host.endswith("rednote.com"))
+    # 必须整域或子域匹配: 裸 endswith 会把 fake-xiaohongshu.com 也认成小红书 (2026-11-29 审查)
+    return any(host == d or host.endswith("." + d)
+               for d in ("xiaohongshu.com", "xhslink.cn", "xhslink.com", "rednote.com"))
 
 def _dl_unwrap_login_url(url):
     """平台把未登录访问甩到 /login?redirectPath=<真实地址> 时, 把真实地址拆出来。"""
@@ -2326,7 +2329,7 @@ class App(tk.Tk):
                 try: tag = probe(page_url)
                 except Exception: tag = ""
                 if tag: break
-            if tag and re.match(r"v?\d+\.\d+\.\d+", tag):
+            if tag and re.fullmatch(r"v?\d+\.\d+\.\d+", tag):  # fullmatch: 只锚开头的话 v1.7.4.杂质 也能混过守卫去拼下载地址 (2026-11-29 审查)
                 html_url, setup_url, setup_name, sig_url = self._release_from_tag(tag, repo_base)
                 return tag, html_url, setup_url, setup_name, sig_url
             res = self._fetch_release_via_api(api_url, is_mirror)
@@ -2571,11 +2574,16 @@ class App(tk.Tk):
             raise
     def _import_backup(self, path):
         import zipfile
+        def _read_capped(zf, name, limit):
+            # 限量读条目: 最多读 limit+1 字节。zip 头声明的未压缩大小可造假, 先全量解压再查长度, 解压炸弹会先吃满内存 (2026-11-29 审查)
+            with zf.open(name) as fh: data = fh.read(limit + 1)
+            if len(data) > limit: raise ValueError("backup entry too large")
+            return data
         with zipfile.ZipFile(path) as z:
             marker = "kivo_backup.json" if "kivo_backup.json" in z.namelist() else ("spst_backup.json" if "spst_backup.json" in z.namelist() else None)
             if marker is None: raise ValueError("not a KIVO backup")
             try:  # 标记文件里的 app 字段也要对得上 (2026-11-27 审查): 只认文件名的话, 任意带同名空文件的 zip 都能过第一道门
-                meta = json.loads(z.read(marker).decode("utf-8", "replace"))
+                meta = json.loads(_read_capped(z, marker, 1024 * 1024).decode("utf-8", "replace"))
                 if str(meta.get("app") or "") not in ("KIVO", "SPST"): raise ValueError("not a KIVO backup")
             except ValueError: raise
             except Exception: raise ValueError("not a KIVO backup")
@@ -2597,8 +2605,7 @@ class App(tk.Tk):
                         total_image_bytes += declared
                         if total_image_bytes > 128 * 1024 * 1024:
                             raise ValueError("chat images in backup too large")
-                    data = z.read(name)
-                    if len(data) > limit: raise ValueError("backup entry too large")
+                    data = _read_capped(z, name, limit)  # 流式限读 (声明大小查完还要防实际膨胀)
                     if name.startswith("ai_chat_images/"):
                         try:
                             from io import BytesIO
@@ -11437,7 +11444,7 @@ try {
     def _safe_eval_math(expr):
         """安全算术求值: 只允许数字与 + - * / % ( ) . 空格, AST 白名单求值, 不合法返回 None。"""
         import ast as _ast, operator
-        if not expr or not re.fullmatch(r"[0-9+\-*/%().\s]+", expr): return None
+        if not expr or len(expr) > 200 or not re.fullmatch(r"[0-9+\-*/%().\s]+", expr): return None  # 限长: 防粘贴超长连乘式空转 (2026-11-29 审查)
         ops = {_ast.Add: operator.add, _ast.Sub: operator.sub, _ast.Mult: operator.mul,
                _ast.Div: operator.truediv, _ast.Mod: operator.mod, _ast.USub: operator.neg,
                _ast.UAdd: operator.pos}
