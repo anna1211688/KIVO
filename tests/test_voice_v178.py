@@ -67,7 +67,37 @@ class ErrorHintTests(unittest.TestCase):
         self.assertEqual(self.App._voice_error_hint(""), "")
 
 
+class CandidateTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("kivo_main", ROOT / "main.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        cls.App = mod.App
+
+    def test_zhipu_candidates(self):
+        c = self.App._voice_model_candidates({"base": "https://open.bigmodel.cn/api/paas/v4"}, "whisper-1")
+        self.assertEqual(c[0], "whisper-1")  # 当前值保首位不丢
+        self.assertIn("glm-asr-2512", c)
+
+    def test_openai_candidates(self):
+        c = self.App._voice_model_candidates({"base": "https://api.openai.com/v1"}, "whisper-1")
+        self.assertIn("gpt-4o-transcribe", c)
+
+    def test_custom_current_kept_first(self):
+        c = self.App._voice_model_candidates({"base": "https://example.com/v1"}, "my-asr")
+        self.assertEqual(c[0], "my-asr")
+        self.assertIn("whisper-1", c)
+
+
 class WiringTests(unittest.TestCase):
+    def test_panel_uses_combobox(self):
+        seg = ast.get_source_segment(SOURCE, _method("_build_voice_panel"))
+        self.assertIn("self._voice_model_combo = ttk.Combobox", seg)
+        self.assertIn("self._voice_model_candidates(", seg)
+        seg2 = ast.get_source_segment(SOURCE, _method("_show_voice_panel"))
+        self.assertIn("combo.configure(values=", seg2)
     def test_transcribe_one_resolves_model(self):
         seg = ast.get_source_segment(SOURCE, _method("_voice_transcribe_one"))
         self.assertIn("self._voice_resolve_model(cfg, self._voice_stt_model())", seg)
