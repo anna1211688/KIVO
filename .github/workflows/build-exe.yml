@@ -39,7 +39,14 @@ jobs:
           for sub in ("transformers", "tools", "quantization", "datasets", "backend"):
             rm(os.path.join(sp, "onnxruntime", sub))
           print("slim done")
-      - run: pyinstaller --noconfirm --onefile --windowed --name KIVO --icon KIVO.ico --collect-all rapidocr_onnxruntime --collect-all onnxruntime --collect-all tzdata --collect-all yt_dlp --add-data "Config.ini;." --add-data "ding.wav;." --add-data "Chinese.ini;Language" --add-data "English.ini;Language" main.py --exclude-module matplotlib --exclude-module pandas --exclude-module scipy
+  - name: Fetch bundled ffmpeg (pinned, hash-verified)
+    run: |
+      Invoke-WebRequest -Uri "https://github.com/GyanD/codexffmpeg/releases/download/7.1.1/ffmpeg-7.1.1-essentials_build.zip" -OutFile "ffmpeg.zip"
+      if ((Get-FileHash "ffmpeg.zip" -Algorithm SHA256).Hash -ne "04861D3339C5EBE38B56C19A15CF2C0CC97F5DE4FA8910E4D47E5E6404E4A2D4") { throw "ffmpeg zip sha256 mismatch" }
+      Expand-Archive "ffmpeg.zip" -DestinationPath "ffmpeg_pkg" -Force
+      Copy-Item "ffmpeg_pkg\ffmpeg-7.1.1-essentials_build\bin\ffmpeg.exe" "ffmpeg.exe"
+      Copy-Item "ffmpeg_pkg\ffmpeg-7.1.1-essentials_build\LICENSE" "ffmpeg_LICENSE.txt"
+      - run: pyinstaller --noconfirm --onefile --windowed --name KIVO --icon KIVO.ico --collect-all rapidocr_onnxruntime --collect-all onnxruntime --collect-all tzdata --collect-all yt_dlp --add-data "Config.ini;." --add-data "ding.wav;." --add-data "Chinese.ini;Language" --add-data "English.ini;Language" --add-binary "ffmpeg.exe;." --add-data "ffmpeg_LICENSE.txt;." main.py --exclude-module matplotlib --exclude-module pandas --exclude-module scipy
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: KIVO-Windows
