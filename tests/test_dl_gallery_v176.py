@@ -29,8 +29,13 @@ class DlGalleryTests(unittest.TestCase):
 
     def test_gallery_helpers_exist(self):
         for name in ("def show_gallery(", "def gallery_download(", "def dl_fetch_file(",
-                     "def load_thumbs(", "def resolve_outdir(", "def gallery_batch("):
+                     "def load_thumbs(", "def resolve_outdir(", "def gallery_batch(",
+                     "def show_preview(", "def _open_preview("):
             self.assertIn(name, self.panel)
+
+    def test_preview_button_on_cards(self):
+        self.assertIn('text=self.t("dl_preview", "预览")', self.panel)
+        self.assertIn("show_preview(gallery[\"items\"][i2])", self.panel)
 
     def test_work_xhs_uses_shared_fetch_and_gallery(self):
         seg = ast.get_source_segment(SOURCE, _method("work_xhs"))
@@ -51,7 +56,8 @@ class DlGalleryTests(unittest.TestCase):
         zh = (ROOT / "Chinese.ini").read_text(encoding="utf-8")
         en = (ROOT / "English.ini").read_text(encoding="utf-8")
         for key in ("dl_sel_all=", "dl_batch=", "dl_one=", "dl_item_image=", "dl_item_video=",
-                    "dl_loading_img=", "dl_gallery_hint=", "dl_none_selected=", "dl_saved_word="):
+                    "dl_loading_img=", "dl_gallery_hint=", "dl_none_selected=", "dl_saved_word=",
+                    "dl_preview=", "dl_no_preview="):
             self.assertIn("\n" + key, "\n" + zh)
             self.assertIn("\n" + key, "\n" + en)
 
