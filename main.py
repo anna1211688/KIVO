@@ -6132,13 +6132,13 @@ try {
             return -1
         def draw():
             cv.delete("all")
-            cv.create_polygon(_rrect_pts(W, H, 12), smooth=True, fill="#FFFFFF", outline="#D9E2EE")
+            cv.create_polygon(_rrect_pts(W, H, 12), smooth=True, fill=self.UI_SURFACE, outline=self.UI_BORDER)
             yy = 6
             for idx, (kind, it) in enumerate(rows):
                 if kind == "sep":
-                    cv.create_line(14, yy + 4, W - 14, yy + 4, fill="#E4EAF2"); yy += 9; continue
+                    cv.create_line(14, yy + 4, W - 14, yy + 4, fill=self.UI_BORDER); yy += 9; continue
                 if hover["i"] == idx:
-                    pid = cv.create_polygon(_rrect_pts(W - 12, 30, 8), smooth=True, fill="#EDF3FF", outline="#EDF3FF")
+                    pid = cv.create_polygon(_rrect_pts(W - 12, 30, 8), smooth=True, fill=self.UI_HOVER, outline=self.UI_HOVER)
                     cv.move(pid, 6, yy + 3)
                 tx = 14
                 if it.get("icon"):
@@ -7902,14 +7902,14 @@ try {
         en = self.lang == "English"
         wds = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] if en else ["一", "二", "三", "四", "五", "六", "日"]
         for di, wdn in enumerate(wds):
-            tk.Label(grid, text=wdn, font=self._ui_font(9, True), background="#FFFFFF",
+            tk.Label(grid, text=wdn, font=self._ui_font(9, True), background=self.UI_SURFACE,
                      foreground="#C44536" if di >= 5 else self.UI_MUTED).grid(row=0, column=di, sticky="ew", pady=(0, 2))
         for c in range(7): grid.columnconfigure(c, weight=1, uniform="cal")
         for wi, wk in enumerate(_calmod.monthcalendar(y, m)):
             for di, dd in enumerate(wk):
                 if dd == 0: continue
                 is_today = (y, m, dd) == (today.year, today.month, today.day)
-                cellbg = self.UI_ACCENT if is_today else "#FFFFFF"
+                cellbg = self.UI_ACCENT if is_today else self.UI_SURFACE
                 cell = tk.Frame(grid, background=cellbg); cell.grid(row=wi + 1, column=di, sticky="ew", padx=1, pady=1)
                 tk.Label(cell, text=str(dd), font=self._ui_font(11, True), background=cellbg,
                          foreground="#FFFFFF" if is_today else ("#C44536" if di >= 5 else self.UI_TEXT)).pack(anchor="w", padx=6, pady=(3, 0))
@@ -12304,54 +12304,55 @@ try {
         inner.pack(fill="both", expand=True, padx=1, pady=1)
         return outer, inner
     def _build_voice_panel(self):
-        panel = tk.Frame(self._content, background="#FFFFFF"); self._voice_panel = panel
+        panel = tk.Frame(self._content, background=self.UI_SURFACE); self._voice_panel = panel
         self._voice_path = ""; self._voice_busy = False
-        head = tk.Frame(panel, background="#FFFFFF"); head.pack(fill="x", padx=28, pady=(20, 8))
+        head = tk.Frame(panel, background=self.UI_SURFACE); head.pack(fill="x", padx=28, pady=(20, 8))
         tk.Label(head, text=self.t("voice_title", "语音翻译"), font=self._ui_font(18, True),
-                 background="#FFFFFF", foreground=self.UI_TEXT).pack(anchor="w")
+                 background=self.UI_SURFACE, foreground=self.UI_TEXT).pack(anchor="w")
         tk.Label(head, text=self.t("voice_sub", "选择聊天软件导出的语音消息, 自动转写成文字再翻译成目标语言。"),
-                 font=self._ui_font(10), background="#FFFFFF", foreground=self.UI_MUTED).pack(anchor="w", pady=(3, 0))
-        wrap = tk.Frame(panel, background="#FFFFFF"); wrap.pack(fill="both", expand=True, padx=28, pady=(4, 18))
+                 font=self._ui_font(10), background=self.UI_SURFACE, foreground=self.UI_MUTED).pack(anchor="w", pady=(3, 0))
+        wrap = tk.Frame(panel, background=self.UI_SURFACE); wrap.pack(fill="both", expand=True, padx=28, pady=(4, 18))
         # ---- 文件卡 ----
         fcard, fin = self._voice_card(wrap); fcard.pack(fill="x")
-        row1 = tk.Frame(fin, background="#FFFFFF"); row1.pack(fill="x", padx=16, pady=(14, 6))
+        row1 = tk.Frame(fin, background=self.UI_SURFACE); row1.pack(fill="x", padx=16, pady=(14, 6))
         ttk.Button(row1, text=self.t("voice_pick", "选择音频文件"),
                    command=self._voice_choose).pack(side="left")
         self._voice_file_label = tk.StringVar(value=self.t("voice_no_file", "未选择文件"))
         tk.Label(row1, textvariable=self._voice_file_label, font=self._ui_font(10),
-                 background="#FFFFFF", foreground=self.UI_TEXT).pack(side="left", padx=(12, 0))
+                 background=self.UI_SURFACE, foreground=self.UI_TEXT).pack(side="left", padx=(12, 0))
         tk.Label(fin, text=self.t("voice_fmt", "支持 OGG/Opus、M4A/AAC、MP3、WAV、WEBM、FLAC、AAC 等, 单个不超过 25 MB。"),
-                 font=self._ui_font(9), background="#FFFFFF", foreground=self.UI_MUTED).pack(anchor="w", padx=16, pady=(0, 10))
-        opt = tk.Frame(fin, background="#FFFFFF"); opt.pack(fill="x", padx=16, pady=(0, 12))
+                 font=self._ui_font(9), background=self.UI_SURFACE, foreground=self.UI_MUTED).pack(anchor="w", padx=16, pady=(0, 10))
+        opt = tk.Frame(fin, background=self.UI_SURFACE); opt.pack(fill="x", padx=16, pady=(0, 12))
         tk.Label(opt, text=self.t("voice_target", "目标语言"), font=self._ui_font(10),
-                 background="#FFFFFF", foreground=self.UI_TEXT).pack(side="left")
+                 background=self.UI_SURFACE, foreground=self.UI_TEXT).pack(side="left")
         self._voice_target_var = tk.StringVar(value=self._tgt_name(self.cfg.get("Translate", "Target", fallback="zh-CN") or "zh-CN"))
         ttk.Combobox(opt, textvariable=self._voice_target_var, width=10, state="readonly",
                      values=[n for n, _ in self._TRANS_TARGETS]).pack(side="left", padx=(6, 18))
         tk.Label(opt, text=self.t("voice_stt", "转写模型"), font=self._ui_font(10),
-                 background="#FFFFFF", foreground=self.UI_TEXT).pack(side="left")
+                 background=self.UI_SURFACE, foreground=self.UI_TEXT).pack(side="left")
         self._voice_model_var = tk.StringVar(value=self._voice_stt_model())
         ttk.Entry(opt, textvariable=self._voice_model_var, width=20).pack(side="left", padx=(6, 18))
         tk.Label(opt, text=self.t("voice_srclang", "源语言(可选)"), font=self._ui_font(10),
-                 background="#FFFFFF", foreground=self.UI_TEXT).pack(side="left")
+                 background=self.UI_SURFACE, foreground=self.UI_TEXT).pack(side="left")
         self._voice_lang_var = tk.StringVar()
         ttk.Entry(opt, textvariable=self._voice_lang_var, width=8).pack(side="left", padx=(6, 0))
-        row2 = tk.Frame(fin, background="#FFFFFF"); row2.pack(fill="x", padx=16, pady=(0, 16))
+        row2 = tk.Frame(fin, background=self.UI_SURFACE); row2.pack(fill="x", padx=16, pady=(0, 16))
         ttk.Button(row2, text=self.t("voice_start", "开始转写翻译"), style="Accent.TButton",
                    command=self._voice_start).pack(side="left")
         self._voice_status = tk.StringVar(value="")
         tk.Label(row2, textvariable=self._voice_status, font=self._ui_font(10),
-                 background="#FFFFFF", foreground=self.UI_MUTED).pack(side="left", padx=(14, 0))
+                 background=self.UI_SURFACE, foreground=self.UI_MUTED).pack(side="left", padx=(14, 0))
         # ---- 结果: 原文 / 译文 ----
         self._voice_original_box = self._voice_result_block(wrap, self.t("voice_original", "原文 (转写)"))
         self._voice_translated_box = self._voice_result_block(wrap, self.t("voice_translated", "译文"))
     def _voice_result_block(self, parent, title):
         card, inn = self._voice_card(parent); card.pack(fill="both", expand=True, pady=(12, 0))
-        top = tk.Frame(inn, background="#FFFFFF"); top.pack(fill="x", padx=14, pady=(12, 6))
+        top = tk.Frame(inn, background=self.UI_SURFACE); top.pack(fill="x", padx=14, pady=(12, 6))
         tk.Label(top, text=title, font=self._ui_font(10, True),
-                 background="#FFFFFF", foreground=self.UI_TEXT).pack(side="left")
-        box = tk.Text(inn, height=7, wrap="word", font=self._ui_font(10), bg="#FBFBFD",
-                      relief="solid", borderwidth=1, highlightthickness=0, foreground=self.UI_TEXT)
+                 background=self.UI_SURFACE, foreground=self.UI_TEXT).pack(side="left")
+        box = tk.Text(inn, height=7, wrap="word", font=self._ui_font(10), bg=self.UI_STRIPE,
+                      relief="flat", borderwidth=0, highlightthickness=1, highlightbackground=self.UI_BORDER,
+                      highlightcolor=self.UI_ACCENT, foreground=self.UI_TEXT)  # 软框: 细灰环, 聚焦转主色 (旧 solid 黑框太重)
         box.pack(fill="both", expand=True, padx=14, pady=(0, 8))
         ttk.Button(top, text=self.t("voice_copy", "复制"),
                    command=lambda: self._voice_copy(box)).pack(side="right", padx=(6, 0))

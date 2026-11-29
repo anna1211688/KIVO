@@ -59,3 +59,32 @@ class UiPhase2Tests(unittest.TestCase):
     def test_ai_panel_danger_and_accent_are_tokens(self):
         self.assertNotIn('"#D9534F"', self.src)
         self.assertIn("SIDE_BG = self.UI_SIDE", self._span("def _build_ai_panel"))
+
+class UiPhase3Tests(unittest.TestCase):
+    """UI 三期: 其余面板/菜单/日历的令牌收敛。"""
+    @classmethod
+    def setUpClass(cls): cls.src = TEXT
+
+    def _span(self, startpat):
+        lines = self.src.splitlines()
+        s = next(i for i, l in enumerate(lines) if startpat in l)
+        e = next(i for i in range(s + 1, len(lines)) if lines[i].startswith("    def ") or lines[i].startswith("def "))
+        return "\n".join(lines[s:e])
+
+    def test_voice_panel_no_hardcoded_white(self):
+        self.assertNotIn('"#FFFFFF"', self._span("def _build_voice_panel"))
+        self.assertNotIn('"#FFFFFF"', self._span("def _voice_result_block"))
+
+    def test_voice_textbox_soft_border(self):
+        self.assertIn("highlightbackground=self.UI_BORDER", self._span("def _voice_result_block"))
+
+    def test_popup_menu_tokens_but_chroma_key_kept(self):
+        body = self._span("def _popup_menu")
+        for bad in ('"#FFFFFF"', '"#D9E2EE"', '"#E4EAF2"', '"#EDF3FF"'):
+            self.assertNotIn(bad, body)
+        self.assertIn('"#FF00FE"', body)  # 圆角镂空色键, 不是颜色令牌, 不许动
+
+    def test_calendar_cells_tokenized_today_text_kept(self):
+        body = self._span("def _cal_render")
+        self.assertIn("cellbg = self.UI_ACCENT if is_today else self.UI_SURFACE", body)
+        self.assertIn('"#FFFFFF" if is_today', body)  # 今天格的白字在蓝底上, 保留
