@@ -39,7 +39,7 @@ jobs:
           for sub in ("transformers", "tools", "quantization", "datasets", "backend"):
             rm(os.path.join(sp, "onnxruntime", sub))
           print("slim done")
-  - name: Fetch bundled ffmpeg (pinned, hash-verified)
+      - name: Fetch bundled ffmpeg (pinned, hash-verified)
         run: |
           Invoke-WebRequest -Uri "https://github.com/GyanD/codexffmpeg/releases/download/7.1.1/ffmpeg-7.1.1-essentials_build.zip" -OutFile "ffmpeg.zip"
           if ((Get-FileHash "ffmpeg.zip" -Algorithm SHA256).Hash -ne "04861D3339C5EBE38B56C19A15CF2C0CC97F5DE4FA8910E4D47E5E6404E4A2D4") { throw "ffmpeg zip sha256 mismatch" }
