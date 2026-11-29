@@ -50,7 +50,7 @@ class DlGalleryTests(unittest.TestCase):
         self.assertIn('height=3)', self.panel)
 
     def test_version_bumped(self):
-        self.assertIn('VERSION = "1.7.6"', SOURCE)
+        self.assertRegex(SOURCE, r'VERSION = "1\.7\.[6-9]"')  # 画廊自 1.7.6 起; 后续小版本继续带着它
 
     def test_ini_keys_both_languages(self):
         zh = (ROOT / "Chinese.ini").read_text(encoding="utf-8")
