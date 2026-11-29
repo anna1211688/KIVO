@@ -435,7 +435,7 @@ _BTN_ICONS_B64 = {
     "star": "iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAACeUlEQVR4nNWUQUhUURSG/3PfffNmTGdMxRQ3ErhoxsVkkW0EayEEtRxo0SIiWhRCRfvnrFyVqNUqaNUiWhpEKyMS2pQtzAgXtQkRLH0zOE/fu++cFk8Tx4EZI5DO6t7Lf7/733PPucDhhxBE6LBdNBKxy/Zr71ra7nztiZfqO1d1uYVYY5pbb5jIuACAMVj1ttXPmSsKANJrXz6CcDylg+6V+/mN+CYkjYPdWQ0Mx+NfSxbafkTp1a48OfZ7UtoiU7m4lll5je+9Gr29Jha+AYrnzMEcA2i9/fkp7OarEAaHlZelydylenu2wfG1Wm4ttquEvgMQi9kypEgBcCB0F4oSAEE48okwCWBLWJi0owFRHJiJ8qPszx3WrmNXFJY/WOlU6rrSqceUzEDCDYA0ZNMDsJ1OIpCTAcSA7COQTQ9s/Jsl33+C7lMRisQ1UhGflhn9dBKJ9CsCjklYCUHK3ivjkOwmW4AVBKUL3nR+vvoxq8qNBK5obzo/z+H6kEg0RzqpIcK7UGHSSS0SzXG4PuRN5+fhiq6ukP11XCSDwkKiPDWwpAJ/HNohEARABEgEQKAdUoE/Xp4aWEJhIYEimWpM7QbJ5hiuq1jrkdiJGLJTFjlpKz6AhLUegesqZHNcC1EbPIYIizkCR2chTJQ86nDgv5Wt8jNymhMgIjAPYjFHGEPUIFgUiKSjp7+T7KYzwpHHQWW0tHzivDeZvcJRcFnM5jLs1GBHT38niASQfZz94EJcKYHwsJCaEd44XZroe4gXYBTEKj3oex76qwMQmglku0ULjTUaAKDp3reuPxN3Vtca79EcLIR2PqG9y0I73+nfQf+J5n+J39QzDLg7vrq5AAAAAElFTkSuQmCC",
     "voice": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAfElEQVR4nO2WwQrAIAxDrez/f9lddhgjnctapWLfqWBoQ4NoKUlioF1YelTLcFRPM+DFJwPsqhl91wC7ala/RgTTDHhcqzdQ/3o/RLXncFTHiiANpIG9DYiIoNoLrf+hiUaA+seJQIONhtb3BBrP9+JvfPEjCM3o/0OyBydhRVv+p1U1MAAAAABJRU5ErkJggg==",
 }  # 按钮小图标 (22px, PIL 手绘线条风: 图标+文字并排, 与常见软件一致)
-VERSION = "1.7.4"  # v1.7.4: 时间天气改造 (用户定版) — ①「世界时钟」改名「时间天气」 ②卡片放大 (每行 3 张、大字号, 卡片+日历区可滚动) ③可添加城市上限 15→11 (本地不算) ④新增日历 (本地月历, 可翻月/回到今天, 今天高亮, 中国法定假日标在格子里) ⑤每张卡加当地节日行 (今日节日/下一个节日; 内置 24 个国家/地区节日数据: 固定日期+规则推算 (第N个周X/复活节偏移)+2026-2027 逐年表 (农历/宗教节日, 已逐项核对公开年历), 离线可用, 目录外城市按 tzdata 国家表匹配) ⑥AI 聊天输入框可直接粘贴图片 (Ctrl+V: 截图/复制的图片直接挂附件, 资源管理器里复制的图片文件也行, 文字粘贴不受影响, 走选图同一条管线含 9 张上限) ⑦检查更新改走网页直连 (用户反馈总是失败: 旧顺序先打 api.github.com, 它在不少网络下连不上; 改为先探 github.com/releases/latest 跳转拿版号, 安装包/.sig 地址按发布命名规则直拼 —— 已对真实仓库验证资产存在, 安装时仍有签名+哈希双重验证兜底; API 降为兜底, 另加跟随跳转看落点的第二探法) ⑧AI 助手新增「项目」 (仿 ChatGPT/豆包, 用户拍板): 侧边栏项目区 (列表/搜索外新建/置顶), 对话可归入项目 (右键移动到项目, 项目内新建直接归属), 项目页「聊天/数据源」双页签, 项目指令作为系统提示注入项目内所有对话, 数据源挂本地文件/文本/文件夹 (发消息时作背景资料注入, 总长封顶), 记忆模式二选一 (默认记忆/仅限项目记忆=不注入全局长期记忆), 删项目连其对话一起删 (带确认, GPT 原样); 存 ai_projects.json 并进备份清单; 测试 267 项。历史: v1.7.3 (未单独发布, 内容并入本版): 无水印下载增强 + F4 浮动条译文框高度修复 (真机反馈) — ①小红书改走内置直连解析 (手机 UA 拉 H5 页 __INITIAL_STATE__, 免登录拿图/视频, 短链与 rednote 域名同样路由, yt-dlp 降为兜底) ②新增「导入登录文件」: cookies.txt 导入后合并存数据目录 dl_cookies.txt, 下载时以 cookiefile 优先于 Chrome 登录状态 (绕开新版 Chrome App-Bound 加密导致 yt-dlp 解不开 cookie 的坑, 浏览器也不用关) ③报错按签名人话化 (DPAPI 解密失败/无格式/需登录/不支持分别给可执行提示 + 附原始报错) ④F4 浮动条译文框改按 Tk 真实折行定高 (旧版字符宽度估行数×固定 24px 行高, 中文最后一行被切; 结果窗 v1.7.1 已修, 浮动条漏网, 本版补齐; count 返回元组的 Python 版本也兼容) ⑤移除「项目」工作台 (用户定版不用: 侧边栏入口/面板/数据层/图标一并删除; 已有 projects.json 数据文件保留在数据目录不删); 测试 232 项。历史: v1.7.2: 修页面切换叠屏 (真机反馈) — AI 助手/剪贴板/汇率/开发者工具/图片批量五个视图入口的隐藏清单漏了后加的面板 (项目/语音等), 切走后旧面板赖着不走、页面叠罗汉; 全部 _show_* 入口收敛到共用 _forget_main_panels + 面板全集 _MAIN_PANELS, 新增 test_panel_switch 回归守卫 (AST 静态检查每个入口都藏全); 测试 224 项。历史: v1.7.1: 修复截图翻译结果窗中文译文显示不完整 — 译文框改用 Tk 真实折行(displaylines)定高度, 不再依赖手算行数(中文/字体度量偏差会把最后一行挤出框); 译文框改浅灰底 UI_SOFT 与原文白底区分, 高度随内容贴合、不再强制与原文框等高; 测试 221 项。历史: v1.7.0: 新增语音翻译工作台 — 左侧导航独立项, 选音频文件(OGG/Opus、M4A/AAC、MP3、WAV、WEBM、FLAC 等, ≤25MB)后走 OpenAI 兼容 /audio/transcriptions 云端转写(标准库手写 multipart, 转写模型可改, 复用现有服务商 Key, 新增 RouteVoice 分工), 再用现有 AI 通道译成目标语言, 原文/译文双卡片展示并支持复制与 Windows TTS 朗读; 测试 216 项。历史: v1.6.3: AI 助手七项优化 — ①token 预算上下文裁剪+早期对话自动摘要 ②长期记忆按相关性注入 TopN ③429 按 Retry-After 自动退避重试 ④提示词库/角色预设(本地 ai_prompts.json, 按会话持久化) ⑤图片统一压到长边 1568/JPEG q85+data URL 缓存+一轮多图 ⑥流式中断后断点续写 ⑦跨对话搜索+首轮自动标题; 测试 197 项。历史: v1.6.2: 九个新功能 — ①全局快捷面板(F12, 搜索记录/常用语/安全算术, 回车即粘贴) ②划词 AI(Ctrl+Alt+A, 光标浮窗: 翻译/润色/总结/解释/换语气, 自动还原剪贴板) ③截图贴图增强(取色器历史色板 HEX/RGB/HSL+屏幕取色、屏幕标尺、二维码生成) ④开发者工具箱(时间戳/JSON/正则/Base64/单位换算, 纯标准库) ⑤深色模式(31 个深色令牌, 重启生效) ⑥番茄钟(25/5, 时长可配) ⑦窗口管理(置顶/半透明/分屏/居中) ⑧更新镜像通道(GitHub 兼容反代, 镜像优先) ⑨图片批量处理(缩放/格式/质量/水印, 后台线程); 测试 170 项。历史: v1.4.22: ①去掉内置浏览器整套 (Jane 真机定版不好用: 面板/书签/历史/菜单/pywebview 子进程全删, 工具栏回 8 按钮, 自检减为六项, 打包去 pywebview) ②世界时间加「刷新」(绕过天气 15 分钟节流立即重拉) ③文本翻译框自适应高度 (默认 8 行, 随内容长高至 24 行封顶, 按钮行跟随) ④系统设置/软件自检/历史截图/城市选择全部改为主窗口内面板 (Jane 定版「能收的都收」, 不再弹独立窗口, 重复开窗问题从结构上消除) ⑤启动时清理浏览器残留文件 (bookmarks/browser_history/browser_profile) ⑥工具栏改一行 8 按钮 ⑦截图翻译学有道: F4 出无边框浮动条 (原文区透明盖选区透出真实截图对照/译文框在选区下方、不够翻上方/大小随内容/源语言可选/条内复制原文·译文·AI 智能回复), 完整结果窗保留给无选区入口; v1.4.23: ①修真 bug: 配置解析关 % 插值 (分隔符/路径/接口地址带 % 不再抛错) ②备份导入加固 (JSON 先验货后落盘, 坏备份整包拒绝) + 备份说明去掉书签残留文案 ③英文模式运行时漏网文案两批全清 (汇率/托盘/取色器/下载提示/识别结果窗/AI 气泡与接口报错/测试连接结果/计算器/截图浮层, 三个翻译助手改实例方法并本地化报错) ④F4 纯数字/符号截图提示「没有可翻译的文字」不再误报失败 ⑤删死代码, 新增边缘测试套件; v1.4.24: 修 AI 聊天真机 400 (Jane 实测): 智谱 glm-4v-flash 的 max_tokens 上限 1024, 聊天面板传 2048 被拒 (code 1210); 已在 _ai_chat_messages 对智谱统一钳制 [1,1024], 别家不受影响, test_edge 扩至 17 项含此用例; v1.4.25: ①F4 截图翻译合并引擎 (Jane 定案): 配了 AI Key 先 AI 看图翻译 (一次读图+翻译, 尝试上限 20 秒), AI 失效/没配 Key 立刻回退 OCR 通道 ②F4 提速: 免费翻译通道黏性 (通的通道 120 秒内优先)、Google 超时 12→8 秒、MyMemory 12→10 秒、逐行兜底改并发 ③文本翻译源语言改下拉可选 (自动检测+13 种, 改选即重译并真传引擎) ④文本翻译接 AI 通道 + 「启用AI翻译」勾选 (默认开: 勾上才优先 AI、失效回退在线; 不勾绝不调 AI; 选择落盘 TTUseAI) ⑤_ai_chat_image/_ai_chat_messages 加 timeout 参数 (默认 90 不变); v1.4.26: ①F4 修 AI 回复把提示词的「第一部分/第二部分」标签回声进正文 (改提示词措辞+解析层剥标签兜底) ②全部勾选/单选改圆点指示 (选中绿点/未选空心圈, PIL 生成 Dot.indicator, 含经典 tk 城市勾选) ③工具栏 8 按钮统一样式 (AI 功能去掉蓝色描边款) ④F4 第二轮提速: OCR 与 AI 并行 (回退零等待, Jane 定案保持并行)、OCR 引擎启动预热、「翻译中…」占位浮签 ⑤马赛克/模糊加强: 强度随区域自适应 (旧版几乎无效), F1 编辑器预览改真效果 ⑥全面审查修复 18 项: 多显示器坐标校正、长截图/F4 后台线程兜底、备份验 Config.ini+导出原子写、迷你窗脏值兜底、天气失败负缓存改 60 秒、画廊/预览句柄泄漏、计算器英文错误态、AI 空白返回、强力粘贴验返回值、GlobalLock 判空、WinOCR 逐行容错、import_txt 支持 UTF-16、复制反馈存活守卫、配置双编码全新 parser、分隔符脏值校验; 两 ini 438 键同集 (新增 long_fail); v1.4.27: 功能与 1.4.26 相同, 首次提供安装版 (Inno Setup: 按用户安装/原地升级/开始菜单与桌面快捷方式/设置里可卸载; 发布页同时附 KIVO.exe 单文件版与 KIVO-Setup 安装包, Jane 2026-11-25 定案); v1.4.28: ①修任务栏恢复闪黑 (列表补刷推迟到窗口画出后, 不再同步重建堵第一帧) ②截图/贴图设置并入系统设置 (截图翻译目标语言/对照翻译/延时秒数/UI 检测, 与主窗口共用同一变量两处同步) ③F4 浮动条重做: 原文框全透明只留 1px 细边、与选区等大, 译文框独立白卡与原文框像素等宽左对齐, 功能条独立成条保持自然宽度 ④F4 截图翻译不使用 UI 检测 (纯自由框选, F1 等不受影响) ⑤UI 检测三招: 悬停常驻 UIA 桥实时查元素、假框过滤 (占整窗 85% 以上的容器矩形不要)、拖拽边缘 8px 磁吸 ⑥AI 分工: AI 聊天/看图翻译/标注栏 AI/智能回复/文本翻译五路可各选一家 (缺省跟随当前服务, 指定的那家没 Key 自动回退当前服务), 预设扩到 14 家 (新增 OpenAI/Gemini/Claude/DeepSeek/Kimi/火山豆包/腾讯混元/百度千帆/Grok/Ollama 本地自建), 修 _ai_cfg 镜像串扰真 bug (读别家配置会串到当前服务的 key/地址/模型, 分工会把请求发错地方) ⑦第五轮审查优化: UIA 桥读行加 2.5 秒超时杀桥 (防挂起应用堵死检测)、历史截图画廊缩略图分批渲染 (打开不冻结)、备份导入单文件 64MB 上限、记录/常用语落盘改紧凑 JSON (文件小三成读写更快); v1.4.29: ①品牌升级为 KIVO 启沃 (新 Logo/配色/功能改名/启动页/关于 KIVO) ②左侧边栏导航 (Jane 定序: AI 助手第一/翻译中心第二, 世界时钟与货币汇率分开) ③Dots.ai 第 15 家预设 + 深度思考开关 (实测: 正文被思考吃空时自动关思考重试一次) ④AI 聊天 GPT/豆包式改造 (+菜单附件/建议行/最近对话置顶重命名删除/圆角弹窗/气泡内豆包式图标行含朗读) ⑤迷你翻译 F10 + 复制即译 F11 (独立开关与热键, 跟随文本翻译的 AI 开关, 复制即译只按热键触发不监听剪贴板) ⑥约时间换算 (含单语复制模式)/对方作息提示/复制双语 ⑦计算器放大居中+计算历史/汇率 30 币种国旗/世界时钟天气图标+温馨提醒+分享 ⑧全局圆角 (主窗口外框直角除外)+KIVO 配色+弹窗美化, 标注默认矩形 ⑨设置内检查更新+一键更新 (下载字节数检/MZ 验头/SHA256+RSA 签名双重验证, 无 .sig 的版本拒装) ⑩第六轮深度审查: 边栏最小高度 600 防裁设置项 v1.4.30: 千问审查整改 — OCR 引擎锁竞态 (锁改为类定义时建好)、F7 消费模式只在粘成功时删记录、F4 碎片合并框并集底边、下载链接剥尾标点、恢复 _ini_scalar/_http_base 护栏、save_config/save_phrases 落盘失败记 crash.log。 v1.5.0: AI 助手全面升级 — 模型中心 (多服务商多模型档案/任务级选模型/连接测试/同服务商故障切换)、聊天流式输出与停止生成、图片上下文与图片备份、长期记忆、PDF/Word/Excel 附件解析、附件与历史读取上限、深色边栏与品牌蓝统一、备份事务回滚、热键冲突提示、AI 报错脱敏加固。
+VERSION = "1.7.5"  # v1.7.5: 语音转写自动转码 (用户真机反馈: 智谱转写只收 wav/mp3 且单次 ≤30 秒, ogg 被 1214 拒) — 构建打包 ffmpeg (GyanD 7.1.1 essentials, 构建时按 sha256 验哈希再 --add-binary 入包, LICENSE 一并入包), _voice_transcribe 上传前按 _voice_limits 的服务商约束自动备文件 (_voice_prepare: 受限服务商如智谱 bigmodel.cn/z.ai → ffmpeg 转 mp3 单声道 16kHz + 28 秒切片逐段转写拼回, 中文拼接不加空格/西文加空格; 时长先 ffmpeg -i 探, wav/mp3 且 ≤30 秒原样直传; 无约束的 OpenAI 兼容服务原样直传; ffmpeg 不可用时受限格式给人话报错)。历史: v1.7.4: 时间天气改造 (用户定版) — ①「世界时钟」改名「时间天气」 ②卡片放大 (每行 3 张、大字号, 卡片+日历区可滚动) ③可添加城市上限 15→11 (本地不算) ④新增日历 (本地月历, 可翻月/回到今天, 今天高亮, 中国法定假日标在格子里) ⑤每张卡加当地节日行 (今日节日/下一个节日; 内置 24 个国家/地区节日数据: 固定日期+规则推算 (第N个周X/复活节偏移)+2026-2027 逐年表 (农历/宗教节日, 已逐项核对公开年历), 离线可用, 目录外城市按 tzdata 国家表匹配) ⑥AI 聊天输入框可直接粘贴图片 (Ctrl+V: 截图/复制的图片直接挂附件, 资源管理器里复制的图片文件也行, 文字粘贴不受影响, 走选图同一条管线含 9 张上限) ⑦检查更新改走网页直连 (用户反馈总是失败: 旧顺序先打 api.github.com, 它在不少网络下连不上; 改为先探 github.com/releases/latest 跳转拿版号, 安装包/.sig 地址按发布命名规则直拼 —— 已对真实仓库验证资产存在, 安装时仍有签名+哈希双重验证兜底; API 降为兜底, 另加跟随跳转看落点的第二探法) ⑧AI 助手新增「项目」 (仿 ChatGPT/豆包, 用户拍板): 侧边栏项目区 (列表/搜索外新建/置顶), 对话可归入项目 (右键移动到项目, 项目内新建直接归属), 项目页「聊天/数据源」双页签, 项目指令作为系统提示注入项目内所有对话, 数据源挂本地文件/文本/文件夹 (发消息时作背景资料注入, 总长封顶), 记忆模式二选一 (默认记忆/仅限项目记忆=不注入全局长期记忆), 删项目连其对话一起删 (带确认, GPT 原样); 存 ai_projects.json 并进备份清单; 测试 267 项。历史: v1.7.3 (未单独发布, 内容并入本版): 无水印下载增强 + F4 浮动条译文框高度修复 (真机反馈) — ①小红书改走内置直连解析 (手机 UA 拉 H5 页 __INITIAL_STATE__, 免登录拿图/视频, 短链与 rednote 域名同样路由, yt-dlp 降为兜底) ②新增「导入登录文件」: cookies.txt 导入后合并存数据目录 dl_cookies.txt, 下载时以 cookiefile 优先于 Chrome 登录状态 (绕开新版 Chrome App-Bound 加密导致 yt-dlp 解不开 cookie 的坑, 浏览器也不用关) ③报错按签名人话化 (DPAPI 解密失败/无格式/需登录/不支持分别给可执行提示 + 附原始报错) ④F4 浮动条译文框改按 Tk 真实折行定高 (旧版字符宽度估行数×固定 24px 行高, 中文最后一行被切; 结果窗 v1.7.1 已修, 浮动条漏网, 本版补齐; count 返回元组的 Python 版本也兼容) ⑤移除「项目」工作台 (用户定版不用: 侧边栏入口/面板/数据层/图标一并删除; 已有 projects.json 数据文件保留在数据目录不删); 测试 232 项。历史: v1.7.2: 修页面切换叠屏 (真机反馈) — AI 助手/剪贴板/汇率/开发者工具/图片批量五个视图入口的隐藏清单漏了后加的面板 (项目/语音等), 切走后旧面板赖着不走、页面叠罗汉; 全部 _show_* 入口收敛到共用 _forget_main_panels + 面板全集 _MAIN_PANELS, 新增 test_panel_switch 回归守卫 (AST 静态检查每个入口都藏全); 测试 224 项。历史: v1.7.1: 修复截图翻译结果窗中文译文显示不完整 — 译文框改用 Tk 真实折行(displaylines)定高度, 不再依赖手算行数(中文/字体度量偏差会把最后一行挤出框); 译文框改浅灰底 UI_SOFT 与原文白底区分, 高度随内容贴合、不再强制与原文框等高; 测试 221 项。历史: v1.7.0: 新增语音翻译工作台 — 左侧导航独立项, 选音频文件(OGG/Opus、M4A/AAC、MP3、WAV、WEBM、FLAC 等, ≤25MB)后走 OpenAI 兼容 /audio/transcriptions 云端转写(标准库手写 multipart, 转写模型可改, 复用现有服务商 Key, 新增 RouteVoice 分工), 再用现有 AI 通道译成目标语言, 原文/译文双卡片展示并支持复制与 Windows TTS 朗读; 测试 216 项。历史: v1.6.3: AI 助手七项优化 — ①token 预算上下文裁剪+早期对话自动摘要 ②长期记忆按相关性注入 TopN ③429 按 Retry-After 自动退避重试 ④提示词库/角色预设(本地 ai_prompts.json, 按会话持久化) ⑤图片统一压到长边 1568/JPEG q85+data URL 缓存+一轮多图 ⑥流式中断后断点续写 ⑦跨对话搜索+首轮自动标题; 测试 197 项。历史: v1.6.2: 九个新功能 — ①全局快捷面板(F12, 搜索记录/常用语/安全算术, 回车即粘贴) ②划词 AI(Ctrl+Alt+A, 光标浮窗: 翻译/润色/总结/解释/换语气, 自动还原剪贴板) ③截图贴图增强(取色器历史色板 HEX/RGB/HSL+屏幕取色、屏幕标尺、二维码生成) ④开发者工具箱(时间戳/JSON/正则/Base64/单位换算, 纯标准库) ⑤深色模式(31 个深色令牌, 重启生效) ⑥番茄钟(25/5, 时长可配) ⑦窗口管理(置顶/半透明/分屏/居中) ⑧更新镜像通道(GitHub 兼容反代, 镜像优先) ⑨图片批量处理(缩放/格式/质量/水印, 后台线程); 测试 170 项。历史: v1.4.22: ①去掉内置浏览器整套 (Jane 真机定版不好用: 面板/书签/历史/菜单/pywebview 子进程全删, 工具栏回 8 按钮, 自检减为六项, 打包去 pywebview) ②世界时间加「刷新」(绕过天气 15 分钟节流立即重拉) ③文本翻译框自适应高度 (默认 8 行, 随内容长高至 24 行封顶, 按钮行跟随) ④系统设置/软件自检/历史截图/城市选择全部改为主窗口内面板 (Jane 定版「能收的都收」, 不再弹独立窗口, 重复开窗问题从结构上消除) ⑤启动时清理浏览器残留文件 (bookmarks/browser_history/browser_profile) ⑥工具栏改一行 8 按钮 ⑦截图翻译学有道: F4 出无边框浮动条 (原文区透明盖选区透出真实截图对照/译文框在选区下方、不够翻上方/大小随内容/源语言可选/条内复制原文·译文·AI 智能回复), 完整结果窗保留给无选区入口; v1.4.23: ①修真 bug: 配置解析关 % 插值 (分隔符/路径/接口地址带 % 不再抛错) ②备份导入加固 (JSON 先验货后落盘, 坏备份整包拒绝) + 备份说明去掉书签残留文案 ③英文模式运行时漏网文案两批全清 (汇率/托盘/取色器/下载提示/识别结果窗/AI 气泡与接口报错/测试连接结果/计算器/截图浮层, 三个翻译助手改实例方法并本地化报错) ④F4 纯数字/符号截图提示「没有可翻译的文字」不再误报失败 ⑤删死代码, 新增边缘测试套件; v1.4.24: 修 AI 聊天真机 400 (Jane 实测): 智谱 glm-4v-flash 的 max_tokens 上限 1024, 聊天面板传 2048 被拒 (code 1210); 已在 _ai_chat_messages 对智谱统一钳制 [1,1024], 别家不受影响, test_edge 扩至 17 项含此用例; v1.4.25: ①F4 截图翻译合并引擎 (Jane 定案): 配了 AI Key 先 AI 看图翻译 (一次读图+翻译, 尝试上限 20 秒), AI 失效/没配 Key 立刻回退 OCR 通道 ②F4 提速: 免费翻译通道黏性 (通的通道 120 秒内优先)、Google 超时 12→8 秒、MyMemory 12→10 秒、逐行兜底改并发 ③文本翻译源语言改下拉可选 (自动检测+13 种, 改选即重译并真传引擎) ④文本翻译接 AI 通道 + 「启用AI翻译」勾选 (默认开: 勾上才优先 AI、失效回退在线; 不勾绝不调 AI; 选择落盘 TTUseAI) ⑤_ai_chat_image/_ai_chat_messages 加 timeout 参数 (默认 90 不变); v1.4.26: ①F4 修 AI 回复把提示词的「第一部分/第二部分」标签回声进正文 (改提示词措辞+解析层剥标签兜底) ②全部勾选/单选改圆点指示 (选中绿点/未选空心圈, PIL 生成 Dot.indicator, 含经典 tk 城市勾选) ③工具栏 8 按钮统一样式 (AI 功能去掉蓝色描边款) ④F4 第二轮提速: OCR 与 AI 并行 (回退零等待, Jane 定案保持并行)、OCR 引擎启动预热、「翻译中…」占位浮签 ⑤马赛克/模糊加强: 强度随区域自适应 (旧版几乎无效), F1 编辑器预览改真效果 ⑥全面审查修复 18 项: 多显示器坐标校正、长截图/F4 后台线程兜底、备份验 Config.ini+导出原子写、迷你窗脏值兜底、天气失败负缓存改 60 秒、画廊/预览句柄泄漏、计算器英文错误态、AI 空白返回、强力粘贴验返回值、GlobalLock 判空、WinOCR 逐行容错、import_txt 支持 UTF-16、复制反馈存活守卫、配置双编码全新 parser、分隔符脏值校验; 两 ini 438 键同集 (新增 long_fail); v1.4.27: 功能与 1.4.26 相同, 首次提供安装版 (Inno Setup: 按用户安装/原地升级/开始菜单与桌面快捷方式/设置里可卸载; 发布页同时附 KIVO.exe 单文件版与 KIVO-Setup 安装包, Jane 2026-11-25 定案); v1.4.28: ①修任务栏恢复闪黑 (列表补刷推迟到窗口画出后, 不再同步重建堵第一帧) ②截图/贴图设置并入系统设置 (截图翻译目标语言/对照翻译/延时秒数/UI 检测, 与主窗口共用同一变量两处同步) ③F4 浮动条重做: 原文框全透明只留 1px 细边、与选区等大, 译文框独立白卡与原文框像素等宽左对齐, 功能条独立成条保持自然宽度 ④F4 截图翻译不使用 UI 检测 (纯自由框选, F1 等不受影响) ⑤UI 检测三招: 悬停常驻 UIA 桥实时查元素、假框过滤 (占整窗 85% 以上的容器矩形不要)、拖拽边缘 8px 磁吸 ⑥AI 分工: AI 聊天/看图翻译/标注栏 AI/智能回复/文本翻译五路可各选一家 (缺省跟随当前服务, 指定的那家没 Key 自动回退当前服务), 预设扩到 14 家 (新增 OpenAI/Gemini/Claude/DeepSeek/Kimi/火山豆包/腾讯混元/百度千帆/Grok/Ollama 本地自建), 修 _ai_cfg 镜像串扰真 bug (读别家配置会串到当前服务的 key/地址/模型, 分工会把请求发错地方) ⑦第五轮审查优化: UIA 桥读行加 2.5 秒超时杀桥 (防挂起应用堵死检测)、历史截图画廊缩略图分批渲染 (打开不冻结)、备份导入单文件 64MB 上限、记录/常用语落盘改紧凑 JSON (文件小三成读写更快); v1.4.29: ①品牌升级为 KIVO 启沃 (新 Logo/配色/功能改名/启动页/关于 KIVO) ②左侧边栏导航 (Jane 定序: AI 助手第一/翻译中心第二, 世界时钟与货币汇率分开) ③Dots.ai 第 15 家预设 + 深度思考开关 (实测: 正文被思考吃空时自动关思考重试一次) ④AI 聊天 GPT/豆包式改造 (+菜单附件/建议行/最近对话置顶重命名删除/圆角弹窗/气泡内豆包式图标行含朗读) ⑤迷你翻译 F10 + 复制即译 F11 (独立开关与热键, 跟随文本翻译的 AI 开关, 复制即译只按热键触发不监听剪贴板) ⑥约时间换算 (含单语复制模式)/对方作息提示/复制双语 ⑦计算器放大居中+计算历史/汇率 30 币种国旗/世界时钟天气图标+温馨提醒+分享 ⑧全局圆角 (主窗口外框直角除外)+KIVO 配色+弹窗美化, 标注默认矩形 ⑨设置内检查更新+一键更新 (下载字节数检/MZ 验头/SHA256+RSA 签名双重验证, 无 .sig 的版本拒装) ⑩第六轮深度审查: 边栏最小高度 600 防裁设置项 v1.4.30: 千问审查整改 — OCR 引擎锁竞态 (锁改为类定义时建好)、F7 消费模式只在粘成功时删记录、F4 碎片合并框并集底边、下载链接剥尾标点、恢复 _ini_scalar/_http_base 护栏、save_config/save_phrases 落盘失败记 crash.log。 v1.5.0: AI 助手全面升级 — 模型中心 (多服务商多模型档案/任务级选模型/连接测试/同服务商故障切换)、聊天流式输出与停止生成、图片上下文与图片备份、长期记忆、PDF/Word/Excel 附件解析、附件与历史读取上限、深色边栏与品牌蓝统一、备份事务回滚、热键冲突提示、AI 报错脱敏加固。
 # v1.4.20: 瘦身版, 功能零变化 — 打包侧剔除未用组件 (cv2 视频插件/级联数据、numpy 测试集、onnxruntime 的 transformers/tools/quantization/datasets/backend), 已模拟验证删除后 OCR 中英文识别正常
 # v1.4.19: ①AI 面板侧边栏去掉「AI 功能」快捷入口组 (功能本体全保留) ②修复 v1.4.18 的 F4 截图翻译主流程 (_translate_lines 误标 @staticmethod 致后台线程静默失败) ③记录上限改硬线 (全锁定时不再突破 2000) ④截图翻译目标语言扩到 13 种 ⑤内嵌微型浏览器 (WebView2 子进程收编: 谷歌翻译主页/书签栏前 8+书签管理/浏览历史/清除数据/页面缩放/下载说明) ⑥文本翻译面板 (打字停笔 350ms 自动翻译, 无缓存每次实时译) + 工具栏按序重排为两行并配线条图标 ⑦品牌头重排 (系统设置移左上挨着 KIVO, 副标题「多功能工作台」居中, 右上留空) + 软件图标换 Jane 的樱花小女孩原图 ⑧窗口最小高度解锁 (最大化/缩放恢复正常) ⑨全界面双语化补齐 (约 330 条文案入语言文件, 英文模式复检残留中文 0 条) + 第八轮深查 (线程/网络/浏览器生命周期/热键英文保存往返全过)
 # v1.4.18: ①截图翻译修复 (OCR 碎片合并+整段翻译, 结果窗改纯文本) ②翻译结果窗内嵌 AI 智能回复 ③AI/热键/翻译设置全并入系统设置 ④AI 功能改内嵌面板+豆包式侧边栏+最近对话存档 (圆角气泡) ⑤主窗口简约重设计 (方角) ⑥货币汇率 ⑦计算器 ⑧常用语库面板化+序号 ⑨世界时间 (全球城市自选+当地天气) ⑩无水印下载 (FB/IG/小红书等, 保存位置可每次询问或固定) ⑪历史截图保存设置 (张数/不保存, 含 GIF) ⑫移除网络搜索 ⑬三轮深查整改: AI 回复防串话/时钟计时链/天气失败重试/设置窗滚轮隔离/下载实际文件名/汇率过期刷新/AI 回复增量渲染 (320ms→24ms)/单实例保护/单对话存档封顶 200 条
@@ -12204,6 +12204,8 @@ try {
     # ===== 语音翻译: 云端语音转写 (OpenAI 兼容 /audio/transcriptions) + AI 翻译 =====
     _VOICE_MAX_SIZE = 25 * 1024 * 1024  # 转写接口单文件上限 25MB
     _VOICE_STT_DEFAULT = "whisper-1"    # 默认转写模型; 服务商若用别的名字可在面板里改
+    _VOICE_CHUNK_SECS = 28          # 短音频接口单次上限 30 秒 (智谱), 切片取 28 秒留余量
+    _VOICE_MAX_CHUNKS = 60          # 切片数上限 (约 28 分钟), 防超长音频把转写拖死
     _VOICE_MIME = {".ogg": "audio/ogg", ".oga": "audio/ogg", ".opus": "audio/ogg",
                    ".m4a": "audio/mp4", ".aac": "audio/aac", ".mp3": "audio/mpeg",
                    ".wav": "audio/wav", ".webm": "audio/webm", ".flac": "audio/flac"}
@@ -12231,6 +12233,86 @@ try {
         if not safe or "." not in safe: safe = "voice" + ext
         return safe[:120]
     @staticmethod
+    def _voice_limits(cfg):
+        """按服务商给转写约束, 返回 (可直传扩展名集合, 单次时长上限秒数); (None, None) = 无额外约束。
+        智谱 GLM-ASR 只收 wav/mp3 且单次 ≤30 秒 (官方文档; ogg 上传会被 1214 拒, 真机实测),
+        别家 OpenAI 兼容接口只看 25MB 文件上限, 不卡格式与时长。"""
+        base = str((cfg or {}).get("base") or "").lower()
+        if "bigmodel.cn" in base or "z.ai" in base:
+            return (frozenset((".wav", ".mp3")), 30)
+        return (None, None)
+    @classmethod
+    def _ffmpeg_exe(cls):
+        """找 ffmpeg: 打包解压目录 (PyInstaller _MEIPASS) → 程序目录 → 系统 PATH (开发机); 都没有返回 None。"""
+        import shutil, sys
+        cached = getattr(cls, "_ffmpeg_cache", None)
+        if cached is not None: return cached or None
+        cands = []
+        meipass = getattr(sys, "_MEIPASS", "")
+        if meipass: cands.append(os.path.join(meipass, "ffmpeg.exe"))
+        try: cands.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ffmpeg.exe"))
+        except Exception: pass
+        found = ""
+        for c in cands:
+            if c and os.path.isfile(c): found = c; break
+        if not found: found = shutil.which("ffmpeg") or ""
+        cls._ffmpeg_cache = found
+        return found or None
+    @staticmethod
+    def _ffmpeg_duration_text(text):
+        """从 ffmpeg -i 的输出解析 Duration: HH:MM:SS.cc → 秒 (float); 解析不到返回 None。"""
+        m = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", text or "")
+        if not m: return None
+        return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
+    @classmethod
+    def _voice_probe_seconds(cls, ffmpeg, path):
+        """用 ffmpeg -i 探音频时长 (秒); 探不到返回 None (-i 无输出文件本就非零退出, 看 stderr 文本即可)。"""
+        import subprocess
+        try:
+            p = subprocess.run([ffmpeg, "-hide_banner", "-i", path],
+                               capture_output=True, timeout=30,
+                               creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+            return cls._ffmpeg_duration_text(p.stderr.decode("utf-8", "replace"))
+        except Exception:
+            return None
+    def _voice_prepare(self, path, cfg, ext):
+        """按服务商约束准备待上传文件, 返回 (路径列表, 临时目录或 None)。
+        不需要转码就原样直传; 需要时用自带 ffmpeg 转 mp3 (单声道 16kHz, 够语音识别) 并按单次上限切片。"""
+        ok_exts, max_secs = self._voice_limits(cfg)
+        if ok_exts is None: return [path], None
+        ffmpeg = self._ffmpeg_exe()
+        if ext in ok_exts:
+            secs = self._voice_probe_seconds(ffmpeg, path) if ffmpeg else None
+            if secs is not None and secs <= max_secs: return [path], None
+            if ffmpeg is None: return [path], None  # 探不到时长又没法切: 原样传, 让服务端报错兜底
+        if ffmpeg is None:
+            raise RuntimeError("当前转写服务只支持 %s 格式, 这个文件是 %s, 需要先转码, 但软件自带的 ffmpeg 不可用。"
+                               % ("/".join(sorted(ok_exts)), ext.lstrip(".")))
+        import shutil, subprocess, tempfile
+        tmpdir = tempfile.mkdtemp(prefix="kivo_voice_")
+        chunk = max(5, int(max_secs) - 2) if max_secs else self._VOICE_CHUNK_SECS
+        cmd = [ffmpeg, "-y", "-v", "error", "-i", path, "-vn", "-ac", "1", "-ar", "16000",
+               "-c:a", "libmp3lame", "-q:a", "4",
+               "-f", "segment", "-segment_time", str(chunk), "-reset_timestamps", "1",
+               os.path.join(tmpdir, "part%03d.mp3")]
+        try:
+            p = subprocess.run(cmd, capture_output=True, timeout=600,
+                               creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        except Exception as e:
+            shutil.rmtree(tmpdir, ignore_errors=True)
+            raise RuntimeError("音频转码启动失败: " + str(e))
+        parts = sorted(os.path.join(tmpdir, n) for n in os.listdir(tmpdir)
+                       if n.startswith("part") and n.endswith(".mp3"))
+        if p.returncode != 0 or not parts:
+            shutil.rmtree(tmpdir, ignore_errors=True)
+            tail = (p.stderr or b"").decode("utf-8", "replace").strip().splitlines()
+            raise RuntimeError("音频转码失败: " + (tail[-1] if tail else "ffmpeg 没有输出"))
+        if len(parts) > self._VOICE_MAX_CHUNKS:
+            shutil.rmtree(tmpdir, ignore_errors=True)
+            raise RuntimeError("音频太长 (超过约 %d 分钟), 请先剪短再转写。"
+                               % (self._VOICE_MAX_CHUNKS * chunk // 60))
+        return parts, tmpdir
+    @staticmethod
     def _encode_multipart(boundary, fields, files):
         """标准库手写 multipart/form-data: fields=[(name,value)], files=[(name,filename,mime,data)]。"""
         out = bytearray(); b = boundary.encode("utf-8")
@@ -12247,14 +12329,28 @@ try {
         out += b"--" + b + b"--\r\n"
         return bytes(out)
     def _voice_transcribe(self, path, cfg, language="", timeout=120):
-        """上传音频到 /audio/transcriptions, 返回转写文本; 调用方须在后台线程。"""
-        import urllib.request, urllib.error, json as _json, uuid
-        ext, mime = self._voice_resolve_mime(path)
+        """转写入口: 先按服务商约束备好待上传文件 (必要时 ffmpeg 转码切片), 再逐个上传拼回全文;
+        调用方须在后台线程。"""
+        ext, _mime = self._voice_resolve_mime(path)
         try: size = os.path.getsize(path)
         except OSError as e: raise RuntimeError("读不到这个音频文件: " + str(e))
         if size <= 0: raise RuntimeError("这个音频文件是空的 (0 字节)。")
         if size > self._VOICE_MAX_SIZE:
             raise RuntimeError("音频有 %.1f MB, 超过转写接口 25 MB 的上限, 请先裁剪或压缩。" % (size / 1048576))
+        uploads, tmpdir = self._voice_prepare(path, cfg, ext)
+        try:
+            texts = [self._voice_transcribe_one(p, cfg, language, timeout) for p in uploads]
+        finally:
+            if tmpdir:
+                import shutil; shutil.rmtree(tmpdir, ignore_errors=True)
+        if len(texts) == 1: return texts[0]
+        sep = "" if re.search(r"[一-鿿]", texts[0]) else " "
+        return sep.join(texts)
+
+    def _voice_transcribe_one(self, path, cfg, language="", timeout=120):
+        """上传单个音频文件到 /audio/transcriptions, 返回转写文本 (文件须已符合服务商的格式/时长约束)。"""
+        import urllib.request, urllib.error, json as _json, uuid
+        ext, mime = self._voice_resolve_mime(path)
         with open(path, "rb") as f: data = f.read()
         boundary = "----KIVOvoice" + uuid.uuid4().hex
         fields = [("model", self._voice_stt_model())]
