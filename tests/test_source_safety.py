@@ -2079,7 +2079,7 @@ def _voice_constants():
         if isinstance(node, ast.Assign):
             for t in node.targets:
                 if isinstance(t, ast.Name) and t.id in ("_VOICE_MIME", "_VOICE_MAX_SIZE", "_VOICE_STT_DEFAULT",
-                                                        "_VOICE_CHUNK_SECS", "_VOICE_MAX_CHUNKS"):
+                                                        "_VOICE_STT_ZHIPU", "_VOICE_CHUNK_SECS", "_VOICE_MAX_CHUNKS"):
                     out[t.id] = eval(compile(ast.Expression(node.value), "<x>", "eval"))
     return out
 
@@ -2095,7 +2095,8 @@ def _voice_stub(opener=None, max_size=None, redact=None, stt_model="whisper-1"):
               "_encode_multipart", "_voice_transcribe", "_voice_translate_text",
               "_voice_limits", "_ffmpeg_exe", "_ffmpeg_duration_text",
               "_voice_probe_seconds", "_voice_prepare", "_voice_transcribe_one",
-              "_http_base", "_tgt_name")
+              "_http_base", "_tgt_name",
+              "_voice_resolve_model", "_voice_error_hint")  # v1.7.8: 1211 修复新增两方法
     decor_kind = {}
     for name in wanted:
         node = next(n for n in app_node.body
@@ -2114,6 +2115,7 @@ def _voice_stub(opener=None, max_size=None, redact=None, stt_model="whisper-1"):
         _VOICE_MIME = consts["_VOICE_MIME"]
         _VOICE_MAX_SIZE = max_size if max_size is not None else consts["_VOICE_MAX_SIZE"]
         _VOICE_STT_DEFAULT = consts["_VOICE_STT_DEFAULT"]
+        _VOICE_STT_ZHIPU = consts["_VOICE_STT_ZHIPU"]
         _VOICE_CHUNK_SECS = consts["_VOICE_CHUNK_SECS"]
         _VOICE_MAX_CHUNKS = consts["_VOICE_MAX_CHUNKS"]
         _TRANS_TARGETS = trans_targets
@@ -2123,7 +2125,8 @@ def _voice_stub(opener=None, max_size=None, redact=None, stt_model="whisper-1"):
     for nm in ("_voice_resolve_mime", "_safe_voice_filename", "_encode_multipart",
                "_http_base", "_tgt_name", "_voice_transcribe", "_voice_translate_text",
                "_voice_limits", "_ffmpeg_exe", "_ffmpeg_duration_text",
-               "_voice_probe_seconds", "_voice_prepare", "_voice_transcribe_one"):
+               "_voice_probe_seconds", "_voice_prepare", "_voice_transcribe_one",
+               "_voice_resolve_model", "_voice_error_hint"):
         kind = decor_kind[nm]
         if kind == "staticmethod":
             setattr(Stub, nm, staticmethod(ns[nm]))
