@@ -436,7 +436,7 @@ _BTN_ICONS_B64 = {
     "project": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAg0lEQVR4nO3YQQ6AIAwF0Wq8/5X1AkZaCIwk89ZV+gFJMEKSJHGOZN096b3DzkRNtfneZ7q0Aow0siTEVaidtd2GtJpa2syL5qRlZpUOEfHRZ+Yj/rXKFlp2NFbG334FDEAzAM0ANAPQDEAzAM0ANAPQtg/gpZ5WuagTK0H8SJAkaZ0HxmsMM1Zne3AAAAAASUVORK5CYII=",
     "voice": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAfElEQVR4nO2WwQrAIAxDrez/f9lddhgjnctapWLfqWBoQ4NoKUlioF1YelTLcFRPM+DFJwPsqhl91wC7ala/RgTTDHhcqzdQ/3o/RLXncFTHiiANpIG9DYiIoNoLrf+hiUaA+seJQIONhtb3BBrP9+JvfPEjCM3o/0OyBydhRVv+p1U1MAAAAABJRU5ErkJggg==",
 }  # 按钮小图标 (22px, PIL 手绘线条风: 图标+文字并排, 与常见软件一致)
-VERSION = "1.7.2"  # v1.7.2: 修页面切换叠屏 (真机反馈) — AI 助手/剪贴板/汇率/开发者工具/图片批量五个视图入口的隐藏清单漏了后加的面板 (项目/语音等), 切走后旧面板赖着不走、页面叠罗汉; 全部 _show_* 入口收敛到共用 _forget_main_panels + 面板全集 _MAIN_PANELS, 新增 test_panel_switch 回归守卫 (AST 静态检查每个入口都藏全); 测试 224 项。历史: v1.7.1: 修复截图翻译结果窗中文译文显示不完整 — 译文框改用 Tk 真实折行(displaylines)定高度, 不再依赖手算行数(中文/字体度量偏差会把最后一行挤出框); 译文框改浅灰底 UI_SOFT 与原文白底区分, 高度随内容贴合、不再强制与原文框等高; 测试 221 项。历史: v1.7.0: 新增语音翻译工作台 — 左侧导航独立项, 选音频文件(OGG/Opus、M4A/AAC、MP3、WAV、WEBM、FLAC 等, ≤25MB)后走 OpenAI 兼容 /audio/transcriptions 云端转写(标准库手写 multipart, 转写模型可改, 复用现有服务商 Key, 新增 RouteVoice 分工), 再用现有 AI 通道译成目标语言, 原文/译文双卡片展示并支持复制与 Windows TTS 朗读; 测试 216 项。历史: v1.6.3: AI 助手七项优化 — ①token 预算上下文裁剪+早期对话自动摘要 ②长期记忆按相关性注入 TopN ③429 按 Retry-After 自动退避重试 ④提示词库/角色预设(本地 ai_prompts.json, 按会话持久化) ⑤图片统一压到长边 1568/JPEG q85+data URL 缓存+一轮多图 ⑥流式中断后断点续写 ⑦跨对话搜索+首轮自动标题; 测试 197 项。历史: v1.6.2: 九个新功能 — ①全局快捷面板(F12, 搜索记录/常用语/安全算术, 回车即粘贴) ②划词 AI(Ctrl+Alt+A, 光标浮窗: 翻译/润色/总结/解释/换语气, 自动还原剪贴板) ③截图贴图增强(取色器历史色板 HEX/RGB/HSL+屏幕取色、屏幕标尺、二维码生成) ④开发者工具箱(时间戳/JSON/正则/Base64/单位换算, 纯标准库) ⑤深色模式(31 个深色令牌, 重启生效) ⑥番茄钟(25/5, 时长可配) ⑦窗口管理(置顶/半透明/分屏/居中) ⑧更新镜像通道(GitHub 兼容反代, 镜像优先) ⑨图片批量处理(缩放/格式/质量/水印, 后台线程); 测试 170 项。历史: v1.4.22: ①去掉内置浏览器整套 (Jane 真机定版不好用: 面板/书签/历史/菜单/pywebview 子进程全删, 工具栏回 8 按钮, 自检减为六项, 打包去 pywebview) ②世界时间加「刷新」(绕过天气 15 分钟节流立即重拉) ③文本翻译框自适应高度 (默认 8 行, 随内容长高至 24 行封顶, 按钮行跟随) ④系统设置/软件自检/历史截图/城市选择全部改为主窗口内面板 (Jane 定版「能收的都收」, 不再弹独立窗口, 重复开窗问题从结构上消除) ⑤启动时清理浏览器残留文件 (bookmarks/browser_history/browser_profile) ⑥工具栏改一行 8 按钮 ⑦截图翻译学有道: F4 出无边框浮动条 (原文区透明盖选区透出真实截图对照/译文框在选区下方、不够翻上方/大小随内容/源语言可选/条内复制原文·译文·AI 智能回复), 完整结果窗保留给无选区入口; v1.4.23: ①修真 bug: 配置解析关 % 插值 (分隔符/路径/接口地址带 % 不再抛错) ②备份导入加固 (JSON 先验货后落盘, 坏备份整包拒绝) + 备份说明去掉书签残留文案 ③英文模式运行时漏网文案两批全清 (汇率/托盘/取色器/下载提示/识别结果窗/AI 气泡与接口报错/测试连接结果/计算器/截图浮层, 三个翻译助手改实例方法并本地化报错) ④F4 纯数字/符号截图提示「没有可翻译的文字」不再误报失败 ⑤删死代码, 新增边缘测试套件; v1.4.24: 修 AI 聊天真机 400 (Jane 实测): 智谱 glm-4v-flash 的 max_tokens 上限 1024, 聊天面板传 2048 被拒 (code 1210); 已在 _ai_chat_messages 对智谱统一钳制 [1,1024], 别家不受影响, test_edge 扩至 17 项含此用例; v1.4.25: ①F4 截图翻译合并引擎 (Jane 定案): 配了 AI Key 先 AI 看图翻译 (一次读图+翻译, 尝试上限 20 秒), AI 失效/没配 Key 立刻回退 OCR 通道 ②F4 提速: 免费翻译通道黏性 (通的通道 120 秒内优先)、Google 超时 12→8 秒、MyMemory 12→10 秒、逐行兜底改并发 ③文本翻译源语言改下拉可选 (自动检测+13 种, 改选即重译并真传引擎) ④文本翻译接 AI 通道 + 「启用AI翻译」勾选 (默认开: 勾上才优先 AI、失效回退在线; 不勾绝不调 AI; 选择落盘 TTUseAI) ⑤_ai_chat_image/_ai_chat_messages 加 timeout 参数 (默认 90 不变); v1.4.26: ①F4 修 AI 回复把提示词的「第一部分/第二部分」标签回声进正文 (改提示词措辞+解析层剥标签兜底) ②全部勾选/单选改圆点指示 (选中绿点/未选空心圈, PIL 生成 Dot.indicator, 含经典 tk 城市勾选) ③工具栏 8 按钮统一样式 (AI 功能去掉蓝色描边款) ④F4 第二轮提速: OCR 与 AI 并行 (回退零等待, Jane 定案保持并行)、OCR 引擎启动预热、「翻译中…」占位浮签 ⑤马赛克/模糊加强: 强度随区域自适应 (旧版几乎无效), F1 编辑器预览改真效果 ⑥全面审查修复 18 项: 多显示器坐标校正、长截图/F4 后台线程兜底、备份验 Config.ini+导出原子写、迷你窗脏值兜底、天气失败负缓存改 60 秒、画廊/预览句柄泄漏、计算器英文错误态、AI 空白返回、强力粘贴验返回值、GlobalLock 判空、WinOCR 逐行容错、import_txt 支持 UTF-16、复制反馈存活守卫、配置双编码全新 parser、分隔符脏值校验; 两 ini 438 键同集 (新增 long_fail); v1.4.27: 功能与 1.4.26 相同, 首次提供安装版 (Inno Setup: 按用户安装/原地升级/开始菜单与桌面快捷方式/设置里可卸载; 发布页同时附 KIVO.exe 单文件版与 KIVO-Setup 安装包, Jane 2026-11-25 定案); v1.4.28: ①修任务栏恢复闪黑 (列表补刷推迟到窗口画出后, 不再同步重建堵第一帧) ②截图/贴图设置并入系统设置 (截图翻译目标语言/对照翻译/延时秒数/UI 检测, 与主窗口共用同一变量两处同步) ③F4 浮动条重做: 原文框全透明只留 1px 细边、与选区等大, 译文框独立白卡与原文框像素等宽左对齐, 功能条独立成条保持自然宽度 ④F4 截图翻译不使用 UI 检测 (纯自由框选, F1 等不受影响) ⑤UI 检测三招: 悬停常驻 UIA 桥实时查元素、假框过滤 (占整窗 85% 以上的容器矩形不要)、拖拽边缘 8px 磁吸 ⑥AI 分工: AI 聊天/看图翻译/标注栏 AI/智能回复/文本翻译五路可各选一家 (缺省跟随当前服务, 指定的那家没 Key 自动回退当前服务), 预设扩到 14 家 (新增 OpenAI/Gemini/Claude/DeepSeek/Kimi/火山豆包/腾讯混元/百度千帆/Grok/Ollama 本地自建), 修 _ai_cfg 镜像串扰真 bug (读别家配置会串到当前服务的 key/地址/模型, 分工会把请求发错地方) ⑦第五轮审查优化: UIA 桥读行加 2.5 秒超时杀桥 (防挂起应用堵死检测)、历史截图画廊缩略图分批渲染 (打开不冻结)、备份导入单文件 64MB 上限、记录/常用语落盘改紧凑 JSON (文件小三成读写更快); v1.4.29: ①品牌升级为 KIVO 启沃 (新 Logo/配色/功能改名/启动页/关于 KIVO) ②左侧边栏导航 (Jane 定序: AI 助手第一/翻译中心第二, 世界时钟与货币汇率分开) ③Dots.ai 第 15 家预设 + 深度思考开关 (实测: 正文被思考吃空时自动关思考重试一次) ④AI 聊天 GPT/豆包式改造 (+菜单附件/建议行/最近对话置顶重命名删除/圆角弹窗/气泡内豆包式图标行含朗读) ⑤迷你翻译 F10 + 复制即译 F11 (独立开关与热键, 跟随文本翻译的 AI 开关, 复制即译只按热键触发不监听剪贴板) ⑥约时间换算 (含单语复制模式)/对方作息提示/复制双语 ⑦计算器放大居中+计算历史/汇率 30 币种国旗/世界时钟天气图标+温馨提醒+分享 ⑧全局圆角 (主窗口外框直角除外)+KIVO 配色+弹窗美化, 标注默认矩形 ⑨设置内检查更新+一键更新 (下载字节数检/MZ 验头/SHA256+RSA 签名双重验证, 无 .sig 的版本拒装) ⑩第六轮深度审查: 边栏最小高度 600 防裁设置项 v1.4.30: 千问审查整改 — OCR 引擎锁竞态 (锁改为类定义时建好)、F7 消费模式只在粘成功时删记录、F4 碎片合并框并集底边、下载链接剥尾标点、恢复 _ini_scalar/_http_base 护栏、save_config/save_phrases 落盘失败记 crash.log。 v1.5.0: AI 助手全面升级 — 模型中心 (多服务商多模型档案/任务级选模型/连接测试/同服务商故障切换)、聊天流式输出与停止生成、图片上下文与图片备份、长期记忆、PDF/Word/Excel 附件解析、附件与历史读取上限、深色边栏与品牌蓝统一、备份事务回滚、热键冲突提示、AI 报错脱敏加固。
+VERSION = "1.7.3"  # v1.7.3: 无水印下载增强 + F4 浮动条译文框高度修复 (真机反馈) — ①小红书改走内置直连解析 (手机 UA 拉 H5 页 __INITIAL_STATE__, 免登录拿图/视频, 短链与 rednote 域名同样路由, yt-dlp 降为兜底) ②新增「导入登录文件」: cookies.txt 导入后合并存数据目录 dl_cookies.txt, 下载时以 cookiefile 优先于 Chrome 登录状态 (绕开新版 Chrome App-Bound 加密导致 yt-dlp 解不开 cookie 的坑, 浏览器也不用关) ③报错按签名人话化 (DPAPI 解密失败/无格式/需登录/不支持分别给可执行提示 + 附原始报错) ④F4 浮动条译文框改按 Tk 真实折行定高 (旧版字符宽度估行数×固定 24px 行高, 中文最后一行被切; 结果窗 v1.7.1 已修, 浮动条漏网, 本版补齐; count 返回元组的 Python 版本也兼容); 测试 239 项。历史: v1.7.2: 修页面切换叠屏 (真机反馈) — AI 助手/剪贴板/汇率/开发者工具/图片批量五个视图入口的隐藏清单漏了后加的面板 (项目/语音等), 切走后旧面板赖着不走、页面叠罗汉; 全部 _show_* 入口收敛到共用 _forget_main_panels + 面板全集 _MAIN_PANELS, 新增 test_panel_switch 回归守卫 (AST 静态检查每个入口都藏全); 测试 224 项。历史: v1.7.1: 修复截图翻译结果窗中文译文显示不完整 — 译文框改用 Tk 真实折行(displaylines)定高度, 不再依赖手算行数(中文/字体度量偏差会把最后一行挤出框); 译文框改浅灰底 UI_SOFT 与原文白底区分, 高度随内容贴合、不再强制与原文框等高; 测试 221 项。历史: v1.7.0: 新增语音翻译工作台 — 左侧导航独立项, 选音频文件(OGG/Opus、M4A/AAC、MP3、WAV、WEBM、FLAC 等, ≤25MB)后走 OpenAI 兼容 /audio/transcriptions 云端转写(标准库手写 multipart, 转写模型可改, 复用现有服务商 Key, 新增 RouteVoice 分工), 再用现有 AI 通道译成目标语言, 原文/译文双卡片展示并支持复制与 Windows TTS 朗读; 测试 216 项。历史: v1.6.3: AI 助手七项优化 — ①token 预算上下文裁剪+早期对话自动摘要 ②长期记忆按相关性注入 TopN ③429 按 Retry-After 自动退避重试 ④提示词库/角色预设(本地 ai_prompts.json, 按会话持久化) ⑤图片统一压到长边 1568/JPEG q85+data URL 缓存+一轮多图 ⑥流式中断后断点续写 ⑦跨对话搜索+首轮自动标题; 测试 197 项。历史: v1.6.2: 九个新功能 — ①全局快捷面板(F12, 搜索记录/常用语/安全算术, 回车即粘贴) ②划词 AI(Ctrl+Alt+A, 光标浮窗: 翻译/润色/总结/解释/换语气, 自动还原剪贴板) ③截图贴图增强(取色器历史色板 HEX/RGB/HSL+屏幕取色、屏幕标尺、二维码生成) ④开发者工具箱(时间戳/JSON/正则/Base64/单位换算, 纯标准库) ⑤深色模式(31 个深色令牌, 重启生效) ⑥番茄钟(25/5, 时长可配) ⑦窗口管理(置顶/半透明/分屏/居中) ⑧更新镜像通道(GitHub 兼容反代, 镜像优先) ⑨图片批量处理(缩放/格式/质量/水印, 后台线程); 测试 170 项。历史: v1.4.22: ①去掉内置浏览器整套 (Jane 真机定版不好用: 面板/书签/历史/菜单/pywebview 子进程全删, 工具栏回 8 按钮, 自检减为六项, 打包去 pywebview) ②世界时间加「刷新」(绕过天气 15 分钟节流立即重拉) ③文本翻译框自适应高度 (默认 8 行, 随内容长高至 24 行封顶, 按钮行跟随) ④系统设置/软件自检/历史截图/城市选择全部改为主窗口内面板 (Jane 定版「能收的都收」, 不再弹独立窗口, 重复开窗问题从结构上消除) ⑤启动时清理浏览器残留文件 (bookmarks/browser_history/browser_profile) ⑥工具栏改一行 8 按钮 ⑦截图翻译学有道: F4 出无边框浮动条 (原文区透明盖选区透出真实截图对照/译文框在选区下方、不够翻上方/大小随内容/源语言可选/条内复制原文·译文·AI 智能回复), 完整结果窗保留给无选区入口; v1.4.23: ①修真 bug: 配置解析关 % 插值 (分隔符/路径/接口地址带 % 不再抛错) ②备份导入加固 (JSON 先验货后落盘, 坏备份整包拒绝) + 备份说明去掉书签残留文案 ③英文模式运行时漏网文案两批全清 (汇率/托盘/取色器/下载提示/识别结果窗/AI 气泡与接口报错/测试连接结果/计算器/截图浮层, 三个翻译助手改实例方法并本地化报错) ④F4 纯数字/符号截图提示「没有可翻译的文字」不再误报失败 ⑤删死代码, 新增边缘测试套件; v1.4.24: 修 AI 聊天真机 400 (Jane 实测): 智谱 glm-4v-flash 的 max_tokens 上限 1024, 聊天面板传 2048 被拒 (code 1210); 已在 _ai_chat_messages 对智谱统一钳制 [1,1024], 别家不受影响, test_edge 扩至 17 项含此用例; v1.4.25: ①F4 截图翻译合并引擎 (Jane 定案): 配了 AI Key 先 AI 看图翻译 (一次读图+翻译, 尝试上限 20 秒), AI 失效/没配 Key 立刻回退 OCR 通道 ②F4 提速: 免费翻译通道黏性 (通的通道 120 秒内优先)、Google 超时 12→8 秒、MyMemory 12→10 秒、逐行兜底改并发 ③文本翻译源语言改下拉可选 (自动检测+13 种, 改选即重译并真传引擎) ④文本翻译接 AI 通道 + 「启用AI翻译」勾选 (默认开: 勾上才优先 AI、失效回退在线; 不勾绝不调 AI; 选择落盘 TTUseAI) ⑤_ai_chat_image/_ai_chat_messages 加 timeout 参数 (默认 90 不变); v1.4.26: ①F4 修 AI 回复把提示词的「第一部分/第二部分」标签回声进正文 (改提示词措辞+解析层剥标签兜底) ②全部勾选/单选改圆点指示 (选中绿点/未选空心圈, PIL 生成 Dot.indicator, 含经典 tk 城市勾选) ③工具栏 8 按钮统一样式 (AI 功能去掉蓝色描边款) ④F4 第二轮提速: OCR 与 AI 并行 (回退零等待, Jane 定案保持并行)、OCR 引擎启动预热、「翻译中…」占位浮签 ⑤马赛克/模糊加强: 强度随区域自适应 (旧版几乎无效), F1 编辑器预览改真效果 ⑥全面审查修复 18 项: 多显示器坐标校正、长截图/F4 后台线程兜底、备份验 Config.ini+导出原子写、迷你窗脏值兜底、天气失败负缓存改 60 秒、画廊/预览句柄泄漏、计算器英文错误态、AI 空白返回、强力粘贴验返回值、GlobalLock 判空、WinOCR 逐行容错、import_txt 支持 UTF-16、复制反馈存活守卫、配置双编码全新 parser、分隔符脏值校验; 两 ini 438 键同集 (新增 long_fail); v1.4.27: 功能与 1.4.26 相同, 首次提供安装版 (Inno Setup: 按用户安装/原地升级/开始菜单与桌面快捷方式/设置里可卸载; 发布页同时附 KIVO.exe 单文件版与 KIVO-Setup 安装包, Jane 2026-11-25 定案); v1.4.28: ①修任务栏恢复闪黑 (列表补刷推迟到窗口画出后, 不再同步重建堵第一帧) ②截图/贴图设置并入系统设置 (截图翻译目标语言/对照翻译/延时秒数/UI 检测, 与主窗口共用同一变量两处同步) ③F4 浮动条重做: 原文框全透明只留 1px 细边、与选区等大, 译文框独立白卡与原文框像素等宽左对齐, 功能条独立成条保持自然宽度 ④F4 截图翻译不使用 UI 检测 (纯自由框选, F1 等不受影响) ⑤UI 检测三招: 悬停常驻 UIA 桥实时查元素、假框过滤 (占整窗 85% 以上的容器矩形不要)、拖拽边缘 8px 磁吸 ⑥AI 分工: AI 聊天/看图翻译/标注栏 AI/智能回复/文本翻译五路可各选一家 (缺省跟随当前服务, 指定的那家没 Key 自动回退当前服务), 预设扩到 14 家 (新增 OpenAI/Gemini/Claude/DeepSeek/Kimi/火山豆包/腾讯混元/百度千帆/Grok/Ollama 本地自建), 修 _ai_cfg 镜像串扰真 bug (读别家配置会串到当前服务的 key/地址/模型, 分工会把请求发错地方) ⑦第五轮审查优化: UIA 桥读行加 2.5 秒超时杀桥 (防挂起应用堵死检测)、历史截图画廊缩略图分批渲染 (打开不冻结)、备份导入单文件 64MB 上限、记录/常用语落盘改紧凑 JSON (文件小三成读写更快); v1.4.29: ①品牌升级为 KIVO 启沃 (新 Logo/配色/功能改名/启动页/关于 KIVO) ②左侧边栏导航 (Jane 定序: AI 助手第一/翻译中心第二, 世界时钟与货币汇率分开) ③Dots.ai 第 15 家预设 + 深度思考开关 (实测: 正文被思考吃空时自动关思考重试一次) ④AI 聊天 GPT/豆包式改造 (+菜单附件/建议行/最近对话置顶重命名删除/圆角弹窗/气泡内豆包式图标行含朗读) ⑤迷你翻译 F10 + 复制即译 F11 (独立开关与热键, 跟随文本翻译的 AI 开关, 复制即译只按热键触发不监听剪贴板) ⑥约时间换算 (含单语复制模式)/对方作息提示/复制双语 ⑦计算器放大居中+计算历史/汇率 30 币种国旗/世界时钟天气图标+温馨提醒+分享 ⑧全局圆角 (主窗口外框直角除外)+KIVO 配色+弹窗美化, 标注默认矩形 ⑨设置内检查更新+一键更新 (下载字节数检/MZ 验头/SHA256+RSA 签名双重验证, 无 .sig 的版本拒装) ⑩第六轮深度审查: 边栏最小高度 600 防裁设置项 v1.4.30: 千问审查整改 — OCR 引擎锁竞态 (锁改为类定义时建好)、F7 消费模式只在粘成功时删记录、F4 碎片合并框并集底边、下载链接剥尾标点、恢复 _ini_scalar/_http_base 护栏、save_config/save_phrases 落盘失败记 crash.log。 v1.5.0: AI 助手全面升级 — 模型中心 (多服务商多模型档案/任务级选模型/连接测试/同服务商故障切换)、聊天流式输出与停止生成、图片上下文与图片备份、长期记忆、PDF/Word/Excel 附件解析、附件与历史读取上限、深色边栏与品牌蓝统一、备份事务回滚、热键冲突提示、AI 报错脱敏加固。
 # v1.4.20: 瘦身版, 功能零变化 — 打包侧剔除未用组件 (cv2 视频插件/级联数据、numpy 测试集、onnxruntime 的 transformers/tools/quantization/datasets/backend), 已模拟验证删除后 OCR 中英文识别正常
 # v1.4.19: ①AI 面板侧边栏去掉「AI 功能」快捷入口组 (功能本体全保留) ②修复 v1.4.18 的 F4 截图翻译主流程 (_translate_lines 误标 @staticmethod 致后台线程静默失败) ③记录上限改硬线 (全锁定时不再突破 2000) ④截图翻译目标语言扩到 13 种 ⑤内嵌微型浏览器 (WebView2 子进程收编: 谷歌翻译主页/书签栏前 8+书签管理/浏览历史/清除数据/页面缩放/下载说明) ⑥文本翻译面板 (打字停笔 350ms 自动翻译, 无缓存每次实时译) + 工具栏按序重排为两行并配线条图标 ⑦品牌头重排 (系统设置移左上挨着 KIVO, 副标题「多功能工作台」居中, 右上留空) + 软件图标换 Jane 的樱花小女孩原图 ⑧窗口最小高度解锁 (最大化/缩放恢复正常) ⑨全界面双语化补齐 (约 330 条文案入语言文件, 英文模式复检残留中文 0 条) + 第八轮深查 (线程/网络/浏览器生命周期/热键英文保存往返全过)
 # v1.4.18: ①截图翻译修复 (OCR 碎片合并+整段翻译, 结果窗改纯文本) ②翻译结果窗内嵌 AI 智能回复 ③AI/热键/翻译设置全并入系统设置 ④AI 功能改内嵌面板+豆包式侧边栏+最近对话存档 (圆角气泡) ⑤主窗口简约重设计 (方角) ⑥货币汇率 ⑦计算器 ⑧常用语库面板化+序号 ⑨世界时间 (全球城市自选+当地天气) ⑩无水印下载 (FB/IG/小红书等, 保存位置可每次询问或固定) ⑪历史截图保存设置 (张数/不保存, 含 GIF) ⑫移除网络搜索 ⑬三轮深查整改: AI 回复防串话/时钟计时链/天气失败重试/设置窗滚轮隔离/下载实际文件名/汇率过期刷新/AI 回复增量渲染 (320ms→24ms)/单实例保护/单对话存档封顶 200 条
@@ -644,6 +644,101 @@ def _open_url(req, timeout=None):
 def _open_url_loose(req, timeout=None):
     """普通打开方式: 允许正常跨主机跳转, 同样自动跟随代理 (天气/汇率/更新/在线翻译等)。"""
     return _build_net_opener(False).open(req, timeout=timeout)
+
+# ---------- v1.7.3 无水印下载增强: 小红书直连解析 + cookies.txt 合并 (纯函数, 可单测) ----------
+# 小红书对桌面 UA 会把帖子页甩到登录页, 但手机 UA 打开分享链接时帖子数据 (__INITIAL_STATE__)
+# 就写在 H5 页面里, 免登录可解析; yt-dlp 走桌面路线必然撞登录墙, 故小红书改走这里直连,
+# yt-dlp 只作兜底。图片 CDN 要求带 Referer 才会给文件 (不带返回 404)。
+_DL_XHS_UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
+              "AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Xiaohongshu/9.55")
+
+def _dl_is_xhs_url(url):
+    from urllib.parse import urlsplit as _us
+    try: host = _us(url or "").hostname or ""
+    except Exception: return False
+    return (host.endswith("xiaohongshu.com") or host.endswith("xhslink.cn")
+            or host.endswith("xhslink.com") or host.endswith("rednote.com"))
+
+def _dl_unwrap_login_url(url):
+    """平台把未登录访问甩到 /login?redirectPath=<真实地址> 时, 把真实地址拆出来。"""
+    from urllib.parse import urlsplit as _us, parse_qs as _pq
+    try:
+        inner = (_pq(_us(url or "").query).get("redirectPath") or [None])[0]
+        if inner and inner.startswith("http"):
+            if inner.startswith("http://"):
+                inner = "https://" + inner[len("http://"):]
+            return inner
+    except Exception: pass
+    return url
+
+def _dl_xhs_note_from_html(html):
+    """从小红书 H5 页的 __INITIAL_STATE__ 提取笔记 {title, images, videos}; 拿不到返回 None。"""
+    import re as _re, json as _json
+    m = _re.search(r"__INITIAL_STATE__\s*=\s*(\{.*?\})\s*</script>", html or "", _re.S)
+    if not m: return None
+    try: data = _json.loads(m.group(1).replace("undefined", "null"))
+    except Exception: return None
+    def find_note(o, depth=0):
+        if depth > 9: return None
+        if isinstance(o, dict):
+            if "imageList" in o and ("title" in o or "desc" in o): return o
+            for v in o.values():
+                r = find_note(v, depth + 1)
+                if r: return r
+        elif isinstance(o, list):
+            for v in o:
+                r = find_note(v, depth + 1)
+                if r: return r
+        return None
+    note = find_note(data)
+    if not note: return None
+    title = (note.get("title") or "").strip()
+    if not title:
+        title = ((note.get("desc") or "").strip().splitlines() or [""])[0][:60]
+    images = []
+    for im in note.get("imageList") or []:
+        if not isinstance(im, dict): continue
+        u = im.get("url") or im.get("urlDefault") or im.get("urlPre") or ""
+        if not u:
+            for info in im.get("infoList") or []:
+                if isinstance(info, dict) and info.get("url"):
+                    u = info["url"]; break
+        if u: images.append(u)
+    videos = []
+    video = note.get("video") or {}
+    streams = []
+    for codec, lst in ((video.get("media") or {}).get("stream") or {}).items():
+        for s in lst or []:
+            if isinstance(s, dict) and s.get("masterUrl"):
+                streams.append((s.get("height") or 0, 1 if codec == "h264" else 0, s["masterUrl"]))
+    if streams:
+        streams.sort(key=lambda t: (t[0], t[1]))  # 优先最高分辨率, 同高优先 H.264 (兼容性)
+        videos.append(streams[-1][2])
+    elif video.get("url"):
+        videos.append(video["url"])
+    if not images and not videos: return None
+    return {"title": title or "小红书笔记", "images": images, "videos": videos}
+
+def _dl_parse_cookies_text(text):
+    """解析 Netscape 格式 cookies.txt -> {(域名, 名): 原始行}; 注释/空行/非法行跳过。"""
+    out = {}
+    for raw in (text or "").splitlines():
+        if not raw.strip(): continue
+        body = raw[len("#HttpOnly_"):] if raw.startswith("#HttpOnly_") else raw
+        if body.startswith("#"): continue
+        parts = body.split("\t")
+        if len(parts) < 7: continue
+        domain, name = parts[0].strip(), parts[5].strip()
+        if domain and name: out[(domain, name)] = raw
+    return out
+
+def _dl_merge_cookies_text(old_text, new_text):
+    """合并两份 cookies.txt (新的覆盖同名), 返回 (合并文本, 总条数)。"""
+    merged = _dl_parse_cookies_text(old_text)
+    merged.update(_dl_parse_cookies_text(new_text))
+    lines = ["# Netscape HTTP Cookie File (KIVO 导入合并; 等同登录凭证, 请勿外传)"]
+    for key in sorted(merged): lines.append(merged[key])
+    return "\n".join(lines) + "\n", len(merged)
 
 def _set_proxy_config(mode, manual=""):
     _PROXY_CFG["mode"] = mode if mode in ("system", "manual", "off") else "system"
@@ -8561,6 +8656,41 @@ try {
             break
         return u
 
+    def _dl_cookies_path(self):
+        return os.path.join(BASE, "dl_cookies.txt")
+
+    def _dl_xhs_fetch(self, url):
+        """手机 UA 拉小红书帖子页并解析笔记数据; 失败抛异常 (调用方回退 yt-dlp 兜底)。"""
+        import urllib.request as _ur
+        req = _ur.Request(url, headers={"User-Agent": _DL_XHS_UA})
+        with _open_url_loose(req, timeout=25) as resp:
+            final_url = resp.geturl()
+            html = resp.read().decode("utf-8", "ignore")
+        note = _dl_xhs_note_from_html(html)
+        if note is None and "/login" in (final_url or ""):
+            inner = _dl_unwrap_login_url(final_url)
+            if inner != final_url:
+                req2 = _ur.Request(inner, headers={"User-Agent": _DL_XHS_UA})
+                with _open_url_loose(req2, timeout=25) as resp2:
+                    html = resp2.read().decode("utf-8", "ignore")
+                note = _dl_xhs_note_from_html(html)
+        if note is None:
+            raise ValueError("小红书页面里没有解析到笔记数据")
+        return note
+
+    def _dl_error_text(self, msg):
+        """把下载引擎的英文报错翻成能照着做的中文提示; 识别不了返回 "" (调用方回退原始信息)。"""
+        low = (msg or "").lower()
+        if "decrypt" in low or "dpapi" in low or "could not copy" in low or "cookie database" in low:
+            return self.t("dl_err_chrome", "读不到 Chrome 的登录状态 (新版 Chrome 加密限制, 或 Chrome 没有完全关闭)。建议改用「导入登录文件」: 在浏览器登录目标站点后, 用扩展导出 cookies.txt 再导入。")
+        if "no video formats found" in low or "no formats found" in low:
+            return self.t("dl_err_login2", "平台没有返回可下载的内容, 通常是需要登录状态: 用「导入登录文件」导入该站点的 cookies.txt 后重试。")
+        if "login" in low or "sign in" in low or "cookies" in low or "log in" in low:
+            return self.t("dl_hint_login", " 这个内容可能需要登录: 勾选「使用 Chrome 登录状态」并关闭 Chrome 后重试, 或用「导入登录文件」导入 cookies.txt。").strip()
+        if "unsupported url" in low:
+            return self.t("dl_hint_unsupported", " 这个链接暂时不支持, 换一条帖子/视频的分享链接试试。").strip()
+        return ""
+
     def _dl_dir(self):
         d = ""
         try: d = self.cfg.get("Config", "DownloadDir", fallback="") or ""
@@ -8611,6 +8741,10 @@ try {
             if not self.cfg.has_section("Config"): self.cfg.add_section("Config")
             self.cfg.set("Config", "DownloadAsk", "1" if ask_var.get() else "0"); self.save_config()
         ttk.Checkbutton(row2b, text=self.t("dl_ask", "每次下载前弹出选择保存位置 (可存到桌面或任意文件夹); 不勾选 = 一直保存到上面这个文件夹"), variable=ask_var, command=on_ask_toggle, style="Card.TCheckbutton").pack(side="left")
+        ckfile_btn = ttk.Button(row2b, text=self.t("dl_cookies_import", "导入登录文件"), style="Outline.TButton")
+        ckfile_btn.pack(side="left", padx=(12, 0))
+        ckfile_var = tk.StringVar(value="")
+        tk.Label(row2b, textvariable=ckfile_var, font=self._ui_font(8), background=W, foreground=self.UI_MUTED).pack(side="left", padx=(6, 0))
         row3 = ttk.Frame(card, style="Card.TFrame"); row3.pack(fill="x", padx=12, pady=(6, 2))
         info_btn = ttk.Button(row3, text=self.t("dl_parse", "解析"), style="Outline.TButton")
         info_btn.pack(side="left")
@@ -8645,6 +8779,32 @@ try {
             except Exception as e:
                 messagebox.showinfo(self.t("dl_title", "无水印下载"), f"{self.t('dl_open_fail', '打不开文件夹')}: {e}", parent=self)
         open_btn.configure(command=open_dir)
+        def refresh_ckfile_label():
+            n = 0
+            p = self._dl_cookies_path()
+            if os.path.isfile(p):
+                try: n = len(_dl_parse_cookies_text(open(p, encoding="utf-8", errors="ignore").read()))
+                except Exception: n = 0
+            ckfile_var.set(f"{self.t('dl_cookies_have', '已导入登录文件')} ({n})" if n else self.t("dl_cookies_none", "未导入登录文件 (需登录的平台用)"))
+        def do_import_cookies():
+            path = filedialog.askopenfilename(title=self.t("dl_cookies_import", "导入登录文件"), filetypes=[("cookies.txt", "*.txt"), ("All", "*.*")], parent=self)
+            if not path: return
+            try:
+                new_text = open(path, encoding="utf-8-sig", errors="ignore").read()
+                if not _dl_parse_cookies_text(new_text):
+                    st_var.set(self.t("dl_cookies_bad", "这个文件里没找到有效的登录记录, 请确认它是从浏览器导出的 cookies.txt (Netscape 格式)。")); return
+                p = self._dl_cookies_path()
+                old_text = ""
+                if os.path.isfile(p): old_text = open(p, encoding="utf-8", errors="ignore").read()
+                merged, total = _dl_merge_cookies_text(old_text, new_text)
+                os.makedirs(os.path.dirname(p), exist_ok=True)
+                with open(p, "w", encoding="utf-8", newline="\n") as fp: fp.write(merged)
+                refresh_ckfile_label()
+                st_var.set(f"{self.t('dl_cookies_ok', '登录文件已导入并保存')}: {total} {self.t('dl_cookies_unit', '条登录记录')}")
+            except Exception as e:
+                st_var.set(f"{self.t('dl_failed', '失败')}: {e}")
+        ckfile_btn.configure(command=do_import_cookies)
+        refresh_ckfile_label()
         got_file = {}
         def hook(d):
             if d.get("status") == "finished" and d.get("filename"):
@@ -8657,21 +8817,84 @@ try {
                     st_var.set(f"{self.t('dl_downloading', '下载中')} {p:.0f}%  ({g/1048576:.1f} / {t/1048576:.1f} MB)" if t else f"{self.t('dl_downloading', '下载中')}… {self.t('dl_downloaded', '已下')} {g/1048576:.1f} MB")))
             elif d.get("status") == "finished":
                 self._ui_queue.put(lambda: st_var.set(self.t("dl_saving", "下载完成, 正在保存文件…")))
+        def work_xhs(url, download, outdir):
+            """小红书直连: 处理完返回 True (含失败提示); 解析不到返回 False, 让 yt-dlp 兜底。"""
+            try:
+                note = self._dl_xhs_fetch(url)
+            except Exception:
+                return False
+            title = note["title"]
+            media = [(u, "jpg") for u in note["images"]] + [(u, "mp4") for u in note["videos"]]
+            site = self.t("dl_xhs", "小红书")
+            if not download:
+                def _pd(n=len(media)):
+                    set_busy(False)
+                    st_var.set(f"{self.t('dl_parse_ok', '解析成功')}: {title[:60]} ({self.t('dl_platform_word', '平台')}: {site}, {n} {self.t('dl_files_unit', '个文件')}) —— {self.t('dl_click_dl', '点「开始下载」保存')}")
+                self._ui_queue.put(_pd)
+                return True
+            import re as _re, urllib.request as _ur
+            safe = _re.sub(r'[\\/:*?"<>|\r\n]+', "_", title).strip()[:60] or "小红书笔记"
+            done_files = []
+            total = len(media)
+            try:
+                for i, (mu, kind) in enumerate(media):
+                    ext = kind
+                    m = _re.search(r"\.(jpg|jpeg|png|webp|mp4|mov)$", mu.split("!")[0].split("?")[0], _re.I)
+                    if m: ext = m.group(1).lower()
+                    fname = f"{safe} {i + 1}.{ext}" if total > 1 else f"{safe}.{ext}"
+                    path = os.path.join(outdir, fname)
+                    req = _ur.Request(mu, headers={"User-Agent": _DL_XHS_UA, "Referer": "https://www.xiaohongshu.com/"})
+                    got = 0
+                    with _open_url_loose(req, timeout=30) as resp, open(path, "wb") as fp:
+                        total_bytes = int(resp.headers.get("Content-Length") or 0)
+                        while True:
+                            chunk = resp.read(262144)
+                            if not chunk: break
+                            got += len(chunk)
+                            if got > 4 * 1024 * 1024 * 1024: raise ValueError("单个文件超过 4GB 上限")
+                            fp.write(chunk)
+                            frac = (got / total_bytes) if total_bytes else 0.0
+                            pct = (i + frac) * 100.0 / total
+                            self._ui_queue.put(lambda p=pct, g=got: (bar.configure(value=p),
+                                st_var.set(f"{self.t('dl_downloading', '下载中')} {p:.0f}%  ({g / 1048576:.1f} MB)")))
+                    done_files.append(fname)
+                    self._ui_queue.put(lambda f=fname: tree.insert("", 0, values=(title, site, f)))
+            except Exception as e:
+                if not done_files: return False
+                msg = str(e)[:120]
+                n_done = len(done_files)
+                self._ui_queue.put(lambda: (set_busy(False),
+                    st_var.set(f"{self.t('dl_failed', '失败')}: {msg} ({n_done}/{total} {self.t('dl_files_unit', '个文件')}已保存)")))
+                return True
+            def _ad(n=len(done_files)):
+                set_busy(False)
+                bar.configure(value=100)
+                st_var.set(f"{self.t('dl_saved', '已保存')}: {title[:50]} ({n} {self.t('dl_files_unit', '个文件')})")
+            self._ui_queue.put(_ad)
+            return True
         def work(url, download, outdir, use_cookies):
             # 注意: Tk 变量 (dir_var/ck_var) 只能在主线程读, 值在 start() 里先取好传进来, 否则后台线程报 main thread is not in main loop
+            try: os.makedirs(outdir, exist_ok=True)
+            except Exception: pass
+            if _dl_is_xhs_url(url):
+                try:
+                    if work_xhs(url, download, outdir): return
+                except Exception: pass
             try:
                 import yt_dlp
             except Exception:
                 self._ui_queue.put(lambda: (set_busy(False), st_var.set(self.t("dl_no_ytdlp", "缺少 yt-dlp 组件 (打包版已内置; 源码运行请先 pip install yt-dlp)"))))
                 return
-            try: os.makedirs(outdir, exist_ok=True)
-            except Exception: pass
             opts = {"quiet": True, "no_warnings": True, "noplaylist": True, "socket_timeout": 20, "retries": 3,
                     "max_filesize": 4 * 1024 * 1024 * 1024,  # 单文件 4GiB 上限 (2026-11-27 GPT 审计 P1-04): 防异常/恶意链接把磁盘写满
                     "outtmpl": os.path.join(outdir, "%(title).80s [%(id)s].%(ext)s"),
                     "format": "best/bv*+ba/bestvideo+bestaudio",
                     "progress_hooks": [hook]}
-            if use_cookies: opts["cookiesfrombrowser"] = ("chrome",)
+            _ck_file = self._dl_cookies_path()
+            if os.path.isfile(_ck_file) and os.path.getsize(_ck_file) > 0:
+                opts["cookiefile"] = _ck_file  # 导入的登录文件优先: 不受 Chrome 新版加密限制, 浏览器也不用关
+            elif use_cookies:
+                opts["cookiesfrombrowser"] = ("chrome",)
             _dl_proxy = _active_proxy_url()
             if _dl_proxy: opts["proxy"] = _dl_proxy  # 视频下载同样走当前代理 (国际站点需要)
             def done_info(info):
@@ -8695,13 +8918,11 @@ try {
                     st_var.set(f"{self.t('dl_parse_ok', '解析成功')}: {title[:60]} ({self.t('dl_platform_word', '平台')}: {site}{extra}) —— {self.t('dl_click_dl', '点「开始下载」保存')}")
             def done_err(msg):
                 set_busy(False)
-                hint = ""
-                low = msg.lower()
-                if "login" in low or "cookies" in low or "sign in" in low:
-                    hint = self.t("dl_hint_login", " 这个内容可能需要登录: 勾选「使用 Chrome 登录状态」并关闭 Chrome 后重试。")
-                elif "unsupported url" in low:
-                    hint = self.t("dl_hint_unsupported", " 这个链接暂时不支持, 换一条帖子/视频的分享链接试试。")
-                st_var.set(f"{self.t('dl_failed', '失败')}: " + msg[:150] + hint)
+                human = self._dl_error_text(msg)
+                if human:
+                    st_var.set(f"{self.t('dl_failed', '失败')}: {human} ({self.t('dl_err_raw', '原始报错')}: {msg[:90]})")
+                else:
+                    st_var.set(f"{self.t('dl_failed', '失败')}: " + msg[:150])
             try:
                 with yt_dlp.YoutubeDL(opts) as ydl:
                     info = ydl.extract_info(url, download=download)
@@ -10190,7 +10411,7 @@ try {
         wch = max(30, min(110, int(sel_w / 9)))  # 框宽跟着选区宽 (字符数近似)
         def _disp_w(s):
             return sum(2 if ord(ch) > 0x2E7F else 1 for ch in s)
-        wch_tran = max(24, int(wch * 11 / 13))  # 译文字号更大, 每行字符数按比例减 (只用于估行数/高度, 宽度由定宽框保证)
+        wch_tran = max(24, int(wch * 11 / 13))  # 译文字号更大, 每行字符数按比例减 (仅作首帧估高/翻转判定; 真实高度由 _fit_tran_height 按真实折行校准)
         def _tran_lines(content):
             return max(1, min(12, sum(max(1, math.ceil(_disp_w(ln) / max(10, wch_tran))) for ln in content.split("\n"))))
         orig_txt = "\n".join(l["t"] for l in lines)
@@ -10227,9 +10448,22 @@ try {
                             relief="flat", bd=0, highlightthickness=0, padx=8, pady=5, insertbackground=self.UI_ACCENT)
         tran_text.insert("1.0", tran_txt); tran_text.pack(fill="both", expand=True, padx=5, pady=4)
         bar._bar_tran = tran_text
+        def _fit_tran_height():
+            """译文框高度按 Tk 真实折行校准 (v1.7.3): 旧版靠字符宽度估行数×固定 24px 行高定框高,
+            中文字体度量偏差会把最后一行挤出框 (真机反馈「早上好」被切掉下半截); 结果窗在 v1.7.1
+            已改真实折行, 浮动条这里补齐: 行数问文本框自己, 高度按它真实请求高反推 holder 高。"""
+            try:
+                bar.update_idletasks()
+                c = tran_text.count("1.0", "end", "displaylines")  # 个别 Python 版本返回单元素元组, 两种都接
+                n = int(c[0]) if isinstance(c, tuple) else int(c)
+                tran_text.configure(height=max(1, min(12, n)))
+                bar.update_idletasks()
+                tran_hold.configure(height=tran_text.winfo_reqheight() + 8)  # +8 = pack 的 pady 4*2
+            except Exception: pass
         state = {"moved": False}
         def place():
             try:
+                _fit_tran_height()
                 bar.update_idletasks()
                 ww, wh = bar.winfo_reqwidth(), bar.winfo_reqheight()
                 sw, sh = bar.winfo_screenwidth(), bar.winfo_screenheight()
@@ -10279,8 +10513,7 @@ try {
         def _bar_apply(trs):
             new_txt = "\n".join(trs)
             tran_text.delete("1.0", "end"); tran_text.insert("1.0", new_txt)
-            tran_hold.configure(height=_tran_lines(new_txt) * 24 + 12)
-            place()
+            place()  # place 内会按新译文的真实折行重算译文框高度
 
         tgt_var.trace_add("write", retranslate)
         src_var.trace_add("write", retranslate)
