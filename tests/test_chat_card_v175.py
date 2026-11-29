@@ -1,0 +1,56 @@
+"""v1.7.5 回归守卫: AI 回复卡四角修复 — 回复合成一张圆角卡。
+
+真机根因 (用户圈出四角): 回复是「直角外框 Frame + 圆角气泡 Canvas」
+两层叠放, 气泡画布背景写死页面底色, 四角露出白色缺角, 外框又是直角。
+修复: 整卡一张 Canvas (圆角底/文字/分隔线直绘, 图标行同色内嵌 Frame
+承载), bubble() 画布背景改跟随父级。功能件 (复制/朗读/赞/踩/分享/
+继续/重新生成) 必须一个不少。
+"""
+import ast
+import pathlib
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+SOURCE = (ROOT / "main.py").read_text(encoding="utf-8")
+TREE = ast.parse(SOURCE)
+APP = next(n for n in TREE.body if isinstance(n, ast.ClassDef) and n.name == "App")
+
+
+def _method(name):
+    for n in ast.walk(APP):
+        if isinstance(n, ast.FunctionDef) and n.name == name:
+            return n
+    raise AssertionError(name)
+
+
+class ChatCardTests(unittest.TestCase):
+    def setUp(self):
+        self.panel = ast.get_source_segment(SOURCE, _method("_build_ai_panel"))
+
+    def test_single_canvas_card(self):
+        self.assertIn("card.create_polygon(_rrect_pts(w, h, 16)", self.panel)
+        self.assertIn("card.create_text(13, 9", self.panel)
+        self.assertIn("card.create_line(10, text_h + 14", self.panel)
+        self.assertIn("card.create_window(4, text_h + 18", self.panel)
+
+    def test_old_two_layer_gone(self):
+        self.assertNotIn("wrap = tk.Frame(row, background=BUB_AI)", self.panel)
+        self.assertNotIn("bubble(wrap, text, BUB_AI", self.panel)
+
+    def test_bubble_bg_follows_parent(self):
+        seg = ast.get_source_segment(SOURCE, _method("bubble"))
+        self.assertIn('background=parent.cget("background")', seg)
+
+    def test_all_chips_survive(self):
+        for name in ('chip("copy"', 'chip("speak"', 'chip("share"',
+                     'chip("up_on" if', 'chip("down_on" if', 'chip("regen"'):
+            self.assertIn(name, self.panel)
+        self.assertIn('last_regen["lbl"] = chip("regen"', self.panel)  # 摘旧 regen 的引用还在
+        self.assertIn('self.t("ai_continue", "继续")', self.panel)
+
+    def test_card_min_width_for_chips(self):
+        self.assertIn("acts_min = 5 * 34", self.panel)  # 短回复时卡不能窄于图标行
+
+
+if __name__ == "__main__":
+    unittest.main()
