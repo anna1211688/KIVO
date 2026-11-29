@@ -46,8 +46,8 @@ jobs:
           path: dist/KIVO.exe
       - name: Install Inno Setup
         run: choco install innosetup -y --no-progress
-      - name: Fetch Chinese installer language file
-        run: Invoke-WebRequest -Uri "https://raw.githubusercontent.com/jrsoftware/issrc/main/Files/Languages/ChineseSimplified.isl" -OutFile "C:\Program Files (x86)\Inno Setup 6\Languages\ChineseSimplified.isl"
+      - name: Use vendored Chinese installer language file
+        run: Copy-Item "tools\ChineseSimplified.isl" "C:\Program Files (x86)\Inno Setup 6\Languages\ChineseSimplified.isl"
       - name: Build installer
         run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DAppVersion=${{ steps.ver.outputs.version }} KIVO.iss'
       - name: Sign update manifest (.sig for in-app one-click update)
