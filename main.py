@@ -435,7 +435,7 @@ _BTN_ICONS_B64 = {
     "star": "iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAACeUlEQVR4nNWUQUhUURSG/3PfffNmTGdMxRQ3ErhoxsVkkW0EayEEtRxo0SIiWhRCRfvnrFyVqNUqaNUiWhpEKyMS2pQtzAgXtQkRLH0zOE/fu++cFk8Tx4EZI5DO6t7Lf7/733PPucDhhxBE6LBdNBKxy/Zr71ra7nztiZfqO1d1uYVYY5pbb5jIuACAMVj1ttXPmSsKANJrXz6CcDylg+6V+/mN+CYkjYPdWQ0Mx+NfSxbafkTp1a48OfZ7UtoiU7m4lll5je+9Gr29Jha+AYrnzMEcA2i9/fkp7OarEAaHlZelydylenu2wfG1Wm4ttquEvgMQi9kypEgBcCB0F4oSAEE48okwCWBLWJi0owFRHJiJ8qPszx3WrmNXFJY/WOlU6rrSqceUzEDCDYA0ZNMDsJ1OIpCTAcSA7COQTQ9s/Jsl33+C7lMRisQ1UhGflhn9dBKJ9CsCjklYCUHK3ivjkOwmW4AVBKUL3nR+vvoxq8qNBK5obzo/z+H6kEg0RzqpIcK7UGHSSS0SzXG4PuRN5+fhiq6ukP11XCSDwkKiPDWwpAJ/HNohEARABEgEQKAdUoE/Xp4aWEJhIYEimWpM7QbJ5hiuq1jrkdiJGLJTFjlpKz6AhLUegesqZHNcC1EbPIYIizkCR2chTJQ86nDgv5Wt8jNymhMgIjAPYjFHGEPUIFgUiKSjp7+T7KYzwpHHQWW0tHzivDeZvcJRcFnM5jLs1GBHT38niASQfZz94EJcKYHwsJCaEd44XZroe4gXYBTEKj3oex76qwMQmglku0ULjTUaAKDp3reuPxN3Vtca79EcLIR2PqG9y0I73+nfQf+J5n+J39QzDLg7vrq5AAAAAElFTkSuQmCC",
     "voice": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAfElEQVR4nO2WwQrAIAxDrez/f9lddhgjnctapWLfqWBoQ4NoKUlioF1YelTLcFRPM+DFJwPsqhl91wC7ala/RgTTDHhcqzdQ/3o/RLXncFTHiiANpIG9DYiIoNoLrf+hiUaA+seJQIONhtb3BBrP9+JvfPEjCM3o/0OyBydhRVv+p1U1MAAAAABJRU5ErkJggg==",
 }  # 按钮小图标 (22px, PIL 手绘线条风: 图标+文字并排, 与常见软件一致)
-VERSION = "1.7.4"  # v1.7.4: 时间天气改造 (用户定版) — ①「世界时钟」改名「时间天气」 ②卡片放大 (每行 3 张、大字号, 卡片+日历区可滚动) ③可添加城市上限 15→11 (本地不算) ④新增日历 (本地月历, 可翻月/回到今天, 今天高亮, 中国法定假日标在格子里) ⑤每张卡加当地节日行 (今日节日/下一个节日; 内置 24 个国家/地区节日数据: 固定日期+规则推算 (第N个周X/复活节偏移)+2026-2027 逐年表 (农历/宗教节日, 已逐项核对公开年历), 离线可用, 目录外城市按 tzdata 国家表匹配) ⑥AI 聊天输入框可直接粘贴图片 (Ctrl+V: 截图/复制的图片直接挂附件, 资源管理器里复制的图片文件也行, 文字粘贴不受影响, 走选图同一条管线含 9 张上限) ⑦检查更新改走网页直连 (用户反馈总是失败: 旧顺序先打 api.github.com, 它在不少网络下连不上; 改为先探 github.com/releases/latest 跳转拿版号, 安装包/.sig 地址按发布命名规则直拼 —— 已对真实仓库验证资产存在, 安装时仍有签名+哈希双重验证兜底; API 降为兜底, 另加跟随跳转看落点的第二探法); 测试 255 项。历史: v1.7.3 (未单独发布, 内容并入本版): 无水印下载增强 + F4 浮动条译文框高度修复 (真机反馈) — ①小红书改走内置直连解析 (手机 UA 拉 H5 页 __INITIAL_STATE__, 免登录拿图/视频, 短链与 rednote 域名同样路由, yt-dlp 降为兜底) ②新增「导入登录文件」: cookies.txt 导入后合并存数据目录 dl_cookies.txt, 下载时以 cookiefile 优先于 Chrome 登录状态 (绕开新版 Chrome App-Bound 加密导致 yt-dlp 解不开 cookie 的坑, 浏览器也不用关) ③报错按签名人话化 (DPAPI 解密失败/无格式/需登录/不支持分别给可执行提示 + 附原始报错) ④F4 浮动条译文框改按 Tk 真实折行定高 (旧版字符宽度估行数×固定 24px 行高, 中文最后一行被切; 结果窗 v1.7.1 已修, 浮动条漏网, 本版补齐; count 返回元组的 Python 版本也兼容) ⑤移除「项目」工作台 (用户定版不用: 侧边栏入口/面板/数据层/图标一并删除; 已有 projects.json 数据文件保留在数据目录不删); 测试 232 项。历史: v1.7.2: 修页面切换叠屏 (真机反馈) — AI 助手/剪贴板/汇率/开发者工具/图片批量五个视图入口的隐藏清单漏了后加的面板 (项目/语音等), 切走后旧面板赖着不走、页面叠罗汉; 全部 _show_* 入口收敛到共用 _forget_main_panels + 面板全集 _MAIN_PANELS, 新增 test_panel_switch 回归守卫 (AST 静态检查每个入口都藏全); 测试 224 项。历史: v1.7.1: 修复截图翻译结果窗中文译文显示不完整 — 译文框改用 Tk 真实折行(displaylines)定高度, 不再依赖手算行数(中文/字体度量偏差会把最后一行挤出框); 译文框改浅灰底 UI_SOFT 与原文白底区分, 高度随内容贴合、不再强制与原文框等高; 测试 221 项。历史: v1.7.0: 新增语音翻译工作台 — 左侧导航独立项, 选音频文件(OGG/Opus、M4A/AAC、MP3、WAV、WEBM、FLAC 等, ≤25MB)后走 OpenAI 兼容 /audio/transcriptions 云端转写(标准库手写 multipart, 转写模型可改, 复用现有服务商 Key, 新增 RouteVoice 分工), 再用现有 AI 通道译成目标语言, 原文/译文双卡片展示并支持复制与 Windows TTS 朗读; 测试 216 项。历史: v1.6.3: AI 助手七项优化 — ①token 预算上下文裁剪+早期对话自动摘要 ②长期记忆按相关性注入 TopN ③429 按 Retry-After 自动退避重试 ④提示词库/角色预设(本地 ai_prompts.json, 按会话持久化) ⑤图片统一压到长边 1568/JPEG q85+data URL 缓存+一轮多图 ⑥流式中断后断点续写 ⑦跨对话搜索+首轮自动标题; 测试 197 项。历史: v1.6.2: 九个新功能 — ①全局快捷面板(F12, 搜索记录/常用语/安全算术, 回车即粘贴) ②划词 AI(Ctrl+Alt+A, 光标浮窗: 翻译/润色/总结/解释/换语气, 自动还原剪贴板) ③截图贴图增强(取色器历史色板 HEX/RGB/HSL+屏幕取色、屏幕标尺、二维码生成) ④开发者工具箱(时间戳/JSON/正则/Base64/单位换算, 纯标准库) ⑤深色模式(31 个深色令牌, 重启生效) ⑥番茄钟(25/5, 时长可配) ⑦窗口管理(置顶/半透明/分屏/居中) ⑧更新镜像通道(GitHub 兼容反代, 镜像优先) ⑨图片批量处理(缩放/格式/质量/水印, 后台线程); 测试 170 项。历史: v1.4.22: ①去掉内置浏览器整套 (Jane 真机定版不好用: 面板/书签/历史/菜单/pywebview 子进程全删, 工具栏回 8 按钮, 自检减为六项, 打包去 pywebview) ②世界时间加「刷新」(绕过天气 15 分钟节流立即重拉) ③文本翻译框自适应高度 (默认 8 行, 随内容长高至 24 行封顶, 按钮行跟随) ④系统设置/软件自检/历史截图/城市选择全部改为主窗口内面板 (Jane 定版「能收的都收」, 不再弹独立窗口, 重复开窗问题从结构上消除) ⑤启动时清理浏览器残留文件 (bookmarks/browser_history/browser_profile) ⑥工具栏改一行 8 按钮 ⑦截图翻译学有道: F4 出无边框浮动条 (原文区透明盖选区透出真实截图对照/译文框在选区下方、不够翻上方/大小随内容/源语言可选/条内复制原文·译文·AI 智能回复), 完整结果窗保留给无选区入口; v1.4.23: ①修真 bug: 配置解析关 % 插值 (分隔符/路径/接口地址带 % 不再抛错) ②备份导入加固 (JSON 先验货后落盘, 坏备份整包拒绝) + 备份说明去掉书签残留文案 ③英文模式运行时漏网文案两批全清 (汇率/托盘/取色器/下载提示/识别结果窗/AI 气泡与接口报错/测试连接结果/计算器/截图浮层, 三个翻译助手改实例方法并本地化报错) ④F4 纯数字/符号截图提示「没有可翻译的文字」不再误报失败 ⑤删死代码, 新增边缘测试套件; v1.4.24: 修 AI 聊天真机 400 (Jane 实测): 智谱 glm-4v-flash 的 max_tokens 上限 1024, 聊天面板传 2048 被拒 (code 1210); 已在 _ai_chat_messages 对智谱统一钳制 [1,1024], 别家不受影响, test_edge 扩至 17 项含此用例; v1.4.25: ①F4 截图翻译合并引擎 (Jane 定案): 配了 AI Key 先 AI 看图翻译 (一次读图+翻译, 尝试上限 20 秒), AI 失效/没配 Key 立刻回退 OCR 通道 ②F4 提速: 免费翻译通道黏性 (通的通道 120 秒内优先)、Google 超时 12→8 秒、MyMemory 12→10 秒、逐行兜底改并发 ③文本翻译源语言改下拉可选 (自动检测+13 种, 改选即重译并真传引擎) ④文本翻译接 AI 通道 + 「启用AI翻译」勾选 (默认开: 勾上才优先 AI、失效回退在线; 不勾绝不调 AI; 选择落盘 TTUseAI) ⑤_ai_chat_image/_ai_chat_messages 加 timeout 参数 (默认 90 不变); v1.4.26: ①F4 修 AI 回复把提示词的「第一部分/第二部分」标签回声进正文 (改提示词措辞+解析层剥标签兜底) ②全部勾选/单选改圆点指示 (选中绿点/未选空心圈, PIL 生成 Dot.indicator, 含经典 tk 城市勾选) ③工具栏 8 按钮统一样式 (AI 功能去掉蓝色描边款) ④F4 第二轮提速: OCR 与 AI 并行 (回退零等待, Jane 定案保持并行)、OCR 引擎启动预热、「翻译中…」占位浮签 ⑤马赛克/模糊加强: 强度随区域自适应 (旧版几乎无效), F1 编辑器预览改真效果 ⑥全面审查修复 18 项: 多显示器坐标校正、长截图/F4 后台线程兜底、备份验 Config.ini+导出原子写、迷你窗脏值兜底、天气失败负缓存改 60 秒、画廊/预览句柄泄漏、计算器英文错误态、AI 空白返回、强力粘贴验返回值、GlobalLock 判空、WinOCR 逐行容错、import_txt 支持 UTF-16、复制反馈存活守卫、配置双编码全新 parser、分隔符脏值校验; 两 ini 438 键同集 (新增 long_fail); v1.4.27: 功能与 1.4.26 相同, 首次提供安装版 (Inno Setup: 按用户安装/原地升级/开始菜单与桌面快捷方式/设置里可卸载; 发布页同时附 KIVO.exe 单文件版与 KIVO-Setup 安装包, Jane 2026-11-25 定案); v1.4.28: ①修任务栏恢复闪黑 (列表补刷推迟到窗口画出后, 不再同步重建堵第一帧) ②截图/贴图设置并入系统设置 (截图翻译目标语言/对照翻译/延时秒数/UI 检测, 与主窗口共用同一变量两处同步) ③F4 浮动条重做: 原文框全透明只留 1px 细边、与选区等大, 译文框独立白卡与原文框像素等宽左对齐, 功能条独立成条保持自然宽度 ④F4 截图翻译不使用 UI 检测 (纯自由框选, F1 等不受影响) ⑤UI 检测三招: 悬停常驻 UIA 桥实时查元素、假框过滤 (占整窗 85% 以上的容器矩形不要)、拖拽边缘 8px 磁吸 ⑥AI 分工: AI 聊天/看图翻译/标注栏 AI/智能回复/文本翻译五路可各选一家 (缺省跟随当前服务, 指定的那家没 Key 自动回退当前服务), 预设扩到 14 家 (新增 OpenAI/Gemini/Claude/DeepSeek/Kimi/火山豆包/腾讯混元/百度千帆/Grok/Ollama 本地自建), 修 _ai_cfg 镜像串扰真 bug (读别家配置会串到当前服务的 key/地址/模型, 分工会把请求发错地方) ⑦第五轮审查优化: UIA 桥读行加 2.5 秒超时杀桥 (防挂起应用堵死检测)、历史截图画廊缩略图分批渲染 (打开不冻结)、备份导入单文件 64MB 上限、记录/常用语落盘改紧凑 JSON (文件小三成读写更快); v1.4.29: ①品牌升级为 KIVO 启沃 (新 Logo/配色/功能改名/启动页/关于 KIVO) ②左侧边栏导航 (Jane 定序: AI 助手第一/翻译中心第二, 世界时钟与货币汇率分开) ③Dots.ai 第 15 家预设 + 深度思考开关 (实测: 正文被思考吃空时自动关思考重试一次) ④AI 聊天 GPT/豆包式改造 (+菜单附件/建议行/最近对话置顶重命名删除/圆角弹窗/气泡内豆包式图标行含朗读) ⑤迷你翻译 F10 + 复制即译 F11 (独立开关与热键, 跟随文本翻译的 AI 开关, 复制即译只按热键触发不监听剪贴板) ⑥约时间换算 (含单语复制模式)/对方作息提示/复制双语 ⑦计算器放大居中+计算历史/汇率 30 币种国旗/世界时钟天气图标+温馨提醒+分享 ⑧全局圆角 (主窗口外框直角除外)+KIVO 配色+弹窗美化, 标注默认矩形 ⑨设置内检查更新+一键更新 (下载字节数检/MZ 验头/SHA256+RSA 签名双重验证, 无 .sig 的版本拒装) ⑩第六轮深度审查: 边栏最小高度 600 防裁设置项 v1.4.30: 千问审查整改 — OCR 引擎锁竞态 (锁改为类定义时建好)、F7 消费模式只在粘成功时删记录、F4 碎片合并框并集底边、下载链接剥尾标点、恢复 _ini_scalar/_http_base 护栏、save_config/save_phrases 落盘失败记 crash.log。 v1.5.0: AI 助手全面升级 — 模型中心 (多服务商多模型档案/任务级选模型/连接测试/同服务商故障切换)、聊天流式输出与停止生成、图片上下文与图片备份、长期记忆、PDF/Word/Excel 附件解析、附件与历史读取上限、深色边栏与品牌蓝统一、备份事务回滚、热键冲突提示、AI 报错脱敏加固。
+VERSION = "1.7.4"  # v1.7.4: 时间天气改造 (用户定版) — ①「世界时钟」改名「时间天气」 ②卡片放大 (每行 3 张、大字号, 卡片+日历区可滚动) ③可添加城市上限 15→11 (本地不算) ④新增日历 (本地月历, 可翻月/回到今天, 今天高亮, 中国法定假日标在格子里) ⑤每张卡加当地节日行 (今日节日/下一个节日; 内置 24 个国家/地区节日数据: 固定日期+规则推算 (第N个周X/复活节偏移)+2026-2027 逐年表 (农历/宗教节日, 已逐项核对公开年历), 离线可用, 目录外城市按 tzdata 国家表匹配) ⑥AI 聊天输入框可直接粘贴图片 (Ctrl+V: 截图/复制的图片直接挂附件, 资源管理器里复制的图片文件也行, 文字粘贴不受影响, 走选图同一条管线含 9 张上限) ⑦检查更新改走网页直连 (用户反馈总是失败: 旧顺序先打 api.github.com, 它在不少网络下连不上; 改为先探 github.com/releases/latest 跳转拿版号, 安装包/.sig 地址按发布命名规则直拼 —— 已对真实仓库验证资产存在, 安装时仍有签名+哈希双重验证兜底; API 降为兜底, 另加跟随跳转看落点的第二探法) ⑧AI 助手新增「项目」 (仿 ChatGPT/豆包, 用户拍板): 侧边栏项目区 (列表/搜索外新建/置顶), 对话可归入项目 (右键移动到项目, 项目内新建直接归属), 项目页「聊天/数据源」双页签, 项目指令作为系统提示注入项目内所有对话, 数据源挂本地文件/文本/文件夹 (发消息时作背景资料注入, 总长封顶), 记忆模式二选一 (默认记忆/仅限项目记忆=不注入全局长期记忆), 删项目连其对话一起删 (带确认, GPT 原样); 存 ai_projects.json 并进备份清单; 测试 267 项。历史: v1.7.3 (未单独发布, 内容并入本版): 无水印下载增强 + F4 浮动条译文框高度修复 (真机反馈) — ①小红书改走内置直连解析 (手机 UA 拉 H5 页 __INITIAL_STATE__, 免登录拿图/视频, 短链与 rednote 域名同样路由, yt-dlp 降为兜底) ②新增「导入登录文件」: cookies.txt 导入后合并存数据目录 dl_cookies.txt, 下载时以 cookiefile 优先于 Chrome 登录状态 (绕开新版 Chrome App-Bound 加密导致 yt-dlp 解不开 cookie 的坑, 浏览器也不用关) ③报错按签名人话化 (DPAPI 解密失败/无格式/需登录/不支持分别给可执行提示 + 附原始报错) ④F4 浮动条译文框改按 Tk 真实折行定高 (旧版字符宽度估行数×固定 24px 行高, 中文最后一行被切; 结果窗 v1.7.1 已修, 浮动条漏网, 本版补齐; count 返回元组的 Python 版本也兼容) ⑤移除「项目」工作台 (用户定版不用: 侧边栏入口/面板/数据层/图标一并删除; 已有 projects.json 数据文件保留在数据目录不删); 测试 232 项。历史: v1.7.2: 修页面切换叠屏 (真机反馈) — AI 助手/剪贴板/汇率/开发者工具/图片批量五个视图入口的隐藏清单漏了后加的面板 (项目/语音等), 切走后旧面板赖着不走、页面叠罗汉; 全部 _show_* 入口收敛到共用 _forget_main_panels + 面板全集 _MAIN_PANELS, 新增 test_panel_switch 回归守卫 (AST 静态检查每个入口都藏全); 测试 224 项。历史: v1.7.1: 修复截图翻译结果窗中文译文显示不完整 — 译文框改用 Tk 真实折行(displaylines)定高度, 不再依赖手算行数(中文/字体度量偏差会把最后一行挤出框); 译文框改浅灰底 UI_SOFT 与原文白底区分, 高度随内容贴合、不再强制与原文框等高; 测试 221 项。历史: v1.7.0: 新增语音翻译工作台 — 左侧导航独立项, 选音频文件(OGG/Opus、M4A/AAC、MP3、WAV、WEBM、FLAC 等, ≤25MB)后走 OpenAI 兼容 /audio/transcriptions 云端转写(标准库手写 multipart, 转写模型可改, 复用现有服务商 Key, 新增 RouteVoice 分工), 再用现有 AI 通道译成目标语言, 原文/译文双卡片展示并支持复制与 Windows TTS 朗读; 测试 216 项。历史: v1.6.3: AI 助手七项优化 — ①token 预算上下文裁剪+早期对话自动摘要 ②长期记忆按相关性注入 TopN ③429 按 Retry-After 自动退避重试 ④提示词库/角色预设(本地 ai_prompts.json, 按会话持久化) ⑤图片统一压到长边 1568/JPEG q85+data URL 缓存+一轮多图 ⑥流式中断后断点续写 ⑦跨对话搜索+首轮自动标题; 测试 197 项。历史: v1.6.2: 九个新功能 — ①全局快捷面板(F12, 搜索记录/常用语/安全算术, 回车即粘贴) ②划词 AI(Ctrl+Alt+A, 光标浮窗: 翻译/润色/总结/解释/换语气, 自动还原剪贴板) ③截图贴图增强(取色器历史色板 HEX/RGB/HSL+屏幕取色、屏幕标尺、二维码生成) ④开发者工具箱(时间戳/JSON/正则/Base64/单位换算, 纯标准库) ⑤深色模式(31 个深色令牌, 重启生效) ⑥番茄钟(25/5, 时长可配) ⑦窗口管理(置顶/半透明/分屏/居中) ⑧更新镜像通道(GitHub 兼容反代, 镜像优先) ⑨图片批量处理(缩放/格式/质量/水印, 后台线程); 测试 170 项。历史: v1.4.22: ①去掉内置浏览器整套 (Jane 真机定版不好用: 面板/书签/历史/菜单/pywebview 子进程全删, 工具栏回 8 按钮, 自检减为六项, 打包去 pywebview) ②世界时间加「刷新」(绕过天气 15 分钟节流立即重拉) ③文本翻译框自适应高度 (默认 8 行, 随内容长高至 24 行封顶, 按钮行跟随) ④系统设置/软件自检/历史截图/城市选择全部改为主窗口内面板 (Jane 定版「能收的都收」, 不再弹独立窗口, 重复开窗问题从结构上消除) ⑤启动时清理浏览器残留文件 (bookmarks/browser_history/browser_profile) ⑥工具栏改一行 8 按钮 ⑦截图翻译学有道: F4 出无边框浮动条 (原文区透明盖选区透出真实截图对照/译文框在选区下方、不够翻上方/大小随内容/源语言可选/条内复制原文·译文·AI 智能回复), 完整结果窗保留给无选区入口; v1.4.23: ①修真 bug: 配置解析关 % 插值 (分隔符/路径/接口地址带 % 不再抛错) ②备份导入加固 (JSON 先验货后落盘, 坏备份整包拒绝) + 备份说明去掉书签残留文案 ③英文模式运行时漏网文案两批全清 (汇率/托盘/取色器/下载提示/识别结果窗/AI 气泡与接口报错/测试连接结果/计算器/截图浮层, 三个翻译助手改实例方法并本地化报错) ④F4 纯数字/符号截图提示「没有可翻译的文字」不再误报失败 ⑤删死代码, 新增边缘测试套件; v1.4.24: 修 AI 聊天真机 400 (Jane 实测): 智谱 glm-4v-flash 的 max_tokens 上限 1024, 聊天面板传 2048 被拒 (code 1210); 已在 _ai_chat_messages 对智谱统一钳制 [1,1024], 别家不受影响, test_edge 扩至 17 项含此用例; v1.4.25: ①F4 截图翻译合并引擎 (Jane 定案): 配了 AI Key 先 AI 看图翻译 (一次读图+翻译, 尝试上限 20 秒), AI 失效/没配 Key 立刻回退 OCR 通道 ②F4 提速: 免费翻译通道黏性 (通的通道 120 秒内优先)、Google 超时 12→8 秒、MyMemory 12→10 秒、逐行兜底改并发 ③文本翻译源语言改下拉可选 (自动检测+13 种, 改选即重译并真传引擎) ④文本翻译接 AI 通道 + 「启用AI翻译」勾选 (默认开: 勾上才优先 AI、失效回退在线; 不勾绝不调 AI; 选择落盘 TTUseAI) ⑤_ai_chat_image/_ai_chat_messages 加 timeout 参数 (默认 90 不变); v1.4.26: ①F4 修 AI 回复把提示词的「第一部分/第二部分」标签回声进正文 (改提示词措辞+解析层剥标签兜底) ②全部勾选/单选改圆点指示 (选中绿点/未选空心圈, PIL 生成 Dot.indicator, 含经典 tk 城市勾选) ③工具栏 8 按钮统一样式 (AI 功能去掉蓝色描边款) ④F4 第二轮提速: OCR 与 AI 并行 (回退零等待, Jane 定案保持并行)、OCR 引擎启动预热、「翻译中…」占位浮签 ⑤马赛克/模糊加强: 强度随区域自适应 (旧版几乎无效), F1 编辑器预览改真效果 ⑥全面审查修复 18 项: 多显示器坐标校正、长截图/F4 后台线程兜底、备份验 Config.ini+导出原子写、迷你窗脏值兜底、天气失败负缓存改 60 秒、画廊/预览句柄泄漏、计算器英文错误态、AI 空白返回、强力粘贴验返回值、GlobalLock 判空、WinOCR 逐行容错、import_txt 支持 UTF-16、复制反馈存活守卫、配置双编码全新 parser、分隔符脏值校验; 两 ini 438 键同集 (新增 long_fail); v1.4.27: 功能与 1.4.26 相同, 首次提供安装版 (Inno Setup: 按用户安装/原地升级/开始菜单与桌面快捷方式/设置里可卸载; 发布页同时附 KIVO.exe 单文件版与 KIVO-Setup 安装包, Jane 2026-11-25 定案); v1.4.28: ①修任务栏恢复闪黑 (列表补刷推迟到窗口画出后, 不再同步重建堵第一帧) ②截图/贴图设置并入系统设置 (截图翻译目标语言/对照翻译/延时秒数/UI 检测, 与主窗口共用同一变量两处同步) ③F4 浮动条重做: 原文框全透明只留 1px 细边、与选区等大, 译文框独立白卡与原文框像素等宽左对齐, 功能条独立成条保持自然宽度 ④F4 截图翻译不使用 UI 检测 (纯自由框选, F1 等不受影响) ⑤UI 检测三招: 悬停常驻 UIA 桥实时查元素、假框过滤 (占整窗 85% 以上的容器矩形不要)、拖拽边缘 8px 磁吸 ⑥AI 分工: AI 聊天/看图翻译/标注栏 AI/智能回复/文本翻译五路可各选一家 (缺省跟随当前服务, 指定的那家没 Key 自动回退当前服务), 预设扩到 14 家 (新增 OpenAI/Gemini/Claude/DeepSeek/Kimi/火山豆包/腾讯混元/百度千帆/Grok/Ollama 本地自建), 修 _ai_cfg 镜像串扰真 bug (读别家配置会串到当前服务的 key/地址/模型, 分工会把请求发错地方) ⑦第五轮审查优化: UIA 桥读行加 2.5 秒超时杀桥 (防挂起应用堵死检测)、历史截图画廊缩略图分批渲染 (打开不冻结)、备份导入单文件 64MB 上限、记录/常用语落盘改紧凑 JSON (文件小三成读写更快); v1.4.29: ①品牌升级为 KIVO 启沃 (新 Logo/配色/功能改名/启动页/关于 KIVO) ②左侧边栏导航 (Jane 定序: AI 助手第一/翻译中心第二, 世界时钟与货币汇率分开) ③Dots.ai 第 15 家预设 + 深度思考开关 (实测: 正文被思考吃空时自动关思考重试一次) ④AI 聊天 GPT/豆包式改造 (+菜单附件/建议行/最近对话置顶重命名删除/圆角弹窗/气泡内豆包式图标行含朗读) ⑤迷你翻译 F10 + 复制即译 F11 (独立开关与热键, 跟随文本翻译的 AI 开关, 复制即译只按热键触发不监听剪贴板) ⑥约时间换算 (含单语复制模式)/对方作息提示/复制双语 ⑦计算器放大居中+计算历史/汇率 30 币种国旗/世界时钟天气图标+温馨提醒+分享 ⑧全局圆角 (主窗口外框直角除外)+KIVO 配色+弹窗美化, 标注默认矩形 ⑨设置内检查更新+一键更新 (下载字节数检/MZ 验头/SHA256+RSA 签名双重验证, 无 .sig 的版本拒装) ⑩第六轮深度审查: 边栏最小高度 600 防裁设置项 v1.4.30: 千问审查整改 — OCR 引擎锁竞态 (锁改为类定义时建好)、F7 消费模式只在粘成功时删记录、F4 碎片合并框并集底边、下载链接剥尾标点、恢复 _ini_scalar/_http_base 护栏、save_config/save_phrases 落盘失败记 crash.log。 v1.5.0: AI 助手全面升级 — 模型中心 (多服务商多模型档案/任务级选模型/连接测试/同服务商故障切换)、聊天流式输出与停止生成、图片上下文与图片备份、长期记忆、PDF/Word/Excel 附件解析、附件与历史读取上限、深色边栏与品牌蓝统一、备份事务回滚、热键冲突提示、AI 报错脱敏加固。
 # v1.4.20: 瘦身版, 功能零变化 — 打包侧剔除未用组件 (cv2 视频插件/级联数据、numpy 测试集、onnxruntime 的 transformers/tools/quantization/datasets/backend), 已模拟验证删除后 OCR 中英文识别正常
 # v1.4.19: ①AI 面板侧边栏去掉「AI 功能」快捷入口组 (功能本体全保留) ②修复 v1.4.18 的 F4 截图翻译主流程 (_translate_lines 误标 @staticmethod 致后台线程静默失败) ③记录上限改硬线 (全锁定时不再突破 2000) ④截图翻译目标语言扩到 13 种 ⑤内嵌微型浏览器 (WebView2 子进程收编: 谷歌翻译主页/书签栏前 8+书签管理/浏览历史/清除数据/页面缩放/下载说明) ⑥文本翻译面板 (打字停笔 350ms 自动翻译, 无缓存每次实时译) + 工具栏按序重排为两行并配线条图标 ⑦品牌头重排 (系统设置移左上挨着 KIVO, 副标题「多功能工作台」居中, 右上留空) + 软件图标换 Jane 的樱花小女孩原图 ⑧窗口最小高度解锁 (最大化/缩放恢复正常) ⑨全界面双语化补齐 (约 330 条文案入语言文件, 英文模式复检残留中文 0 条) + 第八轮深查 (线程/网络/浏览器生命周期/热键英文保存往返全过)
 # v1.4.18: ①截图翻译修复 (OCR 碎片合并+整段翻译, 结果窗改纯文本) ②翻译结果窗内嵌 AI 智能回复 ③AI/热键/翻译设置全并入系统设置 ④AI 功能改内嵌面板+豆包式侧边栏+最近对话存档 (圆角气泡) ⑤主窗口简约重设计 (方角) ⑥货币汇率 ⑦计算器 ⑧常用语库面板化+序号 ⑨世界时间 (全球城市自选+当地天气) ⑩无水印下载 (FB/IG/小红书等, 保存位置可每次询问或固定) ⑪历史截图保存设置 (张数/不保存, 含 GIF) ⑫移除网络搜索 ⑬三轮深查整改: AI 回复防串话/时钟计时链/天气失败重试/设置窗滚轮隔离/下载实际文件名/汇率过期刷新/AI 回复增量渲染 (320ms→24ms)/单实例保护/单对话存档封顶 200 条
@@ -471,7 +471,8 @@ RECORDS_PATH = os.path.join(BASE, "records.json")
 PHRASES_PATH = os.path.join(BASE, "phrases.json")
 # 常用语库: 与临时队列分开存, 不被删全部/去重/上限清理影响
 AI_CHATS_PATH = os.path.join(BASE, "ai_chats.json")  # AI 最近对话: 多个对话存档, 与常用语库同款存法
-AI_MEMORY_PATH = os.path.join(BASE, "ai_memory.json")  # AI 长期记忆: 用户主动保存的条目, 聊天时作为 system 上下文带上
+AI_MEMORY_PATH = os.path.join(BASE, "ai_memory.json")
+AI_PROJECTS_PATH = os.path.join(BASE, "ai_projects.json")  # AI 项目 (仿 GPT/豆包): 对话分组 + 项目指令 + 数据源 + 记忆模式  # AI 长期记忆: 用户主动保存的条目, 聊天时作为 system 上下文带上
 AI_PROMPTS_PATH = os.path.join(BASE, "ai_prompts.json")  # 提示词库/角色预设 (v1.6.3)
 
 CRASH_LOG_PATH = os.path.join(BASE, "crash.log")
@@ -2543,7 +2544,7 @@ class App(tk.Tk):
         threading.Thread(target=work, daemon=True).start()
     # ---------- 数据备份/恢复 ----------
     _BACKUP_FILES = ["Config.ini", "records.json", "records.json.bak", "phrases.json", "phrases.json.bak",
-                     "ai_chats.json", "ai_memory.json"]
+                     "ai_chats.json", "ai_memory.json", "ai_projects.json"]
     def _export_backup(self, path):
         import zipfile
         tmp = path + ".tmp"  # 先写临时再换名: 旧版直接在目标路径建 zip, 中途失败会把原有的一份好备份截断销毁 (审查发现)
@@ -6638,8 +6639,10 @@ try {
                                     msgs.append(item)
                             if msgs:
                                 sp = c.get("system_prompt")
+                                pid = c.get("project_id")
                                 out.append({"id": c.get("id"), "title": str(c.get("title") or "新对话")[:200],
                                             "updated": c.get("updated") or 0, "pin": 1 if c.get("pin") else 0,
+                                            "project_id": pid if isinstance(pid, int) else None,
                                             "messages": msgs,
                                             "system_prompt": sp if isinstance(sp, dict) else None})
                     return out
@@ -6856,6 +6859,241 @@ try {
         if not text: return "", self.t("ai_file_no_text", "没能从文件里提取到文字 (扫描版 PDF 请截图后用图片提问)")
         return text, ""
 
+    # ---------- AI 项目 (仿 ChatGPT/豆包「项目」): 对话分组 + 项目指令 + 数据源 + 记忆模式 ----------
+    @staticmethod
+    def _sanitize_ai_project(c):
+        """项目条目消毒: 字段类型/长度全卡死, 坏条目返回 None (与 ai_chats/ai_memory 同款防御)。"""
+        if not isinstance(c, dict) or not isinstance(c.get("id"), int): return None
+        name = str(c.get("name") or "").strip()[:60]
+        if not name: return None
+        srcs = []
+        for s in c.get("sources") or []:
+            if isinstance(s, dict) and isinstance(s.get("text"), str) and s["text"].strip():
+                srcs.append({"name": str(s.get("name") or "文本")[:120], "text": s["text"][:30000]})
+            if len(srcs) >= 20: break
+        return {"id": c["id"], "name": name,
+                "instructions": str(c.get("instructions") or "")[:10000],
+                "memory": "isolated" if c.get("memory") == "isolated" else "default",
+                "pin": 1 if c.get("pin") else 0,
+                "updated": c.get("updated") or 0, "sources": srcs}
+
+    def _load_ai_projects(self):
+        """读 AI 项目存档 (ai_projects.json, 带 .bak 兜底); 坏档返回空表不抛错"""
+        for p in (AI_PROJECTS_PATH, AI_PROJECTS_PATH + ".bak"):
+            try:
+                if os.path.exists(p) and os.path.getsize(p) <= 20 * 1024 * 1024:
+                    data = json.loads(open(p, encoding="utf-8").read())
+                    if isinstance(data, list):
+                        out = [x for x in (self._sanitize_ai_project(c) for c in data[:50]) if x]
+                        out.sort(key=lambda x: (0 if x.get("pin") else 1, -(x.get("updated") or 0)))
+                        return out
+            except Exception: continue
+        return []
+
+    def _store_ai_projects(self):
+        try:
+            text = json.dumps(getattr(self, "_ai_projects", []), ensure_ascii=False)
+            _atomic_write(AI_PROJECTS_PATH, text)
+            try: _atomic_write(AI_PROJECTS_PATH + ".bak", text)
+            except Exception: pass
+        except Exception: pass
+
+    def _ensure_ai_projects(self):
+        if getattr(self, "_ai_projects", None) is None:
+            self._ai_projects = self._load_ai_projects()
+        return self._ai_projects
+
+    def _ai_project_by_id(self, pid):
+        if not isinstance(pid, int): return None
+        return next((p for p in self._ensure_ai_projects() if p.get("id") == pid), None)
+
+    def _create_ai_project(self, name, memory="default"):
+        p = {"id": int(time.time() * 1000), "name": str(name or "").strip()[:60] or "未命名项目",
+             "instructions": "", "memory": "isolated" if memory == "isolated" else "default",
+             "pin": 0, "updated": time.time(), "sources": []}
+        self._ensure_ai_projects().insert(0, p)
+        self._store_ai_projects()
+        return p
+
+    def _delete_ai_project(self, pid):
+        """删项目连其名下对话一起删 (GPT 原样, UI 层先确认); 返回被删的对话 id 列表。"""
+        self._ensure_ai_projects()
+        self._ai_projects = [p for p in self._ai_projects if p.get("id") != pid]
+        doomed = [c.get("id") for c in getattr(self, "_ai_chats", []) if c.get("project_id") == pid]
+        if doomed:
+            self._ai_chats = [c for c in self._ai_chats if c.get("project_id") != pid]
+            self._store_ai_chats()
+        self._store_ai_projects()
+        return doomed
+
+    def _project_for_chat(self, cid):
+        """某对话所属的项目 dict (无归属/项目已删返回 None); cid 为空 (还没存档的新对话) 时看当前项目上下文。"""
+        pid = None
+        if cid is not None:
+            entry = next((c for c in getattr(self, "_ai_chats", []) if c.get("id") == cid), None)
+            if entry is not None: pid = entry.get("project_id")
+        if pid is None: pid = getattr(self, "_ai_chat_project_id", None)
+        return self._ai_project_by_id(pid) if pid is not None else None
+
+    def _project_system_text(self, proj):
+        """项目指令 + 数据源拼成一条 system 上下文: 指令在前, 资料随后 (资料总长封顶 24000 字, 防挤爆上下文)。"""
+        if not proj: return ""
+        parts = []
+        ins = (proj.get("instructions") or "").strip()
+        if ins:
+            parts.append(self.t("proj_sys_instr", "【项目「{name}」指令】").format(name=proj.get("name", "")) + "\n" + ins)
+        srcs = [s for s in (proj.get("sources") or []) if isinstance(s, dict) and s.get("text")]
+        if srcs:
+            body, used = [], 0
+            for s in srcs:
+                chunk = self.t("proj_src_item", "【资料: {name}】").format(name=s.get("name", "")) + "\n" + s["text"]
+                if used + len(chunk) > 24000: chunk = chunk[:max(0, 24000 - used)]
+                if chunk: body.append(chunk); used += len(chunk)
+                if used >= 24000: break
+            if body:
+                parts.append(self.t("proj_sys_src", "【项目「{name}」资料】").format(name=proj.get("name", "")) + "\n" + "\n\n".join(body))
+        return "\n\n".join(parts)
+
+    # ---------- AI 项目编辑窗 (新建/编辑/指令/加文本/移动对话/加数据源) ----------
+    def _dlg_place(self, dlg):
+        dlg.update_idletasks()
+        dlg.geometry(f"+{self.winfo_rootx() + (self.winfo_width() - dlg.winfo_width()) // 2}+{self.winfo_rooty() + (self.winfo_height() - dlg.winfo_height()) // 3}")
+
+    def _open_project_editor(self, project=None, on_done=None):
+        """新建/编辑项目窗 (仿 GPT 编辑项目): 名称 + 记忆模式二选一 (默认记忆 / 仅限项目记忆)。"""
+        is_new = project is None
+        dlg = tk.Toplevel(self); dlg.resizable(False, False); dlg.transient(self)
+        dlg.title(self.t("proj_new", "新建项目") if is_new else self.t("proj_edit", "编辑项目"))
+        try: dlg.configure(background=self.UI_BG)
+        except Exception: pass
+        tk.Label(dlg, text=self.t("proj_name", "项目名称"), font=self._ui_font(10, True), background=self.UI_BG).pack(anchor="w", padx=16, pady=(14, 4))
+        var = tk.StringVar(value="" if is_new else project.get("name", ""))
+        ent = ttk.Entry(dlg, textvariable=var, width=44); ent.pack(padx=16, pady=(0, 10)); ent.focus_set()
+        if not is_new: ent.selection_range(0, "end")
+        tk.Label(dlg, text=self.t("proj_memory", "记忆"), font=self._ui_font(10, True), background=self.UI_BG).pack(anchor="w", padx=16, pady=(2, 4))
+        mem_var = tk.StringVar(value="default" if is_new else project.get("memory", "default"))
+        for val, ttl_k, ttl_d, desc_k, desc_d in (
+                ("default", "proj_mem_default", "默认记忆", "proj_mem_default_desc", "此项目可访问外部聊天的记忆, 反之亦然。"),
+                ("isolated", "proj_mem_isolated", "仅限项目记忆", "proj_mem_isolated_desc", "此项目只能访问自身记忆。其记忆对外部聊天不可见。")):
+            row = tk.Frame(dlg, background=self.UI_BG); row.pack(fill="x", padx=16, pady=(0, 6))
+            ttk.Radiobutton(row, text=self.t(ttl_k, ttl_d), variable=mem_var, value=val).pack(anchor="w")
+            tk.Label(row, text=self.t(desc_k, desc_d), font=self._ui_font(9), background=self.UI_BG,
+                     foreground=self.UI_MUTED, wraplength=380, justify="left").pack(anchor="w", padx=(22, 0))
+        btns = tk.Frame(dlg, background=self.UI_BG); btns.pack(fill="x", padx=16, pady=(6, 14))
+        def ok():
+            name = var.get().strip()
+            if not name: ent.focus_set(); return
+            if is_new:
+                p = self._create_ai_project(name, mem_var.get())
+            else:
+                project["name"] = name[:60]; project["memory"] = mem_var.get(); project["updated"] = time.time()
+                self._store_ai_projects(); p = project
+            dlg.destroy()
+            if on_done: on_done(p)
+        ttk.Button(btns, text=self.t("cmn_cancel", "取消"), command=dlg.destroy).pack(side="right")
+        ttk.Button(btns, text=self.t("cmn_save", "保存"), style="Accent.TButton", command=ok).pack(side="right", padx=(0, 8))
+        ent.bind("<Return>", lambda e: ok()); dlg.bind("<Escape>", lambda e: dlg.destroy())
+        self._dlg_place(dlg)
+
+    def _open_project_instructions(self, project, on_done=None):
+        """项目指令编辑窗 (仿 GPT/豆包「指令」): 一段要求, 项目内所有对话都遵守。"""
+        dlg = tk.Toplevel(self); dlg.resizable(False, False); dlg.transient(self)
+        dlg.title(self.t("proj_instructions", "指令"))
+        try: dlg.configure(background=self.UI_BG)
+        except Exception: pass
+        tk.Label(dlg, text=self.t("proj_instructions", "指令"), font=self._ui_font(11, True), background=self.UI_BG).pack(anchor="w", padx=16, pady=(14, 2))
+        tk.Label(dlg, text=self.t("proj_instr_hint", "要求 AI 专注于某个话题, 或在此项目中使用特定的风格进行回复。"),
+                 font=self._ui_font(9), background=self.UI_BG, foreground=self.UI_MUTED, wraplength=480, justify="left").pack(anchor="w", padx=16, pady=(0, 8))
+        txt = tk.Text(dlg, width=64, height=12, wrap="word", font=self._ui_font(10)); txt.pack(padx=16, pady=(0, 10))
+        txt.insert("1.0", project.get("instructions", "") or "")
+        txt.focus_set()
+        btns = tk.Frame(dlg, background=self.UI_BG); btns.pack(fill="x", padx=16, pady=(0, 14))
+        def ok():
+            project["instructions"] = txt.get("1.0", "end").strip()[:10000]
+            project["updated"] = time.time(); self._store_ai_projects()
+            self.status.set(self.t("cmn_saved", "已保存 ✓"))
+            dlg.destroy()
+            if on_done: on_done()
+        ttk.Button(btns, text=self.t("cmn_cancel", "取消"), command=dlg.destroy).pack(side="right")
+        ttk.Button(btns, text=self.t("cmn_save", "保存"), style="Accent.TButton", command=ok).pack(side="right", padx=(0, 8))
+        dlg.bind("<Escape>", lambda e: dlg.destroy())
+        self._dlg_place(dlg)
+
+    def _open_project_add_text(self, project, on_done=None):
+        """给项目数据源加一段手写文本 (名称 + 正文)。"""
+        dlg = tk.Toplevel(self); dlg.resizable(False, False); dlg.transient(self)
+        dlg.title(self.t("proj_add_text", "添加文本"))
+        try: dlg.configure(background=self.UI_BG)
+        except Exception: pass
+        tk.Label(dlg, text=self.t("proj_src_name", "数据源名称"), font=self._ui_font(10, True), background=self.UI_BG).pack(anchor="w", padx=16, pady=(14, 4))
+        var = tk.StringVar(value=self.t("proj_add_text", "添加文本"))
+        ent = ttk.Entry(dlg, textvariable=var, width=44); ent.pack(padx=16, pady=(0, 8))
+        txt = tk.Text(dlg, width=64, height=10, wrap="word", font=self._ui_font(10)); txt.pack(padx=16, pady=(0, 10))
+        btns = tk.Frame(dlg, background=self.UI_BG); btns.pack(fill="x", padx=16, pady=(0, 14))
+        def ok():
+            body = txt.get("1.0", "end").strip()
+            if not body: txt.focus_set(); return
+            if len(project.get("sources") or []) >= 20:
+                self.status.set(self.t("proj_src_full", "数据源已满 (最多 20 个)")); return
+            project.setdefault("sources", []).append({"name": var.get().strip()[:120] or "文本", "text": body[:30000]})
+            project["updated"] = time.time(); self._store_ai_projects()
+            dlg.destroy()
+            if on_done: on_done()
+        ttk.Button(btns, text=self.t("cmn_cancel", "取消"), command=dlg.destroy).pack(side="right")
+        ttk.Button(btns, text=self.t("cmn_save", "保存"), style="Accent.TButton", command=ok).pack(side="right", padx=(0, 8))
+        dlg.bind("<Escape>", lambda e: dlg.destroy())
+        self._dlg_place(dlg)
+
+    def _open_move_chat_window(self, cid, on_done=None):
+        """把一个对话移动到项目 (或移出): 项目列表点选即移动。"""
+        entry = next((c for c in getattr(self, "_ai_chats", []) if c.get("id") == cid), None)
+        if entry is None: return
+        dlg = tk.Toplevel(self); dlg.resizable(False, False); dlg.transient(self)
+        dlg.title(self.t("proj_move_to", "移动到项目…"))
+        try: dlg.configure(background=self.UI_BG)
+        except Exception: pass
+        projects = self._ensure_ai_projects()
+        def move(pid):
+            entry["project_id"] = pid
+            if cid == getattr(self, "_ai_chat_id", None): self._ai_chat_project_id = pid
+            self._store_ai_chats(); dlg.destroy()
+            if pid is not None:
+                p = self._ai_project_by_id(pid)
+                if p: self.status.set(self.t("proj_moved", "已移动到项目「{name}」").format(name=p["name"]))
+            if on_done: on_done()
+        if entry.get("project_id") is not None:
+            ttk.Button(dlg, text=self.t("proj_move_out", "移出项目"), command=lambda: move(None)).pack(fill="x", padx=14, pady=(12, 4))
+        if not projects:
+            tk.Label(dlg, text=self.t("proj_none", "暂无项目"), background=self.UI_BG, foreground=self.UI_MUTED).pack(padx=14, pady=12)
+        for p in projects:
+            mark = " ✓" if entry.get("project_id") == p.get("id") else ""
+            ttk.Button(dlg, text=f"📁 {p.get('name', '')}{mark}", command=lambda pid=p["id"]: move(pid)).pack(fill="x", padx=14, pady=2)
+        ttk.Button(dlg, text=self.t("cmn_cancel", "取消"), command=dlg.destroy).pack(fill="x", padx=14, pady=(8, 12))
+        dlg.bind("<Escape>", lambda e: dlg.destroy())
+        self._dlg_place(dlg)
+
+    def _project_add_sources(self, project, paths, on_done=None):
+        """后台解析一批文件成本项目数据源 (复用附件的文本解析, 单个截 30000 字, 总数上限 20)。"""
+        paths = [p for p in (paths or []) if p]
+        if not paths: return
+        self.status.set(f"{self.t('proj_adding', '正在解析数据源')}: {len(paths)} …")
+        def work():
+            added = []
+            for path in paths:
+                if len((project.get("sources") or [])) + len(added) >= 20: break
+                raw, err = self._read_attach_text(path)
+                if err or not raw: continue
+                import os as _os
+                added.append({"name": _os.path.basename(path)[:120], "text": raw[:30000]})
+            def done():
+                if added:
+                    project.setdefault("sources", []).extend(added)
+                    project["updated"] = time.time(); self._store_ai_projects()
+                    self.status.set(f"{self.t('proj_added', '数据源已添加')}: {len(added)}")
+                if on_done: on_done()
+            self._ui_queue.put(done)
+        threading.Thread(target=work, daemon=True).start()
+
     def _open_ai_memory_window(self):
         """AI 长期记忆管理窗: 列表 + 添加/删除/清空; 存 ai_memory.json, 聊天时自动作为 system 上下文带上"""
         if getattr(self, "_ai_memory", None) is None: self._ai_memory = self._load_ai_memory()
@@ -6903,7 +7141,8 @@ try {
         if entry is None:
             cid = int(time.time() * 1000)
             first = next((m["content"] for m in hist if m["role"] == "user"), "新对话")
-            entry = {"id": cid, "title": first.replace("\n", " ")[:18], "updated": 0, "messages": []}
+            entry = {"id": cid, "title": first.replace("\n", " ")[:18], "updated": 0, "messages": [],
+                     "project_id": getattr(self, "_ai_chat_project_id", None)}
             self._ai_chats.insert(0, entry)
         entry["messages"] = [dict(m) for m in hist][-200:]  # 单个对话最多存最近 200 条: 防长年累月攒到上千条, 打开时整表渲染会卡
         ap = getattr(self, "_active_prompt", None)
@@ -9214,6 +9453,10 @@ try {
         self._ai_chats = self._load_ai_chats()
         self._ai_chat_id = None
         self._active_prompt = None
+        self._ai_projects = self._load_ai_projects()
+        self._ai_chat_project_id = None   # 当前对话的项目归属 (新对话还没存档时靠它认项目)
+        self._ai_project_view = None      # 侧边栏项目视图: None=全部对话, 否则正在看的项目 id
+        self._ai_project_tab = "chats"    # 项目视图页签: chats / sources
         # ---- 左侧边栏: 新对话 + 最近对话 (侧边的功能入口按钮已按 Jane 要求去掉, 功能本身保留: AI 设置在系统设置里, 看图翻译在截图工具栏/贴图菜单, 智能回复 Shift+F4) ----
         SIDE_BG = "#F5F5F7"
         side = tk.Frame(panel, background=SIDE_BG, width=224); side.pack(side="left", fill="y"); side.pack_propagate(False)
@@ -9234,6 +9477,14 @@ try {
         self._chat_search_var = chat_search_var
         def side_head(text):
             tk.Label(side, text=text, font=self._ui_font(9, True), background=SIDE_BG, foreground=TXT_MUTED).pack(anchor="w", padx=14, pady=(10, 2))
+        proj_head = tk.Frame(side, background=SIDE_BG); proj_head.pack(fill="x", padx=14, pady=(10, 2))
+        tk.Label(proj_head, text=self.t("proj_title", "项目"), font=self._ui_font(9, True), background=SIDE_BG, foreground=TXT_MUTED).pack(side="left")
+        proj_new_lb = tk.Label(proj_head, text="＋", font=self._ui_font(12, True), background=SIDE_BG, foreground=TXT_MUTED, cursor="hand2")
+        proj_new_lb.pack(side="right")
+        proj_new_lb.bind("<Button-1>", lambda e: self._open_project_editor(None, on_done=lambda p: (enter_project(p["id"]), refresh_projects(), refresh_recent())))
+        proj_new_lb.bind("<Enter>", lambda e: proj_new_lb.configure(foreground=self.UI_ACCENT))
+        proj_new_lb.bind("<Leave>", lambda e: proj_new_lb.configure(foreground=TXT_MUTED))
+        proj_box = tk.Frame(side, background=SIDE_BG); proj_box.pack(fill="x", padx=6)
         side_head(self.t("ai_recent", "最近对话"))
         # 最近对话: 自定义行 (对话图标+标题+置顶标记, 悬停/选中高亮), 右键弹菜单 置顶/重命名/删除 (仿 GPT, Jane 2026-11-27 说旧 Listbox 太古板)
         recent_wrap = tk.Frame(side, background=SIDE_BG); recent_wrap.pack(fill="both", expand=True, padx=6, pady=(2, 8))
@@ -9337,8 +9588,11 @@ try {
         def _draw_chat(d):
             d.rounded_rectangle([5, 8, 43, 34], radius=8, outline="#64748B", width=4)
             d.polygon([(14, 34), (14, 43), (24, 34)], outline="#64748B", width=4)
+        def _draw_folder(d):
+            d.rounded_rectangle([5, 14, 43, 40], radius=5, outline="#64748B", width=4)
+            d.polygon([(5, 14), (5, 8), (19, 8), (24, 14)], outline="#64748B", width=4)
         self._ai_menu_icons = {"pin": _menu_icon(_draw_pin), "pencil": _menu_icon(_draw_pencil),
-                               "trash": _menu_icon(_draw_trash), "chat": _menu_icon(_draw_chat),
+                               "trash": _menu_icon(_draw_trash), "chat": _menu_icon(_draw_chat), "folder": _menu_icon(_draw_folder),
                                "image": _menu_icon(_draw_image), "file": _menu_icon(_draw_file), "spark": _menu_icon(_draw_spark),
                                "mask": _menu_icon(_draw_mask),
                                "copy": _menu_icon(_draw_copy), "up": _menu_icon(_draw_up),
@@ -9371,7 +9625,8 @@ try {
             self._ai_chat_id = cid
             self._ai_chat_history = [dict(m) for m in c.get("messages", [])]
             self._active_prompt = c.get("system_prompt")
-            self._refresh_prompt_indicator()
+            self._ai_chat_project_id = c.get("project_id")
+            self._refresh_prompt_indicator(); self._refresh_project_indicator()
             render_all(); refresh_recent()
         def pin_chat(cid):
             c = _find_chat(cid)
@@ -9416,6 +9671,8 @@ try {
                 {"label": self.t("ai_unpin", "取消置顶") if c.get("pin") else self.t("ai_pin", "置顶"),
                  "icon": self._ai_menu_icons["pin"], "command": lambda: pin_chat(cid)},
                 {"label": self.t("ai_rename", "重命名"), "icon": self._ai_menu_icons["pencil"], "command": lambda: rename_chat(cid)},
+                {"label": self.t("proj_move_to", "移动到项目…"), "icon": self._ai_menu_icons["folder"],
+                 "command": lambda: self._open_move_chat_window(cid, on_done=lambda: (refresh_recent(), self._refresh_project_indicator()))},
                 {"sep": True},
                 {"label": self.t("ai_delete", "删除"), "icon": self._ai_menu_icons["trash"], "color": self.UI_DANGER, "command": lambda: del_chat(cid)},
             ]
@@ -9427,11 +9684,170 @@ try {
             for wdg in row.winfo_children():
                 try: wdg.configure(background=color)
                 except Exception: pass
+        # ---- 项目区 (仿 GPT/豆包): 列表/项目视图/聊天与数据源页签 ----
+        def _src_del(idx):
+            proj = self._ai_project_by_id(getattr(self, "_ai_project_view", None))
+            if proj is None: return
+            srcs = proj.get("sources") or []
+            if 0 <= idx < len(srcs):
+                del srcs[idx]; proj["updated"] = time.time(); self._store_ai_projects(); refresh_recent()
+        def _src_add_file():
+            proj = self._ai_project_by_id(getattr(self, "_ai_project_view", None))
+            if proj is None: return
+            paths = filedialog.askopenfilenames(filetypes=[(self.t("ai_filetypes2", "文本与文档文件"), "*.txt *.md *.csv *.json *.log *.pdf *.docx *.xlsx"), (self.t("ai_all_files", "所有文件"), "*.*")])
+            if paths: self._project_add_sources(proj, list(paths), on_done=refresh_recent)
+        def _src_add_folder():
+            proj = self._ai_project_by_id(getattr(self, "_ai_project_view", None))
+            if proj is None: return
+            d = filedialog.askdirectory()
+            if not d: return
+            exts = (".txt", ".md", ".csv", ".json", ".log", ".pdf", ".docx", ".xlsx")
+            paths = []
+            for root, _dirs, files in os.walk(d):
+                for fn in sorted(files):
+                    if fn.lower().endswith(exts): paths.append(os.path.join(root, fn))
+                    if len(paths) >= 20: break
+                if len(paths) >= 20: break
+            if paths: self._project_add_sources(proj, paths, on_done=refresh_recent)
+            else: self.status.set(self.t("proj_no_files", "该文件夹里没有可添加的文档"))
+        def render_sources():
+            proj = self._ai_project_by_id(getattr(self, "_ai_project_view", None))
+            if proj is None: return
+            def act_row(text, cmd):
+                lb = tk.Label(recent_inner, text=text, font=self._ui_font(10), background=SIDE_BG, foreground=self.UI_ACCENT, anchor="w", cursor="hand2")
+                lb.pack(fill="x", padx=8, pady=3)
+                lb.bind("<Button-1>", lambda e: cmd())
+                lb.bindtags(lb.bindtags() + ("AIRecentWheel",))
+            act_row("＋ " + self.t("proj_add_file", "添加文件"), _src_add_file)
+            act_row("＋ " + self.t("proj_add_text", "添加文本"), lambda: self._open_project_add_text(proj, on_done=refresh_recent))
+            act_row("＋ " + self.t("proj_add_folder", "从文件夹添加"), _src_add_folder)
+            srcs = proj.get("sources") or []
+            if not srcs:
+                tk.Label(recent_inner, text=self.t("proj_empty_sources", "暂无数据源, 添加文件或文本作为项目背景资料"),
+                         font=self._ui_font(9), background=SIDE_BG, foreground=TXT_MUTED, wraplength=190, justify="left").pack(anchor="w", padx=10, pady=(8, 0))
+            for i, s in enumerate(srcs):
+                row = tk.Frame(recent_inner, background=SIDE_BG); row.pack(fill="x", pady=1)
+                tk.Label(row, image=self._ai_menu_icons["file"], background=SIDE_BG).pack(side="left", padx=(8, 6), pady=4)
+                nm = s.get("name", "")
+                if len(nm) > 11: nm = nm[:11] + "…"
+                tk.Label(row, text=nm, font=self._ui_font(10), background=SIDE_BG, foreground=self.UI_TEXT, anchor="w").pack(side="left", fill="x", expand=True)
+                x = tk.Label(row, text="✕", font=self._ui_font(9), background=SIDE_BG, foreground=TXT_MUTED, cursor="hand2")
+                x.pack(side="right", padx=(0, 8))
+                x.bind("<Button-1>", lambda e, idx=i: _src_del(idx))
+                row.bindtags(row.bindtags() + ("AIRecentWheel",))
+        def pin_project(pid):
+            p = self._ai_project_by_id(pid)
+            if p is None: return
+            p["pin"] = 0 if p.get("pin") else 1
+            self._ai_projects.sort(key=lambda x: (0 if x.get("pin") else 1, -(x.get("updated") or 0)))
+            self._store_ai_projects(); refresh_projects()
+        def delete_project(pid):
+            p = self._ai_project_by_id(pid)
+            if p is None: return
+            n = sum(1 for c in self._ai_chats if c.get("project_id") == pid)
+            if not messagebox.askyesno(self.t("proj_del_title", "删除项目"),
+                    self.t("proj_del_msg", "删除项目「{name}」? 其中的 {n} 个对话也会一起删除, 此操作不可恢复。").format(name=p["name"], n=n)): return
+            doomed = self._delete_ai_project(pid)
+            if getattr(self, "_ai_chat_id", None) in doomed:
+                self._ai_chat_id = None; self._ai_chat_history = []
+                self._ai_chat_project_id = None
+                self._active_prompt = None; self._refresh_prompt_indicator()
+                render_all()
+            if getattr(self, "_ai_project_view", None) == pid: self._ai_project_view = None
+            refresh_projects(); refresh_recent(); self._refresh_project_indicator()
+        def popup_project_menu(e, pid):
+            p = self._ai_project_by_id(pid)
+            if p is None: return
+            items = [
+                {"label": self.t("ai_unpin", "取消置顶") if p.get("pin") else self.t("ai_pin", "置顶"),
+                 "icon": self._ai_menu_icons["pin"], "command": lambda: pin_project(pid)},
+                {"label": self.t("proj_edit", "编辑项目"), "icon": self._ai_menu_icons["pencil"],
+                 "command": lambda: self._open_project_editor(p, on_done=lambda np: (refresh_projects(), self._refresh_project_indicator()))},
+                {"label": self.t("proj_instructions", "指令"), "icon": self._ai_menu_icons["mask"],
+                 "command": lambda: self._open_project_instructions(p)},
+                {"sep": True},
+                {"label": self.t("proj_delete", "删除项目"), "icon": self._ai_menu_icons["trash"], "color": self.UI_DANGER,
+                 "command": lambda: delete_project(pid)},
+            ]
+            self._popup_menu(e.x_root, e.y_root, items)
+        def enter_project(pid):
+            self._ai_project_view = pid; self._ai_project_tab = "chats"
+            refresh_projects(); refresh_recent()
+        def exit_project():
+            self._ai_project_view = None; self._ai_project_tab = "chats"
+            refresh_projects(); refresh_recent()
+        def switch_project_tab(key):
+            self._ai_project_tab = key; refresh_projects(); refresh_recent()
+        def refresh_projects():
+            for w in proj_box.winfo_children(): w.destroy()
+            view = getattr(self, "_ai_project_view", None)
+            proj = self._ai_project_by_id(view) if view else None
+            if view and proj is None:
+                self._ai_project_view = None; view = None
+            try:
+                if view: proj_new_lb.pack_forget()
+                else: proj_new_lb.pack(side="right")
+            except Exception: pass
+            if not view:
+                projects = self._ensure_ai_projects()
+                if not projects:
+                    tk.Label(proj_box, text=self.t("proj_none", "暂无项目"), font=self._ui_font(9),
+                             background=SIDE_BG, foreground=TXT_MUTED).pack(anchor="w", padx=8, pady=2)
+                for p in projects:
+                    pid = p["id"]
+                    row = tk.Frame(proj_box, background=SIDE_BG); row.pack(fill="x", pady=1)
+                    ic = tk.Label(row, image=self._ai_menu_icons["folder"], background=SIDE_BG); ic.pack(side="left", padx=(8, 6), pady=4)
+                    nm = p["name"] if len(p["name"]) <= 12 else p["name"][:12] + "…"
+                    lb = tk.Label(row, text=nm, font=self._ui_font(10), background=SIDE_BG, foreground=self.UI_TEXT, anchor="w")
+                    lb.pack(side="left", fill="x", expand=True)
+                    parts = [row, ic, lb]
+                    if p.get("pin"):
+                        pn = tk.Label(row, image=self._ai_menu_icons["pin"], background=SIDE_BG); pn.pack(side="right", padx=(0, 8)); parts.append(pn)
+                    for wdg in parts:
+                        wdg.bind("<Button-1>", lambda e, i=pid: enter_project(i))
+                        wdg.bind("<Button-3>", lambda e, i=pid: popup_project_menu(e, i))
+                        wdg.bind("<Enter>", lambda e, r=row: _row_bg(r, "#EEF1F5"))
+                        wdg.bind("<Leave>", lambda e, r=row: _row_bg(r, SIDE_BG))
+                return
+            back = tk.Label(proj_box, text="‹ " + self.t("proj_all_chats", "全部对话"), font=self._ui_font(10),
+                            background=SIDE_BG, foreground=self.UI_ACCENT, cursor="hand2", anchor="w")
+            back.pack(fill="x", padx=8, pady=3); back.bind("<Button-1>", lambda e: exit_project())
+            row = tk.Frame(proj_box, background=self.UI_SEL_BG); row.pack(fill="x", pady=1)
+            tk.Label(row, image=self._ai_menu_icons["folder"], background=self.UI_SEL_BG).pack(side="left", padx=(8, 6), pady=4)
+            nm = proj["name"] if len(proj["name"]) <= 11 else proj["name"][:11] + "…"
+            tk.Label(row, text=nm, font=self._ui_font(10, True), background=self.UI_SEL_BG, foreground=self.UI_TEXT, anchor="w").pack(side="left", fill="x", expand=True)
+            dots = tk.Label(row, text="⋯", font=self._ui_font(12, True), background=self.UI_SEL_BG, foreground=TXT_MUTED, cursor="hand2")
+            dots.pack(side="right", padx=(0, 8))
+            dots.bind("<Button-1>", lambda e: popup_project_menu(e, proj["id"]))
+            tabs = tk.Frame(proj_box, background=SIDE_BG); tabs.pack(fill="x", padx=8, pady=(4, 2))
+            for key, kk, dd in (("chats", "proj_tab_chats", "聊天"), ("sources", "proj_tab_sources", "数据源")):
+                on = getattr(self, "_ai_project_tab", "chats") == key
+                tl = tk.Label(tabs, text=self.t(kk, dd), font=self._ui_font(10, on), background=SIDE_BG,
+                              foreground=self.UI_ACCENT if on else TXT_MUTED, cursor="hand2")
+                tl.pack(side="left", padx=(0, 12))
+                tl.bind("<Button-1>", lambda e, k=key: switch_project_tab(k))
+        self._refresh_projects = refresh_projects
         def refresh_recent():
             for w in recent_inner.winfo_children(): w.destroy()
+            view = getattr(self, "_ai_project_view", None)
+            if view and getattr(self, "_ai_project_tab", "chats") == "sources":
+                render_sources(); return
             raw_q = chat_search_var.get()
             q = "" if raw_q == self.t("ai_chat_search", "搜索对话…") else raw_q
-            visible = self._search_chats(self._ai_chats, q)
+            pool = self._ai_chats
+            if view: pool = [c for c in pool if c.get("project_id") == view]
+            visible = self._search_chats(pool, q)
+            if view:
+                nrow = tk.Frame(recent_inner, background=SIDE_BG); nrow.pack(fill="x", pady=1)
+                nlb = tk.Label(nrow, text="＋ " + self.t("proj_new_chat_in", "在此项目中新建对话"), font=self._ui_font(10),
+                               background=SIDE_BG, foreground=self.UI_ACCENT, anchor="w", cursor="hand2")
+                nlb.pack(side="left", padx=8, pady=5)
+                for wdg in (nrow, nlb):
+                    wdg.bindtags(wdg.bindtags() + ("AIRecentWheel",))
+                    wdg.bind("<Button-1>", lambda e: new_chat())
+                if not visible:
+                    tk.Label(recent_inner, text=self.t("proj_empty_chats", "尚无聊天"), font=self._ui_font(9),
+                             background=SIDE_BG, foreground=TXT_MUTED).pack(anchor="w", padx=10, pady=(6, 0))
             for c in visible:
                 cid = c.get("id")
                 cur = cid == getattr(self, "_ai_chat_id", None)
@@ -9458,8 +9874,11 @@ try {
             if busy["on"]: return
             self._ai_chat_id = None
             self._ai_chat_history = []
+            self._ai_chat_project_id = getattr(self, "_ai_project_view", None)
+            if getattr(self, "_ai_project_tab", "chats") != "chats":
+                self._ai_project_tab = "chats"; refresh_projects()
             self._active_prompt = None
-            self._refresh_prompt_indicator()
+            self._refresh_prompt_indicator(); self._refresh_project_indicator()
             render_all(); refresh_recent()
             inp.focus_set()
         # ---- 顶栏: 标题 + 服务名, 右侧 返回 / 清空 (文字链) ----
@@ -9739,13 +10158,18 @@ try {
                     ap = getattr(self, "_active_prompt", None)  # 角色提示词置于最前, 优先级最高
                     if ap and ap.get("prompt"):
                         msgs = [{"role": "system", "content": ap["prompt"]}] + msgs
+                    proj = self._project_for_chat(cid_ref)  # 项目指令+资料 (仿 GPT 项目): 该对话所属项目的要求, 紧挨角色提示注入
+                    if proj:
+                        ptxt = self._project_system_text(proj)
+                        if ptxt: msgs = [{"role": "system", "content": ptxt}] + msgs
                     if dropped and self._auto_summary_on():
                         summary = self._summarize_dropped(dropped)
                         if summary:
                             msgs = [{"role": "system", "content": self.t(
                                 "ai_summary_head", "以下是早期对话的摘要, 供参考:") + "\n" + summary}] + msgs
                     last_user = next((m for m in reversed(hist_ref) if m.get("role") == "user"), None)
-                    if not (last_user and last_user.get("image_path")):  # 长期记忆只进文字聊天: 带图的那轮不带
+                    isolated = bool(proj and proj.get("memory") == "isolated")  # 「仅限项目记忆」: 不注入全局长期记忆 (GPT 项目同款隔离)
+                    if not (last_user and last_user.get("image_path")) and not isolated:  # 长期记忆只进文字聊天: 带图的那轮不带
                         mems = getattr(self, "_ai_memory", None)
                         if mems is None: mems = self._ai_memory = self._load_ai_memory()
                         question = last_user.get("content", "") if last_user else ""
@@ -9906,8 +10330,9 @@ try {
                 self._ai_chat_id = None
                 self._store_ai_chats()
             self._ai_chat_history = []
+            self._ai_chat_project_id = getattr(self, "_ai_project_view", None)
             self._active_prompt = None
-            self._refresh_prompt_indicator()
+            self._refresh_prompt_indicator(); self._refresh_project_indicator()
             render_all(); refresh_recent()
         link(head, self.t("ai_mem_open", "记忆"), lambda: self._open_ai_memory_window()).pack(side="right", padx=(0, 14))
         link(head, self.t("ai_clear", "清空对话"), clear).pack(side="right")
@@ -9988,6 +10413,16 @@ try {
                            foreground=self.UI_MUTED, font=self._ui_font(10), cursor="hand2")
         ind_lbl.pack(side="left")
         ind_lbl.bind("<Button-1>", lambda e: self.set_active_prompt(None))
+        self._project_indicator = tk.StringVar()
+        proj_ind_lbl = tk.Label(ind_row, textvariable=self._project_indicator, background=CHAT_BG,
+                                foreground=self.UI_ACCENT, font=self._ui_font(10), cursor="hand2")
+        proj_ind_lbl.pack(side="left", padx=(10, 0))
+        def _refresh_project_indicator():
+            pid = getattr(self, "_ai_chat_project_id", None)
+            p = self._ai_project_by_id(pid) if pid else None
+            self._project_indicator.set(f"{self.t('proj_in', '项目')}: {p['name']}" if p else "")
+        self._refresh_project_indicator = _refresh_project_indicator
+        proj_ind_lbl.bind("<Button-1>", lambda e: enter_project(self._ai_chat_project_id) if getattr(self, "_ai_chat_project_id", None) else None)
         # ---- 底部输入区: 圆角输入框 (画布圆角底 + 内嵌文本) + 圆角药丸发送键 ----
         brow = tk.Frame(chatcol, background=CHAT_BG); brow.pack(fill="x", padx=14, pady=(4, 14))
         plus_cv = tk.Canvas(brow, width=42, height=42, highlightthickness=0, background=CHAT_BG, cursor="hand2")
@@ -10093,7 +10528,7 @@ try {
                 return "break"
             return None
         inp.bind("<<Paste>>", on_paste)
-        render_all(); refresh_recent()
+        render_all(); refresh_projects(); refresh_recent(); self._refresh_project_indicator()
 
     # 翻译语言表 (显示名, 代码): 代码与免费 Google 通道/Google 云一致, 百度/有道在各自函数里另做映射;
     # 截图翻译目标/结果窗源语言/文本翻译源与目标的下拉都读这张表, 加语言只改这里。
