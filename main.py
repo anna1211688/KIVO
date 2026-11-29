@@ -435,7 +435,7 @@ _BTN_ICONS_B64 = {
     "star": "iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAACeUlEQVR4nNWUQUhUURSG/3PfffNmTGdMxRQ3ErhoxsVkkW0EayEEtRxo0SIiWhRCRfvnrFyVqNUqaNUiWhpEKyMS2pQtzAgXtQkRLH0zOE/fu++cFk8Tx4EZI5DO6t7Lf7/733PPucDhhxBE6LBdNBKxy/Zr71ra7nztiZfqO1d1uYVYY5pbb5jIuACAMVj1ttXPmSsKANJrXz6CcDylg+6V+/mN+CYkjYPdWQ0Mx+NfSxbafkTp1a48OfZ7UtoiU7m4lll5je+9Gr29Jha+AYrnzMEcA2i9/fkp7OarEAaHlZelydylenu2wfG1Wm4ttquEvgMQi9kypEgBcCB0F4oSAEE48okwCWBLWJi0owFRHJiJ8qPszx3WrmNXFJY/WOlU6rrSqceUzEDCDYA0ZNMDsJ1OIpCTAcSA7COQTQ9s/Jsl33+C7lMRisQ1UhGflhn9dBKJ9CsCjklYCUHK3ivjkOwmW4AVBKUL3nR+vvoxq8qNBK5obzo/z+H6kEg0RzqpIcK7UGHSSS0SzXG4PuRN5+fhiq6ukP11XCSDwkKiPDWwpAJ/HNohEARABEgEQKAdUoE/Xp4aWEJhIYEimWpM7QbJ5hiuq1jrkdiJGLJTFjlpKz6AhLUegesqZHNcC1EbPIYIizkCR2chTJQ86nDgv5Wt8jNymhMgIjAPYjFHGEPUIFgUiKSjp7+T7KYzwpHHQWW0tHzivDeZvcJRcFnM5jLs1GBHT38niASQfZz94EJcKYHwsJCaEd44XZroe4gXYBTEKj3oex76qwMQmglku0ULjTUaAKDp3reuPxN3Vtca79EcLIR2PqG9y0I73+nfQf+J5n+J39QzDLg7vrq5AAAAAElFTkSuQmCC",
     "voice": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAfElEQVR4nO2WwQrAIAxDrez/f9lddhgjnctapWLfqWBoQ4NoKUlioF1YelTLcFRPM+DFJwPsqhl91wC7ala/RgTTDHhcqzdQ/3o/RLXncFTHiiANpIG9DYiIoNoLrf+hiUaA+seJQIONhtb3BBrP9+JvfPEjCM3o/0OyBydhRVv+p1U1MAAAAABJRU5ErkJggg==",
 }  # 按钮小图标 (22px, PIL 手绘线条风: 图标+文字并排, 与常见软件一致)
-VERSION = "1.7.7"  # v1.7.7: 无水印下载加标题/文案区 (用户圈出下载记录区要求: 显示解析出的标题与正文文案, 各加复制按钮 — XHS 解析器补提取 desc, yt-dlp 用 description; 解析与整条下载完成都会填入); 原「标题/平台/文件」下载记录列表按用户定版整块删除 (没有任何实际意义, 三处 tree.insert 一并去掉, 空间让给画廊); AI 回复卡的「回复」改豆包式「追问」 (用户发豆包截图定版: 点追问不在输入框塞引用头, 改为输入框上方出现引用条 — 蓝色色条+引用摘要+✕+「解释一下/详细展开/举个例子」建议词, 输入框空时点建议词直接发送、已打字时接在后面; 发送时 send() 把【追问: …】头拼进消息并清引用条, 切换/新建/清空对话也清; 图标换双引号 _draw_quote); 系统设置 AI 区加「智能回复风格」三条可编辑文本框 (用户定版: 三条候选的风格由用户逐条自己填 — 存 [AI] ReplyStyle1/2/3, 风格名或一句话描述都行, 失焦/回车落盘; 没改/留空回退内置默认 自然口语/礼貌稳妥/简短干练 且提示词与原版逐字一致, _reply_prompt_for_styles 拼词, Shift+F4 候选与结果窗/浮动条两条链路都走 _reply_prompt(); 注: 本条曾先做成单选四档, 用户纠正后改为可编辑文本框); 复制即译加自动模式 (用户追加: 翻译中心顶栏新增「复制即自动翻译」开关, 存 [Translate] CopyTransAuto 默认关 — 开后在别的软件里复制文字即在光标旁弹卡翻译不用按 F11, 与剪贴板历史共用 800ms tick (_clip_loop_active 任一开关开即续排, 历史关着也为自动模式起轮询), 防打扰四道闸: 本程序自己的复制不弹 (self 标记)、KIVO 前台时不弹、同一段不重复弹、1.2 秒内连环复制不重复触发, 文本资格 _ct_auto_text_ok (2~2000 字且含字母), 触发后走与 F11 相同的 _copy_trans_start); 复制即译小卡对齐截图翻译 (用户追加: ①卡上加语言行 — 源语言「自动检测」+13 种可自选、目标语言可改, 改选即重译 _ct_translate (源语言真传两条引擎), 默认目标跟随翻译设置 ②「复制双语」改「复制原文」 (与截图翻译结果窗同款; 文本面板的复制双语不动) ③加「AI 智能回复」按钮 — 复制的是文字不是截图, 走文本通道 _reply_text_prompt (与图片版共用用户自定义三风格) + _ai_chat_messages route=reply, 候选渲染同截图版 (粘贴/复制/换一批), 点后取消卡的 20 秒自动关闭 _ct_keep; 卡内容长高后 _ct_reposition 按锚点钳回屏幕内)。历史: v1.7.6: 无水印下载解析画廊 (用户要求: 解析成功后把每个文件列成缩略图卡展示在下方, 每张图下有单独下载键, 可勾选后一键批量下载; 每张卡另加「预览」键拉原图大图查看 (单击/Esc 关闭, 无封面的视频禁用); 单文件抓取与整条下载共用 dl_fetch_file, 保存目录规则与「开始下载」一致 (含每次询问); yt-dlp 平台解析出的单个视频同样入画廊, 其下载键走原整条流程)。历史: v1.7.5: 语音转写自动转码 (用户真机反馈: 智谱转写只收 wav/mp3 且单次 ≤30 秒, ogg 被 1214 拒) — 构建打包 ffmpeg (GyanD 7.1.1 essentials, 构建时按 sha256 验哈希再 --add-binary 入包, LICENSE 一并入包), _voice_transcribe 上传前按 _voice_limits 的服务商约束自动备文件 (_voice_prepare: 受限服务商如智谱 bigmodel.cn/z.ai → ffmpeg 转 mp3 单声道 16kHz + 28 秒切片逐段转写拼回, 中文拼接不加空格/西文加空格; 时长先 ffmpeg -i 探, wav/mp3 且 ≤30 秒原样直传; 无约束的 OpenAI 兼容服务原样直传; ffmpeg 不可用时受限格式给人话报错); 另修 F4 切语言失败 (用户真机反馈: 浮动条/结果窗切目标语言只走免费通道, Google 免费接口与 MyMemory 同时限流/不通就整段失败, 配好的 AI 通道闲置): translate_text_to 免费通道全灭时加 AI 兜底 (复用 _ai_text_translate, 受「启用AI翻译」开关约束, 关了绝不调; 已 AI 优先的文本面板/F10/F11/自检调用点传 ai_fallback=False 防重复调用); 另修 AI 对话发图不显示 (用户真机反馈: 图本有存盘并发给 AI, 但气泡只显示 🖼 占位、从不渲染): 气泡按 image_paths 画真实缩略图 (单图 240/多图 150 三列网格, 点击看大图, PhotoImage 引用挂 row 防回收, 文件已清掉退回占位), 发送即时路径补传 msg_ref; 另修 AI 回复卡四角 (用户真机圈出: 直角外框 + 圆角气泡两层叠放, 气泡四角露页面底色成白色缺角): 回复合成一张 Canvas 圆角卡 (圆角底/文字/分隔线直绘, 图标行同色内嵌 Frame 承载), bubble() 画布背景改跟随父级; 另按用户要求去掉回复卡的点赞/点踩/分享 (没实际作用), 分享改为「回复」 (引用该条回复到输入框接着追问, 新增 _draw_reply 图标)。历史: v1.7.4: 时间天气改造 (用户定版) — ①「世界时钟」改名「时间天气」 ②卡片放大 (每行 3 张、大字号, 卡片+日历区可滚动) ③可添加城市上限 15→11 (本地不算) ④新增日历 (本地月历, 可翻月/回到今天, 今天高亮, 中国法定假日标在格子里) ⑤每张卡加当地节日行 (今日节日/下一个节日; 内置 24 个国家/地区节日数据: 固定日期+规则推算 (第N个周X/复活节偏移)+2026-2027 逐年表 (农历/宗教节日, 已逐项核对公开年历), 离线可用, 目录外城市按 tzdata 国家表匹配) ⑥AI 聊天输入框可直接粘贴图片 (Ctrl+V: 截图/复制的图片直接挂附件, 资源管理器里复制的图片文件也行, 文字粘贴不受影响, 走选图同一条管线含 9 张上限) ⑦检查更新改走网页直连 (用户反馈总是失败: 旧顺序先打 api.github.com, 它在不少网络下连不上; 改为先探 github.com/releases/latest 跳转拿版号, 安装包/.sig 地址按发布命名规则直拼 —— 已对真实仓库验证资产存在, 安装时仍有签名+哈希双重验证兜底; API 降为兜底, 另加跟随跳转看落点的第二探法) ⑧AI 助手新增「项目」 (仿 ChatGPT/豆包, 用户拍板): 侧边栏项目区 (列表/搜索外新建/置顶), 对话可归入项目 (右键移动到项目, 项目内新建直接归属), 项目页「聊天/数据源」双页签, 项目指令作为系统提示注入项目内所有对话, 数据源挂本地文件/文本/文件夹 (发消息时作背景资料注入, 总长封顶), 记忆模式二选一 (默认记忆/仅限项目记忆=不注入全局长期记忆), 删项目连其对话一起删 (带确认, GPT 原样); 存 ai_projects.json 并进备份清单; 测试 267 项。历史: v1.7.3 (未单独发布, 内容并入本版): 无水印下载增强 + F4 浮动条译文框高度修复 (真机反馈) — ①小红书改走内置直连解析 (手机 UA 拉 H5 页 __INITIAL_STATE__, 免登录拿图/视频, 短链与 rednote 域名同样路由, yt-dlp 降为兜底) ②新增「导入登录文件」: cookies.txt 导入后合并存数据目录 dl_cookies.txt, 下载时以 cookiefile 优先于 Chrome 登录状态 (绕开新版 Chrome App-Bound 加密导致 yt-dlp 解不开 cookie 的坑, 浏览器也不用关) ③报错按签名人话化 (DPAPI 解密失败/无格式/需登录/不支持分别给可执行提示 + 附原始报错) ④F4 浮动条译文框改按 Tk 真实折行定高 (旧版字符宽度估行数×固定 24px 行高, 中文最后一行被切; 结果窗 v1.7.1 已修, 浮动条漏网, 本版补齐; count 返回元组的 Python 版本也兼容) ⑤移除「项目」工作台 (用户定版不用: 侧边栏入口/面板/数据层/图标一并删除; 已有 projects.json 数据文件保留在数据目录不删); 测试 232 项。历史: v1.7.2: 修页面切换叠屏 (真机反馈) — AI 助手/剪贴板/汇率/开发者工具/图片批量五个视图入口的隐藏清单漏了后加的面板 (项目/语音等), 切走后旧面板赖着不走、页面叠罗汉; 全部 _show_* 入口收敛到共用 _forget_main_panels + 面板全集 _MAIN_PANELS, 新增 test_panel_switch 回归守卫 (AST 静态检查每个入口都藏全); 测试 224 项。历史: v1.7.1: 修复截图翻译结果窗中文译文显示不完整 — 译文框改用 Tk 真实折行(displaylines)定高度, 不再依赖手算行数(中文/字体度量偏差会把最后一行挤出框); 译文框改浅灰底 UI_SOFT 与原文白底区分, 高度随内容贴合、不再强制与原文框等高; 测试 221 项。历史: v1.7.0: 新增语音翻译工作台 — 左侧导航独立项, 选音频文件(OGG/Opus、M4A/AAC、MP3、WAV、WEBM、FLAC 等, ≤25MB)后走 OpenAI 兼容 /audio/transcriptions 云端转写(标准库手写 multipart, 转写模型可改, 复用现有服务商 Key, 新增 RouteVoice 分工), 再用现有 AI 通道译成目标语言, 原文/译文双卡片展示并支持复制与 Windows TTS 朗读; 测试 216 项。历史: v1.6.3: AI 助手七项优化 — ①token 预算上下文裁剪+早期对话自动摘要 ②长期记忆按相关性注入 TopN ③429 按 Retry-After 自动退避重试 ④提示词库/角色预设(本地 ai_prompts.json, 按会话持久化) ⑤图片统一压到长边 1568/JPEG q85+data URL 缓存+一轮多图 ⑥流式中断后断点续写 ⑦跨对话搜索+首轮自动标题; 测试 197 项。历史: v1.6.2: 九个新功能 — ①全局快捷面板(F12, 搜索记录/常用语/安全算术, 回车即粘贴) ②划词 AI(Ctrl+Alt+A, 光标浮窗: 翻译/润色/总结/解释/换语气, 自动还原剪贴板) ③截图贴图增强(取色器历史色板 HEX/RGB/HSL+屏幕取色、屏幕标尺、二维码生成) ④开发者工具箱(时间戳/JSON/正则/Base64/单位换算, 纯标准库) ⑤深色模式(31 个深色令牌, 重启生效) ⑥番茄钟(25/5, 时长可配) ⑦窗口管理(置顶/半透明/分屏/居中) ⑧更新镜像通道(GitHub 兼容反代, 镜像优先) ⑨图片批量处理(缩放/格式/质量/水印, 后台线程); 测试 170 项。历史: v1.4.22: ①去掉内置浏览器整套 (Jane 真机定版不好用: 面板/书签/历史/菜单/pywebview 子进程全删, 工具栏回 8 按钮, 自检减为六项, 打包去 pywebview) ②世界时间加「刷新」(绕过天气 15 分钟节流立即重拉) ③文本翻译框自适应高度 (默认 8 行, 随内容长高至 24 行封顶, 按钮行跟随) ④系统设置/软件自检/历史截图/城市选择全部改为主窗口内面板 (Jane 定版「能收的都收」, 不再弹独立窗口, 重复开窗问题从结构上消除) ⑤启动时清理浏览器残留文件 (bookmarks/browser_history/browser_profile) ⑥工具栏改一行 8 按钮 ⑦截图翻译学有道: F4 出无边框浮动条 (原文区透明盖选区透出真实截图对照/译文框在选区下方、不够翻上方/大小随内容/源语言可选/条内复制原文·译文·AI 智能回复), 完整结果窗保留给无选区入口; v1.4.23: ①修真 bug: 配置解析关 % 插值 (分隔符/路径/接口地址带 % 不再抛错) ②备份导入加固 (JSON 先验货后落盘, 坏备份整包拒绝) + 备份说明去掉书签残留文案 ③英文模式运行时漏网文案两批全清 (汇率/托盘/取色器/下载提示/识别结果窗/AI 气泡与接口报错/测试连接结果/计算器/截图浮层, 三个翻译助手改实例方法并本地化报错) ④F4 纯数字/符号截图提示「没有可翻译的文字」不再误报失败 ⑤删死代码, 新增边缘测试套件; v1.4.24: 修 AI 聊天真机 400 (Jane 实测): 智谱 glm-4v-flash 的 max_tokens 上限 1024, 聊天面板传 2048 被拒 (code 1210); 已在 _ai_chat_messages 对智谱统一钳制 [1,1024], 别家不受影响, test_edge 扩至 17 项含此用例; v1.4.25: ①F4 截图翻译合并引擎 (Jane 定案): 配了 AI Key 先 AI 看图翻译 (一次读图+翻译, 尝试上限 20 秒), AI 失效/没配 Key 立刻回退 OCR 通道 ②F4 提速: 免费翻译通道黏性 (通的通道 120 秒内优先)、Google 超时 12→8 秒、MyMemory 12→10 秒、逐行兜底改并发 ③文本翻译源语言改下拉可选 (自动检测+13 种, 改选即重译并真传引擎) ④文本翻译接 AI 通道 + 「启用AI翻译」勾选 (默认开: 勾上才优先 AI、失效回退在线; 不勾绝不调 AI; 选择落盘 TTUseAI) ⑤_ai_chat_image/_ai_chat_messages 加 timeout 参数 (默认 90 不变); v1.4.26: ①F4 修 AI 回复把提示词的「第一部分/第二部分」标签回声进正文 (改提示词措辞+解析层剥标签兜底) ②全部勾选/单选改圆点指示 (选中绿点/未选空心圈, PIL 生成 Dot.indicator, 含经典 tk 城市勾选) ③工具栏 8 按钮统一样式 (AI 功能去掉蓝色描边款) ④F4 第二轮提速: OCR 与 AI 并行 (回退零等待, Jane 定案保持并行)、OCR 引擎启动预热、「翻译中…」占位浮签 ⑤马赛克/模糊加强: 强度随区域自适应 (旧版几乎无效), F1 编辑器预览改真效果 ⑥全面审查修复 18 项: 多显示器坐标校正、长截图/F4 后台线程兜底、备份验 Config.ini+导出原子写、迷你窗脏值兜底、天气失败负缓存改 60 秒、画廊/预览句柄泄漏、计算器英文错误态、AI 空白返回、强力粘贴验返回值、GlobalLock 判空、WinOCR 逐行容错、import_txt 支持 UTF-16、复制反馈存活守卫、配置双编码全新 parser、分隔符脏值校验; 两 ini 438 键同集 (新增 long_fail); v1.4.27: 功能与 1.4.26 相同, 首次提供安装版 (Inno Setup: 按用户安装/原地升级/开始菜单与桌面快捷方式/设置里可卸载; 发布页同时附 KIVO.exe 单文件版与 KIVO-Setup 安装包, Jane 2026-11-25 定案); v1.4.28: ①修任务栏恢复闪黑 (列表补刷推迟到窗口画出后, 不再同步重建堵第一帧) ②截图/贴图设置并入系统设置 (截图翻译目标语言/对照翻译/延时秒数/UI 检测, 与主窗口共用同一变量两处同步) ③F4 浮动条重做: 原文框全透明只留 1px 细边、与选区等大, 译文框独立白卡与原文框像素等宽左对齐, 功能条独立成条保持自然宽度 ④F4 截图翻译不使用 UI 检测 (纯自由框选, F1 等不受影响) ⑤UI 检测三招: 悬停常驻 UIA 桥实时查元素、假框过滤 (占整窗 85% 以上的容器矩形不要)、拖拽边缘 8px 磁吸 ⑥AI 分工: AI 聊天/看图翻译/标注栏 AI/智能回复/文本翻译五路可各选一家 (缺省跟随当前服务, 指定的那家没 Key 自动回退当前服务), 预设扩到 14 家 (新增 OpenAI/Gemini/Claude/DeepSeek/Kimi/火山豆包/腾讯混元/百度千帆/Grok/Ollama 本地自建), 修 _ai_cfg 镜像串扰真 bug (读别家配置会串到当前服务的 key/地址/模型, 分工会把请求发错地方) ⑦第五轮审查优化: UIA 桥读行加 2.5 秒超时杀桥 (防挂起应用堵死检测)、历史截图画廊缩略图分批渲染 (打开不冻结)、备份导入单文件 64MB 上限、记录/常用语落盘改紧凑 JSON (文件小三成读写更快); v1.4.29: ①品牌升级为 KIVO 启沃 (新 Logo/配色/功能改名/启动页/关于 KIVO) ②左侧边栏导航 (Jane 定序: AI 助手第一/翻译中心第二, 世界时钟与货币汇率分开) ③Dots.ai 第 15 家预设 + 深度思考开关 (实测: 正文被思考吃空时自动关思考重试一次) ④AI 聊天 GPT/豆包式改造 (+菜单附件/建议行/最近对话置顶重命名删除/圆角弹窗/气泡内豆包式图标行含朗读) ⑤迷你翻译 F10 + 复制即译 F11 (独立开关与热键, 跟随文本翻译的 AI 开关, 复制即译只按热键触发不监听剪贴板) ⑥约时间换算 (含单语复制模式)/对方作息提示/复制双语 ⑦计算器放大居中+计算历史/汇率 30 币种国旗/世界时钟天气图标+温馨提醒+分享 ⑧全局圆角 (主窗口外框直角除外)+KIVO 配色+弹窗美化, 标注默认矩形 ⑨设置内检查更新+一键更新 (下载字节数检/MZ 验头/SHA256+RSA 签名双重验证, 无 .sig 的版本拒装) ⑩第六轮深度审查: 边栏最小高度 600 防裁设置项 v1.4.30: 千问审查整改 — OCR 引擎锁竞态 (锁改为类定义时建好)、F7 消费模式只在粘成功时删记录、F4 碎片合并框并集底边、下载链接剥尾标点、恢复 _ini_scalar/_http_base 护栏、save_config/save_phrases 落盘失败记 crash.log。 v1.5.0: AI 助手全面升级 — 模型中心 (多服务商多模型档案/任务级选模型/连接测试/同服务商故障切换)、聊天流式输出与停止生成、图片上下文与图片备份、长期记忆、PDF/Word/Excel 附件解析、附件与历史读取上限、深色边栏与品牌蓝统一、备份事务回滚、热键冲突提示、AI 报错脱敏加固。
+VERSION = "1.7.8"  # v1.7.8: 按 jakubkrehel/skills 设计方案做 UI 改版 P0+P1 (用户批准): 全局令牌 — 辅助文字对比提阶 (UI_MUTED #8E8E93→#6E6E73, 白/浅灰底 ≥4.5:1; UI_MUTED_2 #AEAEB2→#8E8E93; 深色同步), 侧边栏选中态改品牌蓝浅底+蓝字 (用户定版 UI_SIDE_ACTIVE_BG=#D6E6FF/UI_SIDE_ACTIVE_TEXT, 深色 #1E3A5F/#5AAEFF), 新增按钮文字档 Link.TButton 并归档 (剪贴板「更多操作」、下载「复制标题/复制文案」), 圆角背板默认对齐 R_CARD 12; 设置页分区统一 (去蓝竖条, 标题走 TYPE card 令牌, 圆角 R_CARD, 顶部行距入阶梯); 无水印下载按钮归档 (解析/导入登录文件/批量下载回次按钮档, 开始下载保持唯一主按钮) + 进度条只在忙碌时出现 (set_busy 控制) + 画廊空状态引导行与滚动条按需显示; 时间天气节日行红色 #C44536 改品牌蓝信息色、卡内左边缘统一 12、分享命中区加大; AI 空对话建议行改浅底候选卡 (hover 变色); 复制即译卡悬停暂停 20 秒自动关 (_ct_autoclose_check, 已点智能回复照旧不关)。历史: v1.7.7: 无水印下载加标题/文案区 (用户圈出下载记录区要求: 显示解析出的标题与正文文案, 各加复制按钮 — XHS 解析器补提取 desc, yt-dlp 用 description; 解析与整条下载完成都会填入); 原「标题/平台/文件」下载记录列表按用户定版整块删除 (没有任何实际意义, 三处 tree.insert 一并去掉, 空间让给画廊); AI 回复卡的「回复」改豆包式「追问」 (用户发豆包截图定版: 点追问不在输入框塞引用头, 改为输入框上方出现引用条 — 蓝色色条+引用摘要+✕+「解释一下/详细展开/举个例子」建议词, 输入框空时点建议词直接发送、已打字时接在后面; 发送时 send() 把【追问: …】头拼进消息并清引用条, 切换/新建/清空对话也清; 图标换双引号 _draw_quote); 系统设置 AI 区加「智能回复风格」三条可编辑文本框 (用户定版: 三条候选的风格由用户逐条自己填 — 存 [AI] ReplyStyle1/2/3, 风格名或一句话描述都行, 失焦/回车落盘; 没改/留空回退内置默认 自然口语/礼貌稳妥/简短干练 且提示词与原版逐字一致, _reply_prompt_for_styles 拼词, Shift+F4 候选与结果窗/浮动条两条链路都走 _reply_prompt(); 注: 本条曾先做成单选四档, 用户纠正后改为可编辑文本框); 复制即译加自动模式 (用户追加: 翻译中心顶栏新增「复制即自动翻译」开关, 存 [Translate] CopyTransAuto 默认关 — 开后在别的软件里复制文字即在光标旁弹卡翻译不用按 F11, 与剪贴板历史共用 800ms tick (_clip_loop_active 任一开关开即续排, 历史关着也为自动模式起轮询), 防打扰四道闸: 本程序自己的复制不弹 (self 标记)、KIVO 前台时不弹、同一段不重复弹、1.2 秒内连环复制不重复触发, 文本资格 _ct_auto_text_ok (2~2000 字且含字母), 触发后走与 F11 相同的 _copy_trans_start); 复制即译小卡对齐截图翻译 (用户追加: ①卡上加语言行 — 源语言「自动检测」+13 种可自选、目标语言可改, 改选即重译 _ct_translate (源语言真传两条引擎), 默认目标跟随翻译设置 ②「复制双语」改「复制原文」 (与截图翻译结果窗同款; 文本面板的复制双语不动) ③加「AI 智能回复」按钮 — 复制的是文字不是截图, 走文本通道 _reply_text_prompt (与图片版共用用户自定义三风格) + _ai_chat_messages route=reply, 候选渲染同截图版 (粘贴/复制/换一批), 点后取消卡的 20 秒自动关闭 _ct_keep; 卡内容长高后 _ct_reposition 按锚点钳回屏幕内)。历史: v1.7.6: 无水印下载解析画廊 (用户要求: 解析成功后把每个文件列成缩略图卡展示在下方, 每张图下有单独下载键, 可勾选后一键批量下载; 每张卡另加「预览」键拉原图大图查看 (单击/Esc 关闭, 无封面的视频禁用); 单文件抓取与整条下载共用 dl_fetch_file, 保存目录规则与「开始下载」一致 (含每次询问); yt-dlp 平台解析出的单个视频同样入画廊, 其下载键走原整条流程)。历史: v1.7.5: 语音转写自动转码 (用户真机反馈: 智谱转写只收 wav/mp3 且单次 ≤30 秒, ogg 被 1214 拒) — 构建打包 ffmpeg (GyanD 7.1.1 essentials, 构建时按 sha256 验哈希再 --add-binary 入包, LICENSE 一并入包), _voice_transcribe 上传前按 _voice_limits 的服务商约束自动备文件 (_voice_prepare: 受限服务商如智谱 bigmodel.cn/z.ai → ffmpeg 转 mp3 单声道 16kHz + 28 秒切片逐段转写拼回, 中文拼接不加空格/西文加空格; 时长先 ffmpeg -i 探, wav/mp3 且 ≤30 秒原样直传; 无约束的 OpenAI 兼容服务原样直传; ffmpeg 不可用时受限格式给人话报错); 另修 F4 切语言失败 (用户真机反馈: 浮动条/结果窗切目标语言只走免费通道, Google 免费接口与 MyMemory 同时限流/不通就整段失败, 配好的 AI 通道闲置): translate_text_to 免费通道全灭时加 AI 兜底 (复用 _ai_text_translate, 受「启用AI翻译」开关约束, 关了绝不调; 已 AI 优先的文本面板/F10/F11/自检调用点传 ai_fallback=False 防重复调用); 另修 AI 对话发图不显示 (用户真机反馈: 图本有存盘并发给 AI, 但气泡只显示 🖼 占位、从不渲染): 气泡按 image_paths 画真实缩略图 (单图 240/多图 150 三列网格, 点击看大图, PhotoImage 引用挂 row 防回收, 文件已清掉退回占位), 发送即时路径补传 msg_ref; 另修 AI 回复卡四角 (用户真机圈出: 直角外框 + 圆角气泡两层叠放, 气泡四角露页面底色成白色缺角): 回复合成一张 Canvas 圆角卡 (圆角底/文字/分隔线直绘, 图标行同色内嵌 Frame 承载), bubble() 画布背景改跟随父级; 另按用户要求去掉回复卡的点赞/点踩/分享 (没实际作用), 分享改为「回复」 (引用该条回复到输入框接着追问, 新增 _draw_reply 图标)。历史: v1.7.4: 时间天气改造 (用户定版) — ①「世界时钟」改名「时间天气」 ②卡片放大 (每行 3 张、大字号, 卡片+日历区可滚动) ③可添加城市上限 15→11 (本地不算) ④新增日历 (本地月历, 可翻月/回到今天, 今天高亮, 中国法定假日标在格子里) ⑤每张卡加当地节日行 (今日节日/下一个节日; 内置 24 个国家/地区节日数据: 固定日期+规则推算 (第N个周X/复活节偏移)+2026-2027 逐年表 (农历/宗教节日, 已逐项核对公开年历), 离线可用, 目录外城市按 tzdata 国家表匹配) ⑥AI 聊天输入框可直接粘贴图片 (Ctrl+V: 截图/复制的图片直接挂附件, 资源管理器里复制的图片文件也行, 文字粘贴不受影响, 走选图同一条管线含 9 张上限) ⑦检查更新改走网页直连 (用户反馈总是失败: 旧顺序先打 api.github.com, 它在不少网络下连不上; 改为先探 github.com/releases/latest 跳转拿版号, 安装包/.sig 地址按发布命名规则直拼 —— 已对真实仓库验证资产存在, 安装时仍有签名+哈希双重验证兜底; API 降为兜底, 另加跟随跳转看落点的第二探法) ⑧AI 助手新增「项目」 (仿 ChatGPT/豆包, 用户拍板): 侧边栏项目区 (列表/搜索外新建/置顶), 对话可归入项目 (右键移动到项目, 项目内新建直接归属), 项目页「聊天/数据源」双页签, 项目指令作为系统提示注入项目内所有对话, 数据源挂本地文件/文本/文件夹 (发消息时作背景资料注入, 总长封顶), 记忆模式二选一 (默认记忆/仅限项目记忆=不注入全局长期记忆), 删项目连其对话一起删 (带确认, GPT 原样); 存 ai_projects.json 并进备份清单; 测试 267 项。历史: v1.7.3 (未单独发布, 内容并入本版): 无水印下载增强 + F4 浮动条译文框高度修复 (真机反馈) — ①小红书改走内置直连解析 (手机 UA 拉 H5 页 __INITIAL_STATE__, 免登录拿图/视频, 短链与 rednote 域名同样路由, yt-dlp 降为兜底) ②新增「导入登录文件」: cookies.txt 导入后合并存数据目录 dl_cookies.txt, 下载时以 cookiefile 优先于 Chrome 登录状态 (绕开新版 Chrome App-Bound 加密导致 yt-dlp 解不开 cookie 的坑, 浏览器也不用关) ③报错按签名人话化 (DPAPI 解密失败/无格式/需登录/不支持分别给可执行提示 + 附原始报错) ④F4 浮动条译文框改按 Tk 真实折行定高 (旧版字符宽度估行数×固定 24px 行高, 中文最后一行被切; 结果窗 v1.7.1 已修, 浮动条漏网, 本版补齐; count 返回元组的 Python 版本也兼容) ⑤移除「项目」工作台 (用户定版不用: 侧边栏入口/面板/数据层/图标一并删除; 已有 projects.json 数据文件保留在数据目录不删); 测试 232 项。历史: v1.7.2: 修页面切换叠屏 (真机反馈) — AI 助手/剪贴板/汇率/开发者工具/图片批量五个视图入口的隐藏清单漏了后加的面板 (项目/语音等), 切走后旧面板赖着不走、页面叠罗汉; 全部 _show_* 入口收敛到共用 _forget_main_panels + 面板全集 _MAIN_PANELS, 新增 test_panel_switch 回归守卫 (AST 静态检查每个入口都藏全); 测试 224 项。历史: v1.7.1: 修复截图翻译结果窗中文译文显示不完整 — 译文框改用 Tk 真实折行(displaylines)定高度, 不再依赖手算行数(中文/字体度量偏差会把最后一行挤出框); 译文框改浅灰底 UI_SOFT 与原文白底区分, 高度随内容贴合、不再强制与原文框等高; 测试 221 项。历史: v1.7.0: 新增语音翻译工作台 — 左侧导航独立项, 选音频文件(OGG/Opus、M4A/AAC、MP3、WAV、WEBM、FLAC 等, ≤25MB)后走 OpenAI 兼容 /audio/transcriptions 云端转写(标准库手写 multipart, 转写模型可改, 复用现有服务商 Key, 新增 RouteVoice 分工), 再用现有 AI 通道译成目标语言, 原文/译文双卡片展示并支持复制与 Windows TTS 朗读; 测试 216 项。历史: v1.6.3: AI 助手七项优化 — ①token 预算上下文裁剪+早期对话自动摘要 ②长期记忆按相关性注入 TopN ③429 按 Retry-After 自动退避重试 ④提示词库/角色预设(本地 ai_prompts.json, 按会话持久化) ⑤图片统一压到长边 1568/JPEG q85+data URL 缓存+一轮多图 ⑥流式中断后断点续写 ⑦跨对话搜索+首轮自动标题; 测试 197 项。历史: v1.6.2: 九个新功能 — ①全局快捷面板(F12, 搜索记录/常用语/安全算术, 回车即粘贴) ②划词 AI(Ctrl+Alt+A, 光标浮窗: 翻译/润色/总结/解释/换语气, 自动还原剪贴板) ③截图贴图增强(取色器历史色板 HEX/RGB/HSL+屏幕取色、屏幕标尺、二维码生成) ④开发者工具箱(时间戳/JSON/正则/Base64/单位换算, 纯标准库) ⑤深色模式(31 个深色令牌, 重启生效) ⑥番茄钟(25/5, 时长可配) ⑦窗口管理(置顶/半透明/分屏/居中) ⑧更新镜像通道(GitHub 兼容反代, 镜像优先) ⑨图片批量处理(缩放/格式/质量/水印, 后台线程); 测试 170 项。历史: v1.4.22: ①去掉内置浏览器整套 (Jane 真机定版不好用: 面板/书签/历史/菜单/pywebview 子进程全删, 工具栏回 8 按钮, 自检减为六项, 打包去 pywebview) ②世界时间加「刷新」(绕过天气 15 分钟节流立即重拉) ③文本翻译框自适应高度 (默认 8 行, 随内容长高至 24 行封顶, 按钮行跟随) ④系统设置/软件自检/历史截图/城市选择全部改为主窗口内面板 (Jane 定版「能收的都收」, 不再弹独立窗口, 重复开窗问题从结构上消除) ⑤启动时清理浏览器残留文件 (bookmarks/browser_history/browser_profile) ⑥工具栏改一行 8 按钮 ⑦截图翻译学有道: F4 出无边框浮动条 (原文区透明盖选区透出真实截图对照/译文框在选区下方、不够翻上方/大小随内容/源语言可选/条内复制原文·译文·AI 智能回复), 完整结果窗保留给无选区入口; v1.4.23: ①修真 bug: 配置解析关 % 插值 (分隔符/路径/接口地址带 % 不再抛错) ②备份导入加固 (JSON 先验货后落盘, 坏备份整包拒绝) + 备份说明去掉书签残留文案 ③英文模式运行时漏网文案两批全清 (汇率/托盘/取色器/下载提示/识别结果窗/AI 气泡与接口报错/测试连接结果/计算器/截图浮层, 三个翻译助手改实例方法并本地化报错) ④F4 纯数字/符号截图提示「没有可翻译的文字」不再误报失败 ⑤删死代码, 新增边缘测试套件; v1.4.24: 修 AI 聊天真机 400 (Jane 实测): 智谱 glm-4v-flash 的 max_tokens 上限 1024, 聊天面板传 2048 被拒 (code 1210); 已在 _ai_chat_messages 对智谱统一钳制 [1,1024], 别家不受影响, test_edge 扩至 17 项含此用例; v1.4.25: ①F4 截图翻译合并引擎 (Jane 定案): 配了 AI Key 先 AI 看图翻译 (一次读图+翻译, 尝试上限 20 秒), AI 失效/没配 Key 立刻回退 OCR 通道 ②F4 提速: 免费翻译通道黏性 (通的通道 120 秒内优先)、Google 超时 12→8 秒、MyMemory 12→10 秒、逐行兜底改并发 ③文本翻译源语言改下拉可选 (自动检测+13 种, 改选即重译并真传引擎) ④文本翻译接 AI 通道 + 「启用AI翻译」勾选 (默认开: 勾上才优先 AI、失效回退在线; 不勾绝不调 AI; 选择落盘 TTUseAI) ⑤_ai_chat_image/_ai_chat_messages 加 timeout 参数 (默认 90 不变); v1.4.26: ①F4 修 AI 回复把提示词的「第一部分/第二部分」标签回声进正文 (改提示词措辞+解析层剥标签兜底) ②全部勾选/单选改圆点指示 (选中绿点/未选空心圈, PIL 生成 Dot.indicator, 含经典 tk 城市勾选) ③工具栏 8 按钮统一样式 (AI 功能去掉蓝色描边款) ④F4 第二轮提速: OCR 与 AI 并行 (回退零等待, Jane 定案保持并行)、OCR 引擎启动预热、「翻译中…」占位浮签 ⑤马赛克/模糊加强: 强度随区域自适应 (旧版几乎无效), F1 编辑器预览改真效果 ⑥全面审查修复 18 项: 多显示器坐标校正、长截图/F4 后台线程兜底、备份验 Config.ini+导出原子写、迷你窗脏值兜底、天气失败负缓存改 60 秒、画廊/预览句柄泄漏、计算器英文错误态、AI 空白返回、强力粘贴验返回值、GlobalLock 判空、WinOCR 逐行容错、import_txt 支持 UTF-16、复制反馈存活守卫、配置双编码全新 parser、分隔符脏值校验; 两 ini 438 键同集 (新增 long_fail); v1.4.27: 功能与 1.4.26 相同, 首次提供安装版 (Inno Setup: 按用户安装/原地升级/开始菜单与桌面快捷方式/设置里可卸载; 发布页同时附 KIVO.exe 单文件版与 KIVO-Setup 安装包, Jane 2026-11-25 定案); v1.4.28: ①修任务栏恢复闪黑 (列表补刷推迟到窗口画出后, 不再同步重建堵第一帧) ②截图/贴图设置并入系统设置 (截图翻译目标语言/对照翻译/延时秒数/UI 检测, 与主窗口共用同一变量两处同步) ③F4 浮动条重做: 原文框全透明只留 1px 细边、与选区等大, 译文框独立白卡与原文框像素等宽左对齐, 功能条独立成条保持自然宽度 ④F4 截图翻译不使用 UI 检测 (纯自由框选, F1 等不受影响) ⑤UI 检测三招: 悬停常驻 UIA 桥实时查元素、假框过滤 (占整窗 85% 以上的容器矩形不要)、拖拽边缘 8px 磁吸 ⑥AI 分工: AI 聊天/看图翻译/标注栏 AI/智能回复/文本翻译五路可各选一家 (缺省跟随当前服务, 指定的那家没 Key 自动回退当前服务), 预设扩到 14 家 (新增 OpenAI/Gemini/Claude/DeepSeek/Kimi/火山豆包/腾讯混元/百度千帆/Grok/Ollama 本地自建), 修 _ai_cfg 镜像串扰真 bug (读别家配置会串到当前服务的 key/地址/模型, 分工会把请求发错地方) ⑦第五轮审查优化: UIA 桥读行加 2.5 秒超时杀桥 (防挂起应用堵死检测)、历史截图画廊缩略图分批渲染 (打开不冻结)、备份导入单文件 64MB 上限、记录/常用语落盘改紧凑 JSON (文件小三成读写更快); v1.4.29: ①品牌升级为 KIVO 启沃 (新 Logo/配色/功能改名/启动页/关于 KIVO) ②左侧边栏导航 (Jane 定序: AI 助手第一/翻译中心第二, 世界时钟与货币汇率分开) ③Dots.ai 第 15 家预设 + 深度思考开关 (实测: 正文被思考吃空时自动关思考重试一次) ④AI 聊天 GPT/豆包式改造 (+菜单附件/建议行/最近对话置顶重命名删除/圆角弹窗/气泡内豆包式图标行含朗读) ⑤迷你翻译 F10 + 复制即译 F11 (独立开关与热键, 跟随文本翻译的 AI 开关, 复制即译只按热键触发不监听剪贴板) ⑥约时间换算 (含单语复制模式)/对方作息提示/复制双语 ⑦计算器放大居中+计算历史/汇率 30 币种国旗/世界时钟天气图标+温馨提醒+分享 ⑧全局圆角 (主窗口外框直角除外)+KIVO 配色+弹窗美化, 标注默认矩形 ⑨设置内检查更新+一键更新 (下载字节数检/MZ 验头/SHA256+RSA 签名双重验证, 无 .sig 的版本拒装) ⑩第六轮深度审查: 边栏最小高度 600 防裁设置项 v1.4.30: 千问审查整改 — OCR 引擎锁竞态 (锁改为类定义时建好)、F7 消费模式只在粘成功时删记录、F4 碎片合并框并集底边、下载链接剥尾标点、恢复 _ini_scalar/_http_base 护栏、save_config/save_phrases 落盘失败记 crash.log。 v1.5.0: AI 助手全面升级 — 模型中心 (多服务商多模型档案/任务级选模型/连接测试/同服务商故障切换)、聊天流式输出与停止生成、图片上下文与图片备份、长期记忆、PDF/Word/Excel 附件解析、附件与历史读取上限、深色边栏与品牌蓝统一、备份事务回滚、热键冲突提示、AI 报错脱敏加固。
 # v1.4.20: 瘦身版, 功能零变化 — 打包侧剔除未用组件 (cv2 视频插件/级联数据、numpy 测试集、onnxruntime 的 transformers/tools/quantization/datasets/backend), 已模拟验证删除后 OCR 中英文识别正常
 # v1.4.19: ①AI 面板侧边栏去掉「AI 功能」快捷入口组 (功能本体全保留) ②修复 v1.4.18 的 F4 截图翻译主流程 (_translate_lines 误标 @staticmethod 致后台线程静默失败) ③记录上限改硬线 (全锁定时不再突破 2000) ④截图翻译目标语言扩到 13 种 ⑤内嵌微型浏览器 (WebView2 子进程收编: 谷歌翻译主页/书签栏前 8+书签管理/浏览历史/清除数据/页面缩放/下载说明) ⑥文本翻译面板 (打字停笔 350ms 自动翻译, 无缓存每次实时译) + 工具栏按序重排为两行并配线条图标 ⑦品牌头重排 (系统设置移左上挨着 KIVO, 副标题「多功能工作台」居中, 右上留空) + 软件图标换 Jane 的樱花小女孩原图 ⑧窗口最小高度解锁 (最大化/缩放恢复正常) ⑨全界面双语化补齐 (约 330 条文案入语言文件, 英文模式复检残留中文 0 条) + 第八轮深查 (线程/网络/浏览器生命周期/热键英文保存往返全过)
 # v1.4.18: ①截图翻译修复 (OCR 碎片合并+整段翻译, 结果窗改纯文本) ②翻译结果窗内嵌 AI 智能回复 ③AI/热键/翻译设置全并入系统设置 ④AI 功能改内嵌面板+豆包式侧边栏+最近对话存档 (圆角气泡) ⑤主窗口简约重设计 (方角) ⑥货币汇率 ⑦计算器 ⑧常用语库面板化+序号 ⑨世界时间 (全球城市自选+当地天气) ⑩无水印下载 (FB/IG/小红书等, 保存位置可每次询问或固定) ⑪历史截图保存设置 (张数/不保存, 含 GIF) ⑫移除网络搜索 ⑬三轮深查整改: AI 回复防串话/时钟计时链/天气失败重试/设置窗滚轮隔离/下载实际文件名/汇率过期刷新/AI 回复增量渲染 (320ms→24ms)/单实例保护/单对话存档封顶 200 条
@@ -1373,8 +1373,8 @@ class App(tk.Tk):
     UI_BORDER_STRONG = "#D1D1D6"  # 侧栏选中/强分隔
     UI_TEXT = "#000000"      # label
     UI_TEXT_2 = "#3C3C43"    # secondaryLabel
-    UI_MUTED = "#8E8E93"     # 辅助文字
-    UI_MUTED_2 = "#AEAEB2"   # 占位/三级文字
+    UI_MUTED = "#6E6E73"     # 辅助文字 (v1.7.8 按 better-accessibility 正文对比 ≥4.5:1 提阶: 原 #8E8E93 在白/浅灰底上仅约 3.2:1)
+    UI_MUTED_2 = "#8E8E93"   # 占位/三级文字 (v1.7.8 提阶: 原 #AEAEB2 仅约 1.9:1; 占位符目标约 3:1)
     UI_ACCENT = "#007AFF"    # 系统蓝 (systemBlue)
     UI_ACCENT_HOVER = "#409CFF"
     UI_ACCENT_PRESS = "#0062CC"
@@ -1394,19 +1394,20 @@ class App(tk.Tk):
     UI_SUCCESS = "#34C759"   # 系统绿 (systemGreen)
     UI_SIDE = "#F5F5F7"      # 浅色磨砂侧栏 (sidebar)
     UI_SIDE_TEXT = "#3C3C43"  # 侧栏文字
-    UI_SIDE_ACTIVE_BG = "#D1D1D6"  # 侧栏选中 (中性灰, 苹果侧栏不用蓝色)
+    UI_SIDE_ACTIVE_BG = "#D6E6FF"  # 侧栏选中 (v1.7.8 用户定版改品牌蓝浅底+蓝字, 与列表选中行 UI_SEL_BG 同色; 原中性灰 #D1D1D6)
+    UI_SIDE_ACTIVE_TEXT = "#007AFF"  # 侧栏选中文字 (品牌蓝)
     # ---- 深色模式令牌 (v1.6.2, 苹果深色系统色): 重启时按 [Config] Theme 覆盖上面的浅色值 ----
     THEME_DARK = {
         "UI_BG": "#1C1C1E", "UI_SURFACE": "#2C2C2E", "UI_BORDER": "#38383A",
         "UI_BORDER_STRONG": "#48484A", "UI_TEXT": "#FFFFFF", "UI_TEXT_2": "#EBEBF5",
-        "UI_MUTED": "#98989F", "UI_MUTED_2": "#8E8E93", "UI_ACCENT": "#0A84FF",
+        "UI_MUTED": "#98989F", "UI_MUTED_2": "#98989F", "UI_ACCENT": "#0A84FF",
         "UI_ACCENT_HOVER": "#5AAEFF", "UI_ACCENT_PRESS": "#0066D6",
         "UI_ACCENT_TINT": "#1E3A5F", "UI_ACCENT_LINE": "#2A6BB0", "UI_SEL_BG": "#3A5A80",
         "UI_HEAD_BG": "#2C2C2E", "UI_STRIPE": "#242426", "UI_SOFT": "#3A3A3C",
         "UI_DANGER": "#FF453A", "UI_DANGER_BG": "#5B211F", "UI_DANGER_LINE": "#8A332E",
         "UI_DANGER_HOVER": "#6E2A27", "UI_DANGER_PRESS": "#7A2F2C", "UI_HOVER": "#33415C",
         "UI_PRESS": "#2C3E57", "UI_SUCCESS": "#30D158", "UI_SIDE": "#161617",
-        "UI_SIDE_TEXT": "#EBEBF5", "UI_SIDE_ACTIVE_BG": "#3A3A3C"}
+        "UI_SIDE_TEXT": "#EBEBF5", "UI_SIDE_ACTIVE_BG": "#1E3A5F", "UI_SIDE_ACTIVE_TEXT": "#5AAEFF"}
     def _apply_dark_tokens(self):
         for _k, _v in self.THEME_DARK.items():
             setattr(type(self), _k, _v)
@@ -1504,6 +1505,10 @@ class App(tk.Tk):
             st.configure("ToolOutline.TButton", background=self.UI_ACCENT_TINT, foreground=self.UI_ACCENT,
                          bordercolor=self.UI_ACCENT_TINT, padding=(6, 5), relief="flat", borderwidth=0, focusthickness=0)
             st.map("ToolOutline.TButton", background=[("active", self.UI_HOVER), ("pressed", self.UI_PRESS)])
+            st.configure("Link.TButton", background=self.UI_SURFACE, foreground=self.UI_ACCENT,
+                         bordercolor=self.UI_SURFACE, padding=(8, 5), relief="flat", borderwidth=0, focusthickness=0)
+            st.map("Link.TButton", background=[("active", self.UI_ACCENT_TINT), ("pressed", self.UI_HOVER)],
+                   foreground=[("active", self.UI_ACCENT_PRESS), ("pressed", self.UI_ACCENT_PRESS)])  # v1.7.8 按钮三档之文字档: 无边浅底, 只给低频弱操作
             st.configure("Danger.TButton", background=self.UI_DANGER_BG, foreground=self.UI_DANGER, bordercolor=self.UI_DANGER_LINE,
                          padding=(10, 5), relief="solid", borderwidth=1, focusthickness=0)
             st.map("Danger.TButton", background=[("active", self.UI_DANGER_HOVER), ("pressed", self.UI_DANGER_PRESS)])
@@ -1611,7 +1616,7 @@ class App(tk.Tk):
         self._nav_items = {}
         self._nav_titles = {}
         _nav_pal = {"active": self.UI_SIDE_ACTIVE_BG, "hover": "#E8E8ED",
-                    "text": self.UI_SIDE_TEXT, "text_active": self.UI_TEXT}
+                    "text": self.UI_SIDE_TEXT, "text_active": self.UI_SIDE_ACTIVE_TEXT}
         def _nav(key, text, icn, cmd):
             _it = _NavItem(side, text=text, command=cmd, font=self._ui_font(10), bg=SIDE,
                            image=self._nav_icon(icn), palette=_nav_pal)
@@ -1706,7 +1711,7 @@ class App(tk.Tk):
                 {"label": self.t("import_text", "导入文本"), "command": self.import_txt},
                 {"label": self.t("export_text", "导出文本"), "command": self.export_txt},
             ])
-        _ops_more_btn = ttk.Button(act, text=self.t("more_ops", "更多操作") + " ▾", style="Outline.TButton",
+        _ops_more_btn = ttk.Button(act, text=self.t("more_ops", "更多操作") + " ▾", style="Link.TButton",
                                    command=lambda: _ops_more(_ops_more_btn))
         _ops_more_btn.pack(side="left", padx=3)
         # ---------- 白色卡片分区 (代替旧 LabelFrame) ----------
@@ -2045,20 +2050,20 @@ class App(tk.Tk):
         cv.bind("<Configure>", lambda e: cv.itemconfigure(win_id, width=e.width))
         cv.configure(yscrollcommand=sb.set)
         cv.pack(side="left", fill="both", expand=True); sb.pack(side="right", fill="y")
-        ttk.Checkbutton(frm, text=self.t("autorun", "开机自动运行"), variable=self.autorun_var, command=self._toggle_autorun).pack(anchor="w", pady=3)
-        lrow = ttk.Frame(frm); lrow.pack(fill="x", pady=3)
+        ttk.Checkbutton(frm, text=self.t("autorun", "开机自动运行"), variable=self.autorun_var, command=self._toggle_autorun).pack(anchor="w", pady=4)
+        lrow = ttk.Frame(frm); lrow.pack(fill="x", pady=4)
         ttk.Label(lrow, text=self.t("lang_label", "语言:")).pack(side="left")
         lang_box = ttk.Combobox(lrow, textvariable=self.lang_var, width=9, state="readonly", values=["Chinese", "English"])
         lang_box.pack(side="left", padx=4); lang_box.bind("<<ComboboxSelected>>", self._switch_language)
         ttk.Label(lrow, text=self.t("lang_restart_hint", "(重启后生效)"), foreground=self.UI_MUTED).pack(side="left")
-        trow = ttk.Frame(frm); trow.pack(fill="x", pady=3)
+        trow = ttk.Frame(frm); trow.pack(fill="x", pady=4)
         ttk.Label(trow, text=self.t("theme_label", "外观:")).pack(side="left")
         self._theme_var = tk.StringVar(value=self.cfg.get("Config", "Theme", fallback="light"))
         for txt, val in [(self.t("theme_light", "浅色"), "light"), (self.t("theme_dark", "深色"), "dark")]:
             ttk.Radiobutton(trow, text=txt, variable=self._theme_var, value=val,
                             command=self._switch_theme).pack(side="left", padx=4)
         ttk.Label(trow, text=self.t("lang_restart_hint", "(重启后生效)"), foreground=self.UI_MUTED).pack(side="left")
-        ttk.Checkbutton(frm, text=self.t("wave_sound", "提示音 (复制/粘贴成功时响一声)"), variable=self.wave_var, command=self._toggle_wave).pack(anchor="w", pady=3)
+        ttk.Checkbutton(frm, text=self.t("wave_sound", "提示音 (复制/粘贴成功时响一声)"), variable=self.wave_var, command=self._toggle_wave).pack(anchor="w", pady=4)
         mfrm = self._set_section(frm, self.t("mini_frame", "迷你窗口 (复制/粘贴时自动悬浮)"))
         mrow = ttk.Frame(mfrm); mrow.pack(fill="x", pady=4, padx=4)
         ttk.Label(mrow, text=self.t("mini_time", "悬浮显示时间(秒, 0=不显示):")).pack(side="left")
@@ -7344,7 +7349,7 @@ try {
                 not getattr(self, "_fx_rates", None) or time.time() - getattr(self, "_fx_fetched_at", 0) > 3600):
             self._fx_reload()  # 第一次打开自动拉一次; 之后数据超过 1 小时再打开也自动刷新 (免费源每日更新, 不必勤拉)
 
-    def _rounded_backing(self, frame, radius=10, fill="#FFFFFF", bg=None, border=None):
+    def _rounded_backing(self, frame, radius=12, fill="#FFFFFF", bg=None, border=None):
         """给方角卡片垫一层圆角底 (Jane 2026-11-27 全系统去直角): Canvas 铺满 frame 底层画圆角面+描边,
         frame 背景须先改成与外部一致, 内容内缩 >=5px 躲开圆角; 尺寸变化自动重绘"""
         if bg is None: bg = self.UI_BG
@@ -7370,13 +7375,14 @@ try {
         tk.Label(head, text=text, font=self._ui_font(12, True), background=bg, foreground=self.UI_TEXT).pack(side="left")
 
     def _set_section(self, parent, title):
-        """系统设置分区: 圆角描边卡 + 内置标题 (代替方角 LabelFrame), 返回内容区"""
+        """系统设置分区: 圆角描边卡 + 内置标题 (代替方角 LabelFrame), 返回内容区。
+        v1.7.8 按设计方案统一分区样式: 去掉蓝竖条 (与其它面板标题语言不一致), 标题用卡片
+        标题令牌 (TYPE card 11 加粗/UI_TEXT), 圆角与全局卡片令牌 R_CARD 对齐, 间距走阶梯。"""
         outer = tk.Frame(parent, background=self.UI_BG)
-        outer.pack(fill="x", pady=(8, 2))
-        self._rounded_backing(outer, radius=10, fill=self.UI_BG)
-        _trow = tk.Frame(outer, background=self.UI_BG); _trow.pack(anchor="w", fill="x", padx=12, pady=(8, 2))
-        tk.Frame(_trow, background=self.UI_ACCENT, width=4, height=14).pack(side="left", pady=1)
-        tk.Label(_trow, text=title, font=self._ui_font(10, True), background=self.UI_BG, foreground=self.UI_TEXT_2).pack(side="left", padx=(6, 0))
+        outer.pack(fill="x", pady=(10, 2))
+        self._rounded_backing(outer, radius=self.R_CARD, fill=self.UI_BG)
+        _trow = tk.Frame(outer, background=self.UI_BG); _trow.pack(anchor="w", fill="x", padx=12, pady=(10, 4))
+        tk.Label(_trow, text=title, font=self._ui_font(self.TYPE["card"], True), background=self.UI_BG, foreground=self.UI_TEXT).pack(side="left")
         inner = tk.Frame(outer, background=self.UI_BG)
         inner.pack(fill="x", padx=12, pady=(0, 10))
         return inner
@@ -8325,7 +8331,7 @@ try {
             ccv.bind("<Configure>", draw_card_round)
             trow2 = tk.Frame(card, background=W); trow2.pack(fill="x", padx=14, pady=(12, 0))
             tk.Label(trow2, text=name, font=self._ui_font(13, True), background=W, foreground=self.UI_ACCENT if idx == 0 else self.UI_TEXT).pack(side="left")
-            sh = tk.Label(trow2, text=self.t("clk_share", "分享"), font=self._ui_font(9), background=W, foreground=self.UI_MUTED, cursor="hand2")
+            sh = tk.Label(trow2, text=self.t("clk_share", "分享"), font=self._ui_font(9), background=W, foreground=self.UI_MUTED, cursor="hand2", padx=6, pady=3)
             sh.pack(side="right")
             sh.bind("<Enter>", lambda e, w=sh: w.configure(foreground=self.UI_ACCENT))
             sh.bind("<Leave>", lambda e, w=sh: w.configure(foreground=self.UI_MUTED))
@@ -8346,10 +8352,10 @@ try {
             wl.pack(side="left", padx=(5, 0))
             dl2 = tk.Label(wrow, text="", font=self._ui_font(11), background=W, foreground=self.UI_MUTED)
             dl2.pack(side="left", padx=(4, 0))
-            hl = tk.Label(card, text="", font=self._ui_font(10), background=W, foreground="#C44536")
-            hl.pack(anchor="w", padx=14, pady=(3, 0))
+            hl = tk.Label(card, text="", font=self._ui_font(10), background=W, foreground=self.UI_ACCENT)
+            hl.pack(anchor="w", padx=12, pady=(3, 0))
             tip = tk.Label(card, text="", font=self._ui_font(9), background=W, foreground="#B26A00", wraplength=300, justify="left")
-            tip.pack(anchor="w", padx=14, pady=(3, 12))
+            tip.pack(anchor="w", padx=12, pady=(3, 12))
             tz = None if tzname is None else self._clock_tz(tzname, stdh)
             items.append((tz, tl, dl, fl, pdot, plab))
             wkey = tzname if tzname is not None else "__local__"
@@ -9252,7 +9258,26 @@ try {
         self._ct_xy = (x + 12, y + 16)
         self._ct_reposition()
         win.bind("<Escape>", lambda e: self._close_copy_trans())
-        win.after(20000, lambda: win.winfo_exists() and not getattr(self, "_ct_keep", False) and self._close_copy_trans())
+        self._ct_hover = False
+        win.bind("<Enter>", lambda e: setattr(self, "_ct_hover", True))
+        def _ct_leave(_e=None):
+            try:  # 在子控件间移动也会触发 Leave: 指针确实移出卡片范围才算离开
+                px, py = win.winfo_pointerxy()
+                wx, wy = win.winfo_rootx(), win.winfo_rooty()
+                if wx <= px <= wx + win.winfo_width() and wy <= py <= wy + win.winfo_height(): return
+            except Exception: pass
+            self._ct_hover = False
+        win.bind("<Leave>", _ct_leave)
+        win.after(20000, lambda: self._ct_autoclose_check())
+    def _ct_autoclose_check(self):
+        """自动关卡到点检查 (better-accessibility: 带操作的提示不该在用户正用时关掉):
+        已点智能回复 (_ct_keep) 就不再自动关; 鼠标还悬停在卡上就 5 秒后再看。"""
+        win = getattr(self, "_copy_trans_win", None)
+        if win is None or not win.winfo_exists(): return
+        if getattr(self, "_ct_keep", False): return
+        if getattr(self, "_ct_hover", False):
+            win.after(5000, lambda: self._ct_autoclose_check()); return
+        self._close_copy_trans()
 
     def _copy_trans_fill(self, res):
         win = getattr(self, "_copy_trans_win", None)
@@ -9439,12 +9464,12 @@ try {
             if not self.cfg.has_section("Config"): self.cfg.add_section("Config")
             self.cfg.set("Config", "DownloadAsk", "1" if ask_var.get() else "0"); self.save_config()
         ttk.Checkbutton(row2b, text=self.t("dl_ask", "每次下载前弹出选择保存位置 (可存到桌面或任意文件夹); 不勾选 = 一直保存到上面这个文件夹"), variable=ask_var, command=on_ask_toggle, style="Card.TCheckbutton").pack(side="left")
-        ckfile_btn = ttk.Button(row2b, text=self.t("dl_cookies_import", "导入登录文件"), style="Outline.TButton")
+        ckfile_btn = ttk.Button(row2b, text=self.t("dl_cookies_import", "导入登录文件"))
         ckfile_btn.pack(side="left", padx=(12, 0))
         ckfile_var = tk.StringVar(value="")
         tk.Label(row2b, textvariable=ckfile_var, font=self._ui_font(8), background=W, foreground=self.UI_MUTED).pack(side="left", padx=(6, 0))
         row3 = ttk.Frame(card, style="Card.TFrame"); row3.pack(fill="x", padx=12, pady=(6, 2))
-        info_btn = ttk.Button(row3, text=self.t("dl_parse", "解析"), style="Outline.TButton")
+        info_btn = ttk.Button(row3, text=self.t("dl_parse", "解析"))
         info_btn.pack(side="left")
         dl_btn = ttk.Button(row3, text=self.t("dl_start", "开始下载"), style="Accent.TButton")
         dl_btn.pack(side="left", padx=(8, 0))
@@ -9453,7 +9478,9 @@ try {
         bar = ttk.Progressbar(card, mode="determinate", maximum=100)
         bar.pack(fill="x", padx=12, pady=(6, 0))
         st_var = tk.StringVar(value=self.t("dl_hint", "把在 App 里复制的分享链接粘贴进来 (整段分享文案也行, 会自动提取链接), 点「开始下载」。"))
-        tk.Label(card, textvariable=st_var, font=self._ui_font(9), background=W, foreground=self.UI_MUTED, wraplength=720, justify="left").pack(anchor="w", padx=12, pady=(2, 2))
+        st_lbl = tk.Label(card, textvariable=st_var, font=self._ui_font(9), background=W, foreground=self.UI_MUTED, wraplength=720, justify="left")
+        st_lbl.pack(anchor="w", padx=12, pady=(2, 2))
+        bar.pack_forget()  # v1.7.8: 进度条只在忙碌时出现 (set_busy 控制), 空闲不再留一条空灰带
         # 解析结果画廊 (v1.7.6, 用户要求): 解析成功后把每个文件列成缩略图卡 — 每张图下有单独下载键,
         # 也可勾选后一键批量下载; 下面原来的列表保留作下载记录 (高度让位给画廊)。
         gallery = {"items": [], "cards": [], "photos": [], "cols": None, "title": "", "site": ""}
@@ -9461,7 +9488,7 @@ try {
         gal_all_var = tk.BooleanVar(value=True)
         gal_all_ck = ttk.Checkbutton(gal_bar, text=self.t("dl_sel_all", "全选"), variable=gal_all_var, style="Card.TCheckbutton")
         gal_all_ck.pack(side="left")
-        gal_batch_btn = ttk.Button(gal_bar, text=self.t("dl_batch", "批量下载选中"), style="Outline.TButton")
+        gal_batch_btn = ttk.Button(gal_bar, text=self.t("dl_batch", "批量下载选中"))
         gal_batch_btn.pack(side="left", padx=(8, 0))
         gal_hint = tk.Label(gal_bar, text="", font=self._ui_font(8), background=W, foreground=self.UI_MUTED)
         gal_hint.pack(side="left", padx=(8, 0))
@@ -9472,6 +9499,9 @@ try {
         gal_sb.pack(side="right", fill="y"); gal_cv.pack(side="left", fill="both", expand=True)
         gal_inner = tk.Frame(gal_cv, background=W)
         gal_win = gal_cv.create_window((0, 0), window=gal_inner, anchor="nw")
+        gal_empty = tk.Label(gal_inner, text=self.t("dl_empty_hint", "粘贴链接点「开始下载」, 解析出的图片/视频会显示在这里"), font=self._ui_font(9), background=W, foreground=self.UI_MUTED)
+        gal_empty.grid(row=0, column=0, padx=8, pady=10, sticky="nw")  # v1.7.8 空状态: 画廊为空时给一行引导, 有结果后隐藏 (show_gallery 控制)
+        gal_sb.pack_forget()  # 空画廊不常驻滚动条, 有卡片时再显示
         def _gal_regrid():
             cards = gallery["cards"]
             if not cards: return
@@ -9497,7 +9527,7 @@ try {
         cap_title_var = tk.StringVar(value="")
         tk.Label(cap_bar, textvariable=cap_title_var, font=self._ui_font(9, True), background=W, foreground=self.UI_TEXT_2,
                  wraplength=560, justify="left", anchor="w").pack(side="left", fill="x", expand=True, padx=(4, 4))
-        cap_copy_title_btn = ttk.Button(cap_bar, text=self.t("dl_copy_title", "复制标题"), style="Outline.TButton")
+        cap_copy_title_btn = ttk.Button(cap_bar, text=self.t("dl_copy_title", "复制标题"), style="Link.TButton")
         cap_copy_title_btn.pack(side="right")
         cap_row = ttk.Frame(card, style="Card.TFrame"); cap_row.pack(fill="x", padx=12, pady=(2, 2))
         ttk.Label(cap_row, text=self.t("dl_cap_desc", "文案:"), style="Card.TLabel").pack(side="left", anchor="n")
@@ -9505,7 +9535,7 @@ try {
                            wrap="word", relief="flat", highlightthickness=1, highlightbackground=self.UI_BORDER,
                            highlightcolor=self.UI_BORDER, state="disabled")
         cap_text.pack(side="left", fill="x", expand=True, padx=(4, 4))
-        cap_copy_desc_btn = ttk.Button(cap_row, text=self.t("dl_copy_desc", "复制文案"), style="Outline.TButton")
+        cap_copy_desc_btn = ttk.Button(cap_row, text=self.t("dl_copy_desc", "复制文案"), style="Link.TButton")
         cap_copy_desc_btn.pack(side="right", anchor="n")
         caption = {"title": "", "desc": ""}
         def show_caption(title, desc):
@@ -9532,6 +9562,10 @@ try {
         state = {"busy": False}
         def set_busy(b):
             state["busy"] = b
+            try:
+                if b: bar.pack(fill="x", padx=12, pady=(6, 0), before=st_lbl)
+                else: bar.pack_forget()
+            except Exception: pass
             for b_ in (info_btn, dl_btn):
                 try: b_.state(["disabled"] if b else ["!disabled"])
                 except Exception: pass
@@ -9684,6 +9718,9 @@ try {
             """解析成功后 (主线程调用) 把文件列成缩略图卡: 图卡 + 名称 + 勾选 + 单张下载键。"""
             for c in gallery["cards"]: c.destroy()
             gallery.update(items=items, cards=[], photos=[], cols=None, title=title, site=site)
+            if items:
+                gal_empty.grid_forget()
+                if not gal_sb.winfo_ismapped(): gal_sb.pack(side="right", fill="y", before=gal_cv)
             gal_hint.configure(text=f"{title[:40]} · {site} · {len(items)} {self.t('dl_files_unit', '个文件')}")
             for idx, it in enumerate(items):
                 card_i = tk.Frame(gal_inner, background=W)
@@ -10629,11 +10666,11 @@ try {
                 hint.pack(pady=16); rows.append(hint)
                 sug = tk.Frame(inner, background=CHAT_BG); sug.pack(); rows.append(sug)  # GPT 式建议行: 空对话时给两个最常用的起手动作
                 def sug_row(text, cmd):
-                    lb = tk.Label(sug, text=text, font=self._ui_font(10), background=CHAT_BG, foreground=self.UI_MUTED, cursor="hand2")
-                    lb.pack(anchor="w", pady=5)
+                    lb = tk.Label(sug, text=text, font=self._ui_font(10), background=self.UI_SOFT, foreground=self.UI_TEXT_2, cursor="hand2", padx=12, pady=7)
+                    lb.pack(anchor="w", pady=4)
                     lb.bind("<Button-1>", lambda e: cmd())
-                    lb.bind("<Enter>", lambda e: lb.configure(foreground=self.UI_ACCENT))
-                    lb.bind("<Leave>", lambda e: lb.configure(foreground=self.UI_MUTED))
+                    lb.bind("<Enter>", lambda e: lb.configure(background=self.UI_HOVER))
+                    lb.bind("<Leave>", lambda e: lb.configure(background=self.UI_SOFT))
                 sug_row("🖼  " + self.t("ai_sug_image", "看图提问 — 截图或选一张图问 AI"), lambda: pick_image_dialog())
                 sug_row("✍  " + self.t("ai_sug_write", "撰写或编辑 — 让 AI 帮你写、帮你改"), lambda: (inp.insert("1.0", self.t("ai_write_prefix", "帮我写: ")), inp.focus_set()))
         def show_typing():
