@@ -33,3 +33,29 @@ class UiThemeV174Tests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class UiPhase2Tests(unittest.TestCase):
+    """UI 二期: 四个主面板的令牌收敛。"""
+    @classmethod
+    def setUpClass(cls): cls.src = TEXT
+
+    def _span(self, startpat):
+        lines = self.src.splitlines()
+        s = next(i for i, l in enumerate(lines) if startpat in l)
+        e = next(i for i in range(s + 1, len(lines)) if lines[i].startswith("    def "))
+        return "\n".join(lines[s:e])
+
+    def test_fx_refresh_is_text_link_not_boxed_button(self):
+        self.assertNotIn("refresh_btn = ttk.Button(head", self._span("def _build_fx_panel"))
+        self.assertIn('refr = tk.Label(head, text=self.t("fx_refresh"', self._span("def _build_fx_panel"))
+
+    def test_clock_panel_no_hardcoded_white(self):
+        self.assertNotIn('"#FFFFFF"', self._span("def _build_clock_panel"))
+        self.assertNotIn('"#3D4756"', self._span("def _build_clock_panel"))
+
+    def test_trans_panel_no_hardcoded_white(self):
+        self.assertNotIn('"#FFFFFF"', self._span("def _build_texttrans_panel"))
+
+    def test_ai_panel_danger_and_accent_are_tokens(self):
+        self.assertNotIn('"#D9534F"', self.src)
+        self.assertIn("SIDE_BG = self.UI_SIDE", self._span("def _build_ai_panel"))

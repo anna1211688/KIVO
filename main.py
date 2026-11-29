@@ -7381,8 +7381,11 @@ try {
         back.bind("<Button-1>", lambda e: self._show_main_view())
         back.bind("<Enter>", lambda e: back.configure(foreground=self.UI_ACCENT))
         back.bind("<Leave>", lambda e: back.configure(foreground=self.UI_MUTED))
-        refresh_btn = ttk.Button(head, text=self.t("fx_refresh", "刷新"), command=lambda: reload())
-        refresh_btn.pack(side="right", padx=(0, 10))
+        refr = tk.Label(head, text=self.t("fx_refresh", "刷新"), font=self._ui_font(9), background=self.UI_BG, foreground=self.UI_MUTED, cursor="hand2")
+        refr.pack(side="right", padx=(0, 12))
+        refr.bind("<Button-1>", lambda e: reload())
+        refr.bind("<Enter>", lambda e: None if state["loading"] else refr.configure(foreground=self.UI_ACCENT))
+        refr.bind("<Leave>", lambda e: None if state["loading"] else refr.configure(foreground=self.UI_MUTED))
         status_var = tk.StringVar(value=self.t("fx_fetching", "正在获取最新汇率…"))
         # ---- 换算卡 ----
         card = tk.Frame(panel, background=self.UI_BG)
@@ -7462,7 +7465,7 @@ try {
         def reload():
             if state["loading"]: return
             state["loading"] = True
-            refresh_btn.configure(state="disabled")
+            refr.configure(foreground=self.UI_MUTED_2, cursor="arrow")  # 文字链没有 disabled 态: 加载中置浅灰+普通光标 (reload 本身有 loading 守卫)
             status_var.set(self.t("fx_fetching", "正在获取最新汇率…"))
             import threading
             def work():
@@ -7473,7 +7476,7 @@ try {
                         self._fx_rates = rates
                         self._fx_fetched_at = time.time()
                         if not panel.winfo_exists(): return
-                        refresh_btn.configure(state="normal")
+                        refr.configure(foreground=self.UI_MUTED, cursor="hand2")
                         upd_var.set(f"{self.t('fx_updated', '更新时间')}: {upd}" if upd else "")
                         status_var.set(self.t("fx_source", "数据来源: open.er-api.com (免费接口, 每日更新)"))
                         fill_table(); convert()
@@ -7483,7 +7486,7 @@ try {
                     def fail():
                         state["loading"] = False
                         if not panel.winfo_exists(): return
-                        refresh_btn.configure(state="normal")
+                        refr.configure(foreground=self.UI_MUTED, cursor="hand2")
                         status_var.set(f"{self.t('fx_failed', '获取汇率失败')}: {msg}")
                     self._ui_queue.put(fail)
             threading.Thread(target=work, daemon=True).start()
@@ -8115,15 +8118,15 @@ try {
         edit.bind("<Enter>", lambda e: edit.configure(foreground=self.UI_ACCENT))
         edit.bind("<Leave>", lambda e: edit.configure(foreground=self.UI_MUTED))
         conv = tk.Frame(panel, background=self.UI_BG); conv.pack(side="bottom", fill="x", padx=10, pady=(2, 10))
-        self._rounded_backing(conv, radius=10, fill="#FFFFFF")
-        tk.Label(conv, text=self.t("clk_conv", "约时间换算"), font=self._ui_font(10, True), background="#FFFFFF", foreground=self.UI_TEXT_2).pack(anchor="w", padx=12, pady=(8, 2))
-        crow = tk.Frame(conv, background="#FFFFFF"); crow.pack(fill="x", padx=12, pady=(0, 2))
-        tk.Label(crow, text=self.t("clk_conv_city", "对方城市:"), font=self._ui_font(9), background="#FFFFFF", foreground=self.UI_TEXT).pack(side="left")
+        self._rounded_backing(conv, radius=10, fill=self.UI_SURFACE)
+        tk.Label(conv, text=self.t("clk_conv", "约时间换算"), font=self._ui_font(10, True), background=self.UI_SURFACE, foreground=self.UI_TEXT_2).pack(anchor="w", padx=12, pady=(8, 2))
+        crow = tk.Frame(conv, background=self.UI_SURFACE); crow.pack(fill="x", padx=12, pady=(0, 2))
+        tk.Label(crow, text=self.t("clk_conv_city", "对方城市:"), font=self._ui_font(9), background=self.UI_SURFACE, foreground=self.UI_TEXT).pack(side="left")
         conv_cities = list(self._clock_selected())
         self._conv_tzs = {n: self._clock_tz(tzn, h) for n, tzn, h in conv_cities}
         self._conv_city_var = tk.StringVar(value=conv_cities[0][0] if conv_cities else "")
         ttk.Combobox(crow, textvariable=self._conv_city_var, values=[n for n, _t, _h in conv_cities], width=10, state="readonly").pack(side="left", padx=(4, 10))
-        tk.Label(crow, text=self.t("clk_conv_at", "我的时间:"), font=self._ui_font(9), background="#FFFFFF", foreground=self.UI_TEXT).pack(side="left")
+        tk.Label(crow, text=self.t("clk_conv_at", "我的时间:"), font=self._ui_font(9), background=self.UI_SURFACE, foreground=self.UI_TEXT).pack(side="left")
         from datetime import datetime as _dtm, timedelta as _td
         _tmr = _dtm.now() + _td(days=1)
         self._conv_date = tk.StringVar(value=_tmr.strftime("%Y-%m-%d"))
@@ -8141,7 +8144,7 @@ try {
                 self.clipboard_clear(); self.clipboard_append(m)
                 self._conv_result.set(self.t("clk_conv_copied", "确认句已复制, 去粘贴发送吧") + f" ({lbl})")
         ttk.Button(crow, text=self.t("clk_conv_copy", "复制确认句"), command=_conv_copy).pack(side="left", padx=(8, 0))
-        tk.Label(crow, text=self.t("clk_conv_mode", "复制:"), font=self._ui_font(9), background="#FFFFFF", foreground=self.UI_MUTED).pack(side="left", padx=(10, 0))
+        tk.Label(crow, text=self.t("clk_conv_mode", "复制:"), font=self._ui_font(9), background=self.UI_SURFACE, foreground=self.UI_MUTED).pack(side="left", padx=(10, 0))
         _mode_saved = (self.cfg.get("Config", "ConvCopyMode", fallback="both") or "both").strip()
         _mode_lbl = {"en": self.t("clk_conv_en", "只英文"), "zh": self.t("clk_conv_zh", "只中文")}.get(_mode_saved, self.t("clk_conv_both", "双语"))
         self._conv_mode_var = tk.StringVar(value=_mode_lbl)
@@ -8157,9 +8160,9 @@ try {
             except Exception: pass
         _mode_box.bind("<<ComboboxSelected>>", _save_conv_mode)
         self._conv_result = tk.StringVar(value="")
-        tk.Label(conv, textvariable=self._conv_result, font=self._ui_font(9), background="#FFFFFF", foreground=self.UI_TEXT).pack(anchor="w", padx=12)
+        tk.Label(conv, textvariable=self._conv_result, font=self._ui_font(9), background=self.UI_SURFACE, foreground=self.UI_TEXT).pack(anchor="w", padx=12)
         self._conv_warn = tk.StringVar(value="")
-        tk.Label(conv, textvariable=self._conv_warn, font=self._ui_font(9), background="#FFFFFF", foreground="#D64545").pack(anchor="w", padx=12, pady=(0, 6))
+        tk.Label(conv, textvariable=self._conv_warn, font=self._ui_font(9), background=self.UI_SURFACE, foreground="#D64545").pack(anchor="w", padx=12, pady=(0, 6))
         self._conv_msg = ""
         scv = tk.Canvas(panel, background=self.UI_BG, highlightthickness=0, borderwidth=0); self._clock_scv = scv
         ssb = ttk.Scrollbar(panel, orient="vertical", command=scv.yview)
@@ -8186,7 +8189,7 @@ try {
                 w, h = cv_.winfo_width(), cv_.winfo_height()
                 if w < 12 or h < 12: return
                 cv_.delete("rr")
-                pid = cv_.create_polygon(_rrect_pts(w - 2, h - 2, 12), smooth=True, fill="#FFFFFF", outline=self.UI_BORDER, tags="rr")
+                pid = cv_.create_polygon(_rrect_pts(w - 2, h - 2, 12), smooth=True, fill=self.UI_SURFACE, outline=self.UI_BORDER, tags="rr")
                 cv_.move(pid, 1, 1)
             ccv.bind("<Configure>", draw_card_round)
             trow2 = tk.Frame(card, background=W); trow2.pack(fill="x", padx=14, pady=(12, 0))
@@ -8208,7 +8211,7 @@ try {
             plab.pack(side="left", padx=(3, 0))
             wrow = tk.Frame(card, background=W); wrow.pack(anchor="w", padx=12, pady=(4, 0))
             il = tk.Label(wrow, background=W); il.pack(side="left")
-            wl = tk.Label(wrow, text="", font=self._ui_font(15, True), background=W, foreground="#3D4756")
+            wl = tk.Label(wrow, text="", font=self._ui_font(15, True), background=W, foreground=self.UI_TEXT_2)
             wl.pack(side="left", padx=(5, 0))
             dl2 = tk.Label(wrow, text="", font=self._ui_font(11), background=W, foreground=self.UI_MUTED)
             dl2.pack(side="left", padx=(4, 0))
@@ -8249,11 +8252,11 @@ try {
         self._clock_hol_dates = {}
         # 日历 (本地月历, 在卡片区下方; 跟随滚动区一起滚)
         calf = tk.Frame(inner, background=self.UI_BG); calf.pack(fill="x", padx=2, pady=(2, 4))
-        self._rounded_backing(calf, radius=10, fill="#FFFFFF")
-        chead = tk.Frame(calf, background="#FFFFFF"); chead.pack(fill="x", padx=12, pady=(10, 2))
-        tk.Label(chead, text=self.t("clk_cal", "日历"), font=self._ui_font(11, True), background="#FFFFFF", foreground=self.UI_TEXT).pack(side="left")
+        self._rounded_backing(calf, radius=10, fill=self.UI_SURFACE)
+        chead = tk.Frame(calf, background=self.UI_SURFACE); chead.pack(fill="x", padx=12, pady=(10, 2))
+        tk.Label(chead, text=self.t("clk_cal", "日历"), font=self._ui_font(11, True), background=self.UI_SURFACE, foreground=self.UI_TEXT).pack(side="left")
         self._cal_title = tk.StringVar(value="")
-        tk.Label(chead, textvariable=self._cal_title, font=self._ui_font(10), background="#FFFFFF", foreground=self.UI_MUTED).pack(side="left", padx=8)
+        tk.Label(chead, textvariable=self._cal_title, font=self._ui_font(10), background=self.UI_SURFACE, foreground=self.UI_MUTED).pack(side="left", padx=8)
         def _cal_shift(delta):
             from datetime import date as _d
             y, m = getattr(self, "_cal_ym", None) or (_d.today().year, _d.today().month)
@@ -8263,15 +8266,15 @@ try {
         def _cal_home():
             self._cal_ym = None; self._cal_render()
         for txt, cmd in (("›", lambda: _cal_shift(1)), ("‹", lambda: _cal_shift(-1))):
-            lb = tk.Label(chead, text=txt, font=self._ui_font(13, True), background="#FFFFFF", foreground=self.UI_MUTED, cursor="hand2")
+            lb = tk.Label(chead, text=txt, font=self._ui_font(13, True), background=self.UI_SURFACE, foreground=self.UI_MUTED, cursor="hand2")
             lb.pack(side="right", padx=4); lb.bind("<Button-1>", lambda e, f=cmd: f())
             lb.bind("<Enter>", lambda e, w=lb: w.configure(foreground=self.UI_ACCENT))
             lb.bind("<Leave>", lambda e, w=lb: w.configure(foreground=self.UI_MUTED))
-        hb = tk.Label(chead, text=self.t("clk_today_btn", "回到今天"), font=self._ui_font(9), background="#FFFFFF", foreground=self.UI_MUTED, cursor="hand2")
+        hb = tk.Label(chead, text=self.t("clk_today_btn", "回到今天"), font=self._ui_font(9), background=self.UI_SURFACE, foreground=self.UI_MUTED, cursor="hand2")
         hb.pack(side="right", padx=4); hb.bind("<Button-1>", lambda e: _cal_home())
         hb.bind("<Enter>", lambda e: hb.configure(foreground=self.UI_ACCENT))
         hb.bind("<Leave>", lambda e: hb.configure(foreground=self.UI_MUTED))
-        self._cal_grid = tk.Frame(calf, background="#FFFFFF"); self._cal_grid.pack(fill="x", padx=12, pady=(2, 10))
+        self._cal_grid = tk.Frame(calf, background=self.UI_SURFACE); self._cal_grid.pack(fill="x", padx=12, pady=(2, 10))
         self._cal_ym = None
         self._cal_render()
 
@@ -8731,11 +8734,11 @@ try {
                 w, h = cv.winfo_width(), cv.winfo_height()
                 if w < 12 or h < 12: return
                 cv.delete("rr")
-                pid = cv.create_polygon(_rrect_pts(w - 2, h - 2, 12), smooth=True, fill="#FFFFFF", outline=self.UI_BORDER, tags="rr")
+                pid = cv.create_polygon(_rrect_pts(w - 2, h - 2, 12), smooth=True, fill=self.UI_SURFACE, outline=self.UI_BORDER, tags="rr")
                 cv.move(pid, 1, 1)
             cv.bind("<Configure>", draw_round)
-            tk.Label(col, text=title, font=self._ui_font(9, True), background="#FFFFFF", foreground=self.UI_MUTED).pack(anchor="w", padx=14, pady=(7, 0))
-            t = tk.Text(col, wrap="word", font=self._ui_font(11), background="#FFFFFF", foreground=self.UI_TEXT,
+            tk.Label(col, text=title, font=self._ui_font(9, True), background=self.UI_SURFACE, foreground=self.UI_MUTED).pack(anchor="w", padx=14, pady=(7, 0))
+            t = tk.Text(col, wrap="word", font=self._ui_font(11), background=self.UI_SURFACE, foreground=self.UI_TEXT,
                         relief="flat", borderwidth=0, highlightthickness=0, padx=8, pady=6, height=10)
             t.pack(fill="x", padx=6, pady=(0, 6))
             return col, t
@@ -9461,7 +9464,7 @@ try {
         self._ai_project_view = None      # 侧边栏项目视图: None=全部对话, 否则正在看的项目 id
         self._ai_project_tab = "chats"    # 项目视图页签: chats / sources
         # ---- 左侧边栏: 新对话 + 最近对话 (侧边的功能入口按钮已按 Jane 要求去掉, 功能本身保留: AI 设置在系统设置里, 看图翻译在截图工具栏/贴图菜单, 智能回复 Shift+F4) ----
-        SIDE_BG = "#F5F5F7"
+        SIDE_BG = self.UI_SIDE
         side = tk.Frame(panel, background=SIDE_BG, width=224); side.pack(side="left", fill="y"); side.pack_propagate(False)
         tk.Frame(panel, background=self.UI_BORDER, width=1).pack(side="left", fill="y")
         chatcol = tk.Frame(panel, background=CHAT_BG); chatcol.pack(side="left", fill="both", expand=True)
@@ -9512,11 +9515,11 @@ try {
             d.polygon([(10, 38), (13, 27), (33, 7), (41, 15), (21, 35)], outline="#64748B", width=4)
             d.line([13, 27, 21, 35], fill="#64748B", width=4)
         def _draw_trash(d):
-            d.rectangle([14, 15, 34, 43], outline="#D9534F", width=4)
-            d.line([9, 15, 39, 15], fill="#D9534F", width=4)
-            d.line([19, 15, 21, 7, 27, 7, 29, 15], fill="#D9534F", width=4)
-            d.line([20, 22, 20, 36], fill="#D9534F", width=4)
-            d.line([28, 22, 28, 36], fill="#D9534F", width=4)
+            d.rectangle([14, 15, 34, 43], outline=self.UI_DANGER, width=4)
+            d.line([9, 15, 39, 15], fill=self.UI_DANGER, width=4)
+            d.line([19, 15, 21, 7, 27, 7, 29, 15], fill=self.UI_DANGER, width=4)
+            d.line([20, 22, 20, 36], fill=self.UI_DANGER, width=4)
+            d.line([28, 22, 28, 36], fill=self.UI_DANGER, width=4)
         def _draw_image(d):
             d.rectangle([7, 9, 41, 39], outline="#64748B", width=4)
             d.ellipse([13, 14, 21, 22], outline="#64748B", width=3)
@@ -9604,14 +9607,14 @@ try {
         def _chip_icon(draw_fn, on=False):
             # 豆包式小方片: 浅蓝圆角方底 + 蓝图标; 激活态 (点赞/点踩选中) 蓝底白图标
             from PIL import ImageDraw as _ID2
-            chip_bg = "#007AFF" if on else "#E9F2FD"
+            chip_bg = self.UI_ACCENT if on else "#E9F2FD"
             big = Image.new("RGBA", (84, 84), (0, 0, 0, 0))
             _ID2.Draw(big).rounded_rectangle([2, 2, 82, 82], radius=24, fill=chip_bg)
             g = Image.new("RGBA", (48, 48), (0, 0, 0, 0))
             if draw_fn is _draw_copy:
-                draw_fn(_ID2.Draw(g), "#FFFFFF" if on else "#007AFF", fill=chip_bg)
+                draw_fn(_ID2.Draw(g), "#FFFFFF" if on else self.UI_ACCENT, fill=chip_bg)
             else:
-                draw_fn(_ID2.Draw(g), "#FFFFFF" if on else "#007AFF")
+                draw_fn(_ID2.Draw(g), "#FFFFFF" if on else self.UI_ACCENT)
             big.alpha_composite(g.resize((52, 52), Image.LANCZOS), (16, 16))
             return ImageTk.PhotoImage(big.resize((28, 28), Image.LANCZOS))
         self._ai_chip_icons = {"copy": _chip_icon(_draw_copy), "speak": _chip_icon(_draw_speak),

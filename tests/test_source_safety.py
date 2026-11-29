@@ -465,7 +465,7 @@ class AiPanelBatch1Tests(unittest.TestCase):
 
     def test_ai_sidebar_224_blue_gray(self):
         body = method_text("_build_ai_panel")
-        self.assertIn('SIDE_BG = "#F5F5F7"', body)   # Sonoma: 会话列用苹果灰, 与主内容底分层
+        self.assertIn("SIDE_BG = self.UI_SIDE", body)   # Sonoma: 会话列用苹果灰与主内容底分层; 2026-11-29 UI 二期改走令牌 (浅色同值 #F5F5F7, 深色自适应)
         self.assertIn("width=224", body)
 
     def test_bubble_width_adaptive(self):
