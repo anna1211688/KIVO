@@ -650,7 +650,7 @@ class AiModelCenterLayoutTests(unittest.TestCase):
         self.assertIn("for svc_key in self._AI_PRESETS:", body)
         self.assertIn('columns = ("provider", "model", "status", "default")', body)
         self.assertIn("store[svc_key]", body)
-        self.assertIn("self._save_ai_settings(cur[\"service\"], store, routes)", body)
+        self.assertIn("self._save_ai_settings(cur[\"service\"], store, routes, clear_keys)", body)  # v1.7.10: 清除密钥名单一并传给保存
 
     def test_model_center_persists_multi_model_profiles_and_management_actions(self):
         body = method_text("_build_ai_form")

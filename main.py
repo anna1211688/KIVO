@@ -5831,13 +5831,14 @@ try {
     def _ai_store(self):
         """AI 设置窗打开时把四家服务的已存值都读出来 (切来切去互不丢失)"""
         return {k: [c["key"], c["model"], c["base"]] for k in self._AI_PRESETS for c in [self._ai_cfg(k)]}
-    def _save_ai_settings(self, active_svc, store, routes=None):
+    def _save_ai_settings(self, active_svc, store, routes=None, clear_keys=None):
         """把四家服务的值分别存好, 再把当前服务镜像到通用 ApiKey/Model/BaseUrl, 最后落盘;
-        routes 给了就一并存分工 ({RouteChat: 服务键或空串}, 空串=跟随当前服务)"""
+        routes 给了就一并存分工 ({RouteChat: 服务键或空串}, 空串=跟随当前服务);
+        clear_keys 里的服务商是用户点了「清除密钥」的, 故意存空 (与留空保旧值的加固区分)。"""
         if not self.cfg.has_section("AI"): self.cfg.add_section("AI")
         for svc, (k, m, b) in store.items():
             pre = svc.capitalize()
-            if not (k or "").strip():
+            if not (k or "").strip() and svc not in (clear_keys or ()):
                 # 密钥框留空 = 不改动 (v1.7.10 加固, 用户报: 改模型名保存后谷歌 Key 没了):
                 # 保存会把全部服务商一起写回, 任一家的 Key 框当时是空的 (没加载出来/切页签丢了)
                 # 就会把已存的 Key 覆盖成空、服务直接调不通。留空一律保留已存值 (含旧版镜像 ApiKey)。
@@ -6539,6 +6540,10 @@ try {
         svc.grid(row=1, column=1, sticky="w", pady=6)
         ttk.Label(provider_tab, text="API Key:").grid(row=2, column=0, sticky="e", padx=8, pady=4)
         ttk.Entry(provider_tab, textvariable=key_var, width=42, show="*").grid(row=2, column=1, sticky="w", pady=4)
+        clear_keys = set()  # 点了「清除密钥」的服务商: 保存时故意存空 (其余留空=保留已存 Key, 见 _save_ai_settings)
+        def clear_key():
+            clear_keys.add(cur["service"]); key_var.set("")
+        ttk.Button(provider_tab, text=self.t("ai_mc_clear_key", "清除密钥"), command=clear_key).grid(row=2, column=2, sticky="w", padx=6, pady=4)
         ttk.Label(provider_tab, text=self.t("ai_mc_model", "模型:")).grid(row=3, column=0, sticky="e", padx=8, pady=4)
         model_box = ttk.Combobox(provider_tab, textvariable=model_var, width=38, state="normal")
         model_box.grid(row=3, column=1, sticky="w", pady=4)
@@ -6550,6 +6555,7 @@ try {
             model_box.configure(values=())
         def stash():
             store[cur["service"]] = [key_var.get().strip(), model_var.get().strip(), base_var.get().strip()]
+            if store[cur["service"]][0]: clear_keys.discard(cur["service"])  # 又填了 Key = 改主意, 不清了
             model_id = model_var.get().strip()[:200]
             if model_id and not any(x["model"] == model_id for x in profiles[cur["service"]]):
                 profiles[cur["service"]].append({"model": model_id, "enabled": True})
@@ -6738,7 +6744,7 @@ try {
             if not self.cfg.has_section("AI"): self.cfg.add_section("AI")
             self.cfg.set("AI", "ModelProfiles", json.dumps(profiles, ensure_ascii=False, separators=(",", ":")))
             self.cfg.set("AI", "AutoFallback", "1" if fallback_var.get() else "0")
-            _ok = self._save_ai_settings(cur["service"], store, routes)
+            _ok = self._save_ai_settings(cur["service"], store, routes, clear_keys)
             refresh_model_list(cur["service"])
             if _ok:
                 self.status.set(self.t("ai_mc_saved_status", "AI 模型中心已保存"))

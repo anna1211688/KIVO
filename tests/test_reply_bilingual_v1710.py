@@ -109,6 +109,13 @@ class SaveKeepsKeyTests(unittest.TestCase):
         app._save_ai_settings("gemini", {"gemini": ["", "m", ""]})
         self.assertEqual(app.cfg.get("AI", "GeminiKey"), "sk-legacy")
 
+    def test_explicit_clear_still_works(self):
+        # 点了「清除密钥」的服务商故意存空 (清掉历史串写进去的假 Key), 不受留空加固影响
+        app = self._app({"Service": "gemini", "GeminiKey": "sk-junk", "ApiKey": "sk-junk"})
+        app._save_ai_settings("gemini", {"gemini": ["", "m", ""]}, clear_keys={"gemini"})
+        self.assertEqual(app.cfg.get("AI", "GeminiKey"), "")
+        self.assertEqual(app.cfg.get("AI", "ApiKey"), "")
+
 
 if __name__ == "__main__":
     unittest.main()
