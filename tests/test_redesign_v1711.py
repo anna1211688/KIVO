@@ -80,7 +80,7 @@ class IconAssetTests(unittest.TestCase):
         seg = SOURCE[SOURCE.find("def _rounded_backing"):SOURCE.find("def _panel_title")]
         self.assertIn("if fill is None: fill = self.UI_SURFACE", seg)
         self.assertIn("if radius is None: radius = self.R_CARD", seg)
-        self.assertNotIn('fill="#FFFFFF"', SOURCE)
+        self.assertNotIn('fill="#FFFFFF"', seg)  # 只查背板函数段 (发送钮白字等正当 fill 不在段内)
         self.assertIn("type(self)._DARK = True", SOURCE)
         self.assertIn('CHAT_BG, BUB_AI, TXT_MUTED = self.UI_SURFACE', SOURCE)
 
