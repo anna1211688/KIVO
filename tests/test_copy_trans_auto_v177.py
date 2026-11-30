@@ -67,8 +67,9 @@ class AutoWiringTests(unittest.TestCase):
         self.assertIn('"CopyTransAuto", fallback="0"', seg)
 
     def test_ui_toggle_and_save(self):
-        seg = ast.get_source_segment(SOURCE, _method("_build_texttrans_panel")) if any(
-            isinstance(n, ast.FunctionDef) and n.name == "_build_texttrans_panel" for n in ast.walk(APP)) else SOURCE
+        # v1.7.9: 开关 UI 从翻译中心搬到系统设置「翻译服务设置」区, 守卫跟着看设置面板
+        seg = ast.get_source_segment(SOURCE, _method("_build_settings_panel")) if any(
+            isinstance(n, ast.FunctionDef) and n.name == "_build_settings_panel" for n in ast.walk(APP)) else SOURCE
         self.assertIn('self.t("tt_copy_auto"', seg)
         self.assertIn("command=self._copy_auto_toggle", seg)
         seg = ast.get_source_segment(SOURCE, _method("_copy_auto_toggle"))
