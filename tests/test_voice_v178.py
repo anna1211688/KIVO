@@ -95,9 +95,9 @@ class WiringTests(unittest.TestCase):
     def test_panel_uses_combobox(self):
         seg = ast.get_source_segment(SOURCE, _method("_build_voice_panel"))
         self.assertIn("self._voice_model_combo = ttk.Combobox", seg)
-        self.assertIn("self._voice_model_candidates(", seg)
+        self.assertIn("self._voice_refresh_model_combo()", seg)  # v1.7.9: 候选改与 AI 助手同款列表, 由刷新函数统一填
         seg2 = ast.get_source_segment(SOURCE, _method("_show_voice_panel"))
-        self.assertIn("combo.configure(values=", seg2)
+        self.assertIn("self._voice_refresh_model_combo()", seg2)
     def test_transcribe_one_resolves_model(self):
         seg = ast.get_source_segment(SOURCE, _method("_voice_transcribe_one"))
         self.assertIn("self._voice_resolve_model(cfg, self._voice_stt_model())", seg)
