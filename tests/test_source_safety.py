@@ -1559,7 +1559,7 @@ class ColorToolsTests(unittest.TestCase):
         self.assertIn("def open_ruler", SOURCE)
         self.assertIn("def open_qr_maker", SOURCE)
         self.assertIn("self._add_color_history(state[\"hex\"])", SOURCE)
-        with open(os.path.join(os.path.dirname(__file__), "..", "requirements.txt")) as f:
+        with open(os.path.join(os.path.dirname(__file__), "..", "requirements.txt"), encoding="utf-8") as f:
             reqs = f.read()
         self.assertIn("qrcode==8.2", reqs)
 

@@ -77,5 +77,15 @@ class FetchOrderTests(unittest.TestCase):
         self.assertEqual(assigns["_RELEASE_API"], "https://api.github.com/repos/anna1211688/KIVO/releases/latest")
 
 
+class ManifestSafetyTests(unittest.TestCase):
+    def test_manifest_response_is_bounded_and_version_pinned(self):
+        seg = ast.get_source_segment(SOURCE, _fn("_upd_install"))
+        self.assertIn("sr.read(1024 * 1024 + 1)", seg)
+        self.assertIn('if len(manifest_raw) > 1024 * 1024', seg)
+        self.assertIn('if not isinstance(mani, dict)', seg)
+        self.assertIn('if manifest_version != ver', seg)
+        self.assertIn('raise OSError("version mismatch")', seg)
+
+
 if __name__ == "__main__":
     unittest.main()
