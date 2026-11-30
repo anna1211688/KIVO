@@ -75,6 +75,15 @@ class IconAssetTests(unittest.TestCase):
         self.assertIn("width=232", SOURCE)
         self.assertIn("width=204, height=44", SOURCE)
 
+    def test_dark_surfaces_follow_tokens(self):
+        # 深色修复守卫: 卡片背板默认色/圆角走令牌, 不许再写死 #FFFFFF (深色下顶白壳的根源)
+        seg = SOURCE[SOURCE.find("def _rounded_backing"):SOURCE.find("def _panel_title")]
+        self.assertIn("if fill is None: fill = self.UI_SURFACE", seg)
+        self.assertIn("if radius is None: radius = self.R_CARD", seg)
+        self.assertNotIn('fill="#FFFFFF"', SOURCE)
+        self.assertIn("type(self)._DARK = True", SOURCE)
+        self.assertIn('CHAT_BG, BUB_AI, TXT_MUTED = self.UI_SURFACE', SOURCE)
+
     def test_solid_color_icons(self):
         # 定版图标呈现: 实心彩色方块 + 白色 glyph (用户定调: 可用任何颜色, 不保持单色线条, 苹果风即可)
         _ns = SOURCE.find("def _nav_icon")

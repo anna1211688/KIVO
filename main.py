@@ -1488,9 +1488,11 @@ class App(tk.Tk):
         "UI_DANGER_HOVER": "#4A2A2C", "UI_DANGER_PRESS": "#553033", "UI_HOVER": "#2E2F34",
         "UI_PRESS": "#38393F", "UI_SUCCESS": "#30D158", "UI_SIDE": "#161617",
         "UI_SIDE_TEXT": "#EBEBF5", "UI_SIDE_ACTIVE_BG": "#1E3A5F", "UI_SIDE_ACTIVE_TEXT": "#5AAEFF"}
+    _DARK = False  # 深色标记: _apply_dark_tokens 时置 True, 供个别浅色专用字面色 (如 AI 气泡底) 切换深色值
     def _apply_dark_tokens(self):
         for _k, _v in self.THEME_DARK.items():
             setattr(type(self), _k, _v)
+        type(self)._DARK = True
     # ---- 间距: 只用 4 的倍数, 杜绝 3/5/7 这类随手值 ----
     SP_1, SP_2, SP_3, SP_4, SP_5, SP_6 = 4, 8, 12, 16, 24, 32
     # ---- 圆角: 卡片 12 / 按钮 8 / 输入 8 / 药丸 999 ----
@@ -2666,7 +2668,7 @@ class App(tk.Tk):
         card = tk.Frame(panel, background=self.UI_BG)
         self._rounded_backing(card)
         card.pack(fill="x", padx=12, pady=(6, 10))
-        frm = tk.Frame(card, background="#FFFFFF"); frm.pack(fill="both", expand=True, padx=16, pady=14)
+        frm = tk.Frame(card, background=self.UI_SURFACE); frm.pack(fill="both", expand=True, padx=16, pady=14)  # v1.7.11 深色修复: 原写死 #FFFFFF
         self._chk_vars = {}
         for key, lk, zh in self._CHK_ITEMS:
             row = ttk.Frame(frm); row.pack(fill="x", pady=3)
@@ -7574,9 +7576,13 @@ try {
                 not getattr(self, "_fx_rates", None) or time.time() - getattr(self, "_fx_fetched_at", 0) > 3600):
             self._fx_reload()  # 第一次打开自动拉一次; 之后数据超过 1 小时再打开也自动刷新 (免费源每日更新, 不必勤拉)
 
-    def _rounded_backing(self, frame, radius=12, fill="#FFFFFF", bg=None, border=None):
+    def _rounded_backing(self, frame, radius=None, fill=None, bg=None, border=None):
         """给方角卡片垫一层圆角底 (Jane 2026-11-27 全系统去直角): Canvas 铺满 frame 底层画圆角面+描边,
-        frame 背景须先改成与外部一致, 内容内缩 >=5px 躲开圆角; 尺寸变化自动重绘"""
+        frame 背景须先改成与外部一致, 内容内缩 >=5px 躲开圆角; 尺寸变化自动重绘。
+        v1.7.11 深色修复: 默认 fill/radius 改走令牌 (UI_SURFACE/R_CARD) — 原写死 #FFFFFF 让深色模式下
+        所有卡片都顶着白壳 (用户看深色截图质疑「这是深色模式吗」); 浅色 UI_SURFACE 本就是 #FFFFFF, 浅色零变化。"""
+        if fill is None: fill = self.UI_SURFACE
+        if radius is None: radius = self.R_CARD
         if bg is None: bg = self.UI_BG
         cv = tk.Canvas(frame, background=bg, highlightthickness=0, borderwidth=0)
         cv.place(x=0, y=0, relwidth=1, relheight=1)
@@ -10220,8 +10226,8 @@ try {
         带最近 20 条上下文; 对话只存内存, 面板建一次反复用, 回车发送 / Shift+回车换行"""
         if not hasattr(self, "_ai_chat_history"): self._ai_chat_history = []  # [{role, content}...], 切走切回不丢
         from tkinter import font as tkfont
-        panel = tk.Frame(self._content, background="#FFFFFF"); self._ai_panel = panel
-        CHAT_BG, BUB_AI, TXT_MUTED = "#FFFFFF", "#F1F5FB", self.UI_MUTED
+        panel = tk.Frame(self._content, background=self.UI_SURFACE); self._ai_panel = panel  # v1.7.11 深色修复: 原写死 #FFFFFF, 深色下整片发白
+        CHAT_BG, BUB_AI, TXT_MUTED = self.UI_SURFACE, ("#F1F5FB" if not self._DARK else self.UI_SOFT), self.UI_MUTED
         chat_font = tkfont.Font(font=self._ui_font(11))
         self._ai_chats = self._load_ai_chats()
         self._ai_chat_id = None
@@ -11210,7 +11216,7 @@ try {
         brow = tk.Frame(chatcol, background=CHAT_BG); brow.pack(fill="x", padx=14, pady=(4, 14))
         plus_cv = tk.Canvas(brow, width=42, height=42, highlightthickness=0, background=CHAT_BG, cursor="hand2")
         plus_cv.pack(side="left", padx=(0, 8))
-        plus_cv.create_oval(2, 2, 40, 40, outline="#C3CCD6", fill="#FFFFFF")
+        plus_cv.create_oval(2, 2, 40, 40, outline=self.UI_BORDER_STRONG, fill=self.UI_SURFACE)  # v1.7.11 深色修复: 原写死白圆
         plus_cv.create_text(21, 20, text="+", font=self._ui_font(16), fill="#64748B")
         def toggle_thinking():
             self._ai_think_var.set(not self._ai_think_var.get()); self._save_ai_thinking()
@@ -13353,9 +13359,9 @@ try {
             try: _combo.focus_set()
             except Exception: pass
     def _voice_card(self, parent):
-        """1px 细边白卡 (Sonoma): 外层细边 frame + 内层白底 padding frame。"""
+        """1px 细边卡 (Sonoma): 外层细边 frame + 内层表面色 padding frame (v1.7.11 深色修复: 原写死白底)。"""
         outer = tk.Frame(parent, background=self.UI_BORDER)
-        inner = tk.Frame(outer, background="#FFFFFF")
+        inner = tk.Frame(outer, background=self.UI_SURFACE)
         inner.pack(fill="both", expand=True, padx=1, pady=1)
         return outer, inner
     def _build_voice_panel(self, parent=None):
