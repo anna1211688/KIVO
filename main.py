@@ -5837,6 +5837,14 @@ try {
         if not self.cfg.has_section("AI"): self.cfg.add_section("AI")
         for svc, (k, m, b) in store.items():
             pre = svc.capitalize()
+            if not (k or "").strip():
+                # 密钥框留空 = 不改动 (v1.7.10 加固, 用户报: 改模型名保存后谷歌 Key 没了):
+                # 保存会把全部服务商一起写回, 任一家的 Key 框当时是空的 (没加载出来/切页签丢了)
+                # 就会把已存的 Key 覆盖成空、服务直接调不通。留空一律保留已存值 (含旧版镜像 ApiKey)。
+                k = (self.cfg.get("AI", pre + "Key", fallback="") or "").strip()
+                if not k and svc == (self.cfg.get("AI", "Service", fallback="") or "").strip():
+                    k = (self.cfg.get("AI", "ApiKey", fallback="") or "").strip()
+                store[svc] = [k, m, b]
             self.cfg.set("AI", pre + "Key", k); self.cfg.set("AI", pre + "Model", m); self.cfg.set("AI", pre + "Base", b)
         k, m, b = store[active_svc]
         self.cfg.set("AI", "Service", active_svc)

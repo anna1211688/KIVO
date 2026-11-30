@@ -77,5 +77,38 @@ class RendererSourceTests(unittest.TestCase):
         self.assertIn('action == "trans"', run)
 
 
+class SaveKeepsKeyTests(unittest.TestCase):
+    """v1.7.10 加固: 模型中心保存时密钥框留空不得覆盖已存 Key (用户报谷歌 Key 丢失)。"""
+    def _app(self, ai_items):
+        import configparser
+        app = M.App.__new__(M.App)
+        cfg = configparser.RawConfigParser()
+        cfg.optionxform = str
+        cfg.add_section("AI")
+        for k, v in ai_items.items(): cfg.set("AI", k, v)
+        app.cfg = cfg
+        app.save_config = lambda: True
+        return app
+
+    def test_blank_field_keeps_saved_key(self):
+        app = self._app({"Service": "gemini", "GeminiKey": "sk-old", "GeminiModel": "gemini-2.0-flash"})
+        store = {"gemini": ["", "gemini-3.8-flash", ""], "zhipu": ["sk-z", "glm-4", ""]}
+        app._save_ai_settings("gemini", store)
+        self.assertEqual(app.cfg.get("AI", "GeminiKey"), "sk-old")   # 没被空值覆盖
+        self.assertEqual(app.cfg.get("AI", "ApiKey"), "sk-old")      # 镜像也用保住的 Key
+        self.assertEqual(app.cfg.get("AI", "GeminiModel"), "gemini-3.8-flash")  # 模型照常更新
+        self.assertEqual(app.cfg.get("AI", "ZhipuKey"), "sk-z")
+
+    def test_new_key_still_saves(self):
+        app = self._app({"Service": "gemini", "GeminiKey": "sk-old"})
+        app._save_ai_settings("gemini", {"gemini": ["sk-new", "m", ""]})
+        self.assertEqual(app.cfg.get("AI", "GeminiKey"), "sk-new")
+
+    def test_blank_falls_back_to_legacy_mirror(self):
+        app = self._app({"Service": "gemini", "ApiKey": "sk-legacy"})
+        app._save_ai_settings("gemini", {"gemini": ["", "m", ""]})
+        self.assertEqual(app.cfg.get("AI", "GeminiKey"), "sk-legacy")
+
+
 if __name__ == "__main__":
     unittest.main()
