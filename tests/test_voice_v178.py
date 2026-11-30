@@ -100,7 +100,7 @@ class WiringTests(unittest.TestCase):
         self.assertIn("self._voice_refresh_model_combo()", seg2)
     def test_transcribe_one_resolves_model(self):
         seg = ast.get_source_segment(SOURCE, _method("_voice_transcribe_one"))
-        self.assertIn("self._voice_resolve_model(cfg, self._voice_stt_model())", seg)
+        self.assertIn("self._voice_resolve_model(cfg, self._voice_send_model(cfg))", seg)  # v1.7.9 审查整改: 经 _voice_send_model 跟随分工
         self.assertIn("self._voice_error_hint(detail)", seg)
 
 

@@ -2091,7 +2091,7 @@ def _voice_stub(opener=None, max_size=None, redact=None, stt_model="whisper-1"):
           "_redact_ai_detail": redact or (lambda d, s="": d)}
     if opener is not None:
         ns["_open_url"] = opener
-    wanted = ("_voice_stt_model", "_voice_resolve_mime", "_safe_voice_filename",
+    wanted = ("_voice_stt_model", "_voice_send_model", "_voice_resolve_mime", "_safe_voice_filename",
               "_encode_multipart", "_voice_transcribe", "_voice_translate_text",
               "_voice_limits", "_ffmpeg_exe", "_ffmpeg_duration_text",
               "_voice_probe_seconds", "_voice_prepare", "_voice_transcribe_one",
@@ -2126,6 +2126,7 @@ def _voice_stub(opener=None, max_size=None, redact=None, stt_model="whisper-1"):
                "_http_base", "_tgt_name", "_voice_transcribe", "_voice_translate_text",
                "_voice_limits", "_ffmpeg_exe", "_ffmpeg_duration_text",
                "_voice_probe_seconds", "_voice_prepare", "_voice_transcribe_one",
+               "_voice_send_model",  # v1.7.9 审查整改: _voice_transcribe_one 新增此依赖
                "_voice_resolve_model", "_voice_error_hint"):
         kind = decor_kind[nm]
         if kind == "staticmethod":

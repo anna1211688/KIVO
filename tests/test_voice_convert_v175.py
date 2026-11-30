@@ -44,6 +44,7 @@ def _stub(opener=None):
               "_voice_limits", "_ffmpeg_exe", "_ffmpeg_duration_text",
               "_voice_probe_seconds", "_voice_prepare",
               "_voice_transcribe", "_voice_transcribe_one", "_http_base",
+              "_voice_send_model",  # v1.7.9 审查整改: 转写模型跟随分工, _voice_transcribe_one 新增此依赖
               "_voice_resolve_model", "_voice_error_hint")  # v1.7.8: 1211 修复新增两方法
     kinds = {}
     for name in wanted:
