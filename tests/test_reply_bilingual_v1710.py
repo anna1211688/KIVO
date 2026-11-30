@@ -117,5 +117,30 @@ class SaveKeepsKeyTests(unittest.TestCase):
         self.assertEqual(app.cfg.get("AI", "ApiKey"), "")
 
 
+class ChatModelSyncTests(unittest.TestCase):
+    """顶栏模型下拉同步 (用户真机反馈: 设置里加了模型, AI 助手下拉不显示):
+    refresh_chat_models 须挂到 self, 且 _show_ai_panel 每次打开都调用它。"""
+
+    @classmethod
+    def setUpClass(cls):
+        import ast
+        cls.ast = ast
+        cls.tree = ast.parse(SRC)
+
+    def _func_src(self, name):
+        for node in self.ast.walk(self.tree):
+            if isinstance(node, self.ast.FunctionDef) and node.name == name:
+                return self.ast.get_source_segment(SRC, node) or ""
+        self.fail("missing " + name)
+
+    def test_refresh_stored_on_self(self):
+        self.assertIn("self._refresh_chat_models = refresh_chat_models", self._func_src("_build_ai_panel"))
+
+    def test_show_panel_refreshes_models(self):
+        body = self._func_src("_show_ai_panel")
+        self.assertIn("_refresh_chat_models", body)
+        self.assertIn("_rcm()", body)
+
+
 if __name__ == "__main__":
     unittest.main()
