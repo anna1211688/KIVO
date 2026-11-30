@@ -459,8 +459,8 @@ class GptAuditBatch1Tests(unittest.TestCase):
 class AiPanelBatch1Tests(unittest.TestCase):
     def test_brand_accent_unified(self):
         self.assertIn('UI_ACCENT = "#007AFF"', SOURCE)
-        self.assertIn('UI_ACCENT_HOVER = "#409CFF"', SOURCE)
-        self.assertIn('UI_ACCENT_PRESS = "#0062CC"', SOURCE)
+        self.assertIn('UI_ACCENT_HOVER = "#0A84FF"', SOURCE)  # v1.7.11 苹果式重设计后值
+        self.assertIn('UI_ACCENT_PRESS = "#0066CC"', SOURCE)
         self.assertNotIn('UI_ACCENT = "#287FD1"', SOURCE)
 
     def test_ai_sidebar_224_blue_gray(self):
@@ -503,7 +503,7 @@ class UiPhase1Tests(unittest.TestCase):
         self.assertNotIn('"#C9D6E8"', seg)  # 旧深栏配色不许回来
 
     def test_primary_button_brand_color(self):
-        self.assertIn('"primary": ("#007AFF", "#007AFF", "#FFFFFF", "#409CFF")', SOURCE)
+        self.assertIn('"primary": ("#007AFF", "#007AFF", "#FFFFFF", "#0A84FF")', SOURCE)
 
 
 
@@ -1099,8 +1099,8 @@ class UiPhase3Tests(unittest.TestCase):
         cls.src = open(os.path.join(ROOT, "main.py"), encoding="utf-8").read()
 
     def test_interaction_tokens_defined(self):
-        for tok, val in (("UI_HOVER", "#E5F0FF"), ("UI_PRESS", "#CCE4FF"),
-                         ("UI_DANGER_LINE", "#FFB4B0"), ("UI_DANGER_HOVER", "#FFDCD9"), ("UI_DANGER_PRESS", "#FFC9C5")):
+        for tok, val in (("UI_HOVER", "#F0F0F2"), ("UI_PRESS", "#E8E8EC"),
+                         ("UI_DANGER_LINE", "#F0B3AE"), ("UI_DANGER_HOVER", "#FADBD8"), ("UI_DANGER_PRESS", "#F5C6C2")):  # v1.7.11 苹果式重设计后值
             self.assertIn(f'{tok} = "{val}"', self.src)
 
     def test_theme_maps_use_tokens_not_old_tints(self):
@@ -1109,7 +1109,7 @@ class UiPhase3Tests(unittest.TestCase):
         self.assertNotIn('"#FDECEC"', self.src)  # 旧危险底
         self.assertNotIn('bordercolor="#BCD6FF"', self.src)
         # 2026-11-29 UI 一期 (苹果风): 次级按钮 hover/按下改中性灰 (UI_SOFT/UI_BORDER), 不再用蓝 tint
-        self.assertIn('st.map("TButton", background=[("active", self.UI_SOFT), ("pressed", self.UI_BORDER)]', self.src)
+        self.assertIn('st.map("TButton", background=[("active", self.UI_SOFT), ("pressed", self.UI_PRESS)]', self.src)  # v1.7.11: pressed 走 UI_PRESS 中性阶梯
         self.assertIn('st.configure("Danger.TButton", background=self.UI_DANGER_BG, foreground=self.UI_DANGER', self.src)
 
     def test_old_muted_gray_replaced(self):
