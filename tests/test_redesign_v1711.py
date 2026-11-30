@@ -75,6 +75,16 @@ class IconAssetTests(unittest.TestCase):
         self.assertIn("width=232", SOURCE)
         self.assertIn("width=204, height=44", SOURCE)
 
+    def test_solid_color_icons(self):
+        # 定版图标呈现: 实心彩色方块 + 白色 glyph (用户定调: 可用任何颜色, 不保持单色线条, 苹果风即可)
+        _ns = SOURCE.find("def _nav_icon")
+        nav_seg = SOURCE[_ns:_ns + 2600]  # _btn_icon 定义在 _nav_icon 之前, 不能拿它当右界
+        self.assertIn("_SOLID", nav_seg)
+        self.assertIn('"#FFFFFF"', nav_seg)
+        tool_seg = SOURCE[SOURCE.find("def _tool_icon"):SOURCE.find("def _nav_icon")]
+        self.assertIn('fill=fg', tool_seg)
+        self.assertIn('"#FFFFFF"', tool_seg)
+
     def test_nav_icon_split(self):
         # 番茄钟/窗口管理不再与时间天气/设置共用图标
         self.assertIn('_nav("pomo", self.t("pomo_title", "番茄钟"), "timer"', SOURCE)
