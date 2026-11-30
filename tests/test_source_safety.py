@@ -618,7 +618,9 @@ class AiTaskModelRoutingTests(unittest.TestCase):
     def test_chat_quick_switch_persists_provider_and_model(self):
         body = method_text("_build_ai_panel")
         self.assertIn('self.cfg.set("AI", "RouteChatModel", model_id)', body)
-        self.assertIn('chat_model_map[label] = (svc_key, model_id)', body)
+        self.assertIn('self._ai_model_choice_list()', body)  # v1.7.9 审查 P2: 列表构建抽到共用方法 (与转写下拉同源)
+        helper = method_text("_ai_model_choice_list")
+        self.assertIn('mp[label] = (svc_key, model_id)', helper)
 
     def test_task_model_routes_and_optional_same_provider_fallback(self):
         form = method_text("_build_ai_form")

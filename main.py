@@ -435,7 +435,7 @@ _BTN_ICONS_B64 = {
     "star": "iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAACeUlEQVR4nNWUQUhUURSG/3PfffNmTGdMxRQ3ErhoxsVkkW0EayEEtRxo0SIiWhRCRfvnrFyVqNUqaNUiWhpEKyMS2pQtzAgXtQkRLH0zOE/fu++cFk8Tx4EZI5DO6t7Lf7/733PPucDhhxBE6LBdNBKxy/Zr71ra7nztiZfqO1d1uYVYY5pbb5jIuACAMVj1ttXPmSsKANJrXz6CcDylg+6V+/mN+CYkjYPdWQ0Mx+NfSxbafkTp1a48OfZ7UtoiU7m4lll5je+9Gr29Jha+AYrnzMEcA2i9/fkp7OarEAaHlZelydylenu2wfG1Wm4ttquEvgMQi9kypEgBcCB0F4oSAEE48okwCWBLWJi0owFRHJiJ8qPszx3WrmNXFJY/WOlU6rrSqceUzEDCDYA0ZNMDsJ1OIpCTAcSA7COQTQ9s/Jsl33+C7lMRisQ1UhGflhn9dBKJ9CsCjklYCUHK3ivjkOwmW4AVBKUL3nR+vvoxq8qNBK5obzo/z+H6kEg0RzqpIcK7UGHSSS0SzXG4PuRN5+fhiq6ukP11XCSDwkKiPDWwpAJ/HNohEARABEgEQKAdUoE/Xp4aWEJhIYEimWpM7QbJ5hiuq1jrkdiJGLJTFjlpKz6AhLUegesqZHNcC1EbPIYIizkCR2chTJQ86nDgv5Wt8jNymhMgIjAPYjFHGEPUIFgUiKSjp7+T7KYzwpHHQWW0tHzivDeZvcJRcFnM5jLs1GBHT38niASQfZz94EJcKYHwsJCaEd44XZroe4gXYBTEKj3oex76qwMQmglku0ULjTUaAKDp3reuPxN3Vtca79EcLIR2PqG9y0I73+nfQf+J5n+J39QzDLg7vrq5AAAAAElFTkSuQmCC",
     "voice": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAfElEQVR4nO2WwQrAIAxDrez/f9lddhgjnctapWLfqWBoQ4NoKUlioF1YelTLcFRPM+DFJwPsqhl91wC7ala/RgTTDHhcqzdQ/3o/RLXncFTHiiANpIG9DYiIoNoLrf+hiUaA+seJQIONhtb3BBrP9+JvfPEjCM3o/0OyBydhRVv+p1U1MAAAAABJRU5ErkJggg==",
 }  # 按钮小图标 (22px, PIL 手绘线条风: 图标+文字并排, 与常见软件一致)
-VERSION = "1.7.9"  # v1.7.9 审查整改 (2026-11-30 全量审查, 用户批准 P0+全部 P1): ①P0 转写模型跟随分工 — _voice_send_model: 任务分配给转写/语音显式分工且解析出的服务正是分工服务时用分工模型 (含 RouteSttModel), 原先永远发 VoiceModel, 分工选的模型不生效还会拼出别家地址+本家模型的错误组合; ②P0 Config.ini 补 .bak — 保存时同步原子写 Config.ini.bak (两处落盘点), load_config 主文件两轮编码都读不出时回退 .bak, 用了备份/回退默认打 _config_recovered 标记并在启动后弹一次提示 (新文案 config_recovered/config_reset), 不再静默丢全部 Key; ③P1 summary 未设分工回落 chat (同 stt→voice 模式; 原先直接掉回当前服务, 当前服务没 Key 时自动标题/摘要静默停摆); ④P1 save_config 返回 bool, AI 模型中心保存与代理应用在失败时明示「保存失败」 (新文案 save_failed), 不再照报已保存; ⑤P1 JSON 存储 .bak 改上一代轮换 _write_with_bak (records/phrases/ai_chats/ai_memory/ai_projects/ai_prompts 六处): 先把当前主文件轮换成 .bak 再写新数据, 防逻辑写坏时主备同坏; 提示词库加载同步补 .bak 回退; ⑥P1 四处静默存储失败改记 crash.log (ai_memory/ai_projects/ai_prompts/计算器历史), 与全仓留痕政策对齐; ⑦P1 非流式 AI 响应补 2MiB 上限 (与流式兜底同款), 流式 SSE 错误事件改走 _redact_ai_detail 脱敏后再抛; ⑧P1 分工解析补行为测试 tests/test_audit_fixes_v179.py (原先只有 AST 字符串断言, P0-1 正是这样漏过去的)。 Gemini 预设默认模型 gemini-2.0-flash 已被谷歌下线 (用户真机连接测试 404, 谷歌报错指引用 gemini-3.8-flash), 预设默认改 gemini-3.8-flash; AI 服务设置整理 (用户反馈谷歌旧模型堆积混乱): 已下线模型 (gemini-1.5-/2.0- 整代) 在读取时统一剔除/纠正 — _ai_model_retired/_ai_filter_rows 覆盖设置列表、聊天顶栏模型切换、任务分工校验与同服务商故障切换四处读取点, _ai_cfg 对已存的下线模型名自动纠正为现行默认 (只纠读取, 不改配置文件本身); 任务分配里「AI 聊天」改名「AI 助手」 (与侧边栏叫法统一); 语音翻译并入翻译中心 (用户要求): 侧边栏去掉独立「语音翻译」项, 翻译中心改 Notebook 双页签 (文本翻译/语音翻译, 面板标题改「翻译中心」, 文本页内容与开关不变), 语音面板改建在 Notebook 里 (去掉重复的大标题, 边距收紧), open_voice 改为打开翻译中心并选中语音页签; 所有翻译默认目标语言改简体中文 (用户定版): 代码默认本就是 zh-CN, 但老配置里存着的 zh-TW 让全部入口 (截图/文本/迷你/复制即译共读 [Snip] TransTarget) 都走繁体, 故加一次性迁移 _migrate_target_simplified (zh-TW→zh-CN, 带 TgtSimplified179 标记只跑一次, 用户日后再改回繁体不被打回), 语音面板目标语言改统一读 trans_target() (原先单读的 [Translate] Target 是无人写入的死键); 翻译功能四个开关 (启用AI翻译/启用迷你翻译/启用复制即译/复制即自动翻译) 从翻译中心顶栏搬进系统设置「翻译服务设置」区 (用户要求; 该区表单用 grid, 开关行跟着 grid 排 — 混 pack 直接抛错, 截图验收抓到并已修), 开关变量改在 __init__ 统一建 (_init_trans_toggle_vars), 不再跟翻译中心面板懒建 (防没打开过设置时已保存的开关值被误读成默认); 任务分配按系统实际用到的 AI 功能详细分类 (用户要求): 全量盘点调用点后扩为九路 — AI 助手/摘要与标题/看图翻译/标注栏 AI/智能回复/划词 AI/文本翻译/语音转写/语音翻译; 补三个缺口: RouteVoice 自 v1.7.0 有代码却从没进过任务分配界面 (本版补行), 划词 AI (Ctrl+Alt+A) 原先没传 route 只能跟随当前服务 (新增 RouteSelect 并接线), 自动标题与长对话摘要原先混在 chat 路 (拆出 RouteSummary, 可给便宜小模型); 语音转写从 RouteVoice 里拆出 RouteStt (转写取配置三处改走 stt, 没单独指定时 _ai_cfg_for 回落 voice, 老用户行为不变), 两 ini 补 ai_route_voice/stt/select/summary 四键; 转写模型选择列表与 AI 助手顶栏同款 (用户要求): _voice_model_choices 把全部已配 Key 服务商的模型档案以「服务商 · 模型」标签列出 (当前转写服务商的 ASR 裸名候选附后, 手打裸名仍可用), 点选标签即切 RouteStt+RouteSttModel+VoiceModel (_voice_model_picked, 与顶栏切换同规矩), 发送时经 _voice_model_effective 还原真实模型名 (不把标签当模型发); 追问引用条的 ✕ 关闭按钮挪到整个引用条右端垂直居中并放大加深 (用户指图要求: 原 ✕ 在摘要行尾 10pt 浅灰, 且 pack 顺序在长文本之后, 宽度常被挤没 — 等于一直看不见; 改为在 quote_bar 里先 pack 占位, 悬停变蓝)。历史: v1.7.8: 按 jakubkrehel/skills 设计方案做 UI 改版 P0+P1 (用户批准): 全局令牌 — 辅助文字对比提阶 (UI_MUTED #8E8E93→#6E6E73, 白/浅灰底 ≥4.5:1; UI_MUTED_2 #AEAEB2→#8E8E93; 深色同步), 侧边栏选中态改品牌蓝浅底+蓝字 (用户定版 UI_SIDE_ACTIVE_BG=#D6E6FF/UI_SIDE_ACTIVE_TEXT, 深色 #1E3A5F/#5AAEFF), 新增按钮文字档 Link.TButton 并归档 (剪贴板「更多操作」、下载「复制标题/复制文案」), 圆角背板默认对齐 R_CARD 12; 设置页分区统一 (去蓝竖条, 标题走 TYPE card 令牌, 圆角 R_CARD, 顶部行距入阶梯); 无水印下载按钮归档 (解析/导入登录文件/批量下载回次按钮档, 开始下载保持唯一主按钮) + 进度条只在忙碌时出现 (set_busy 控制) + 画廊空状态引导行与滚动条按需显示; 时间天气节日行红色 #C44536 改品牌蓝信息色、卡内左边缘统一 12、分享命中区加大; AI 空对话建议行改浅底候选卡 (hover 变色); 复制即译卡悬停暂停 20 秒自动关 (_ct_autoclose_check, 已点智能回复照旧不关); 另修语音转写 1211 (用户真机实测: 转写走智谱但模型还是默认 whisper-1 — 智谱没有这个 OpenAI 模型名, 发送前 _voice_resolve_model 按服务商纠正为 glm-asr-2512, 用户自填名不动; 1211/1214 报错经 _voice_error_hint 人话化); 语音面板「转写模型」改可编辑下拉 (用户要求像 AI 助手一样选模型: _voice_model_candidates 按语音分工的服务商给候选 — 智谱 glm-asr-2512 / OpenAI whisper-1 与 gpt-4o-transcribe 系 / 硅基流动 SenseVoiceSmall, 当前值保首位, 仍可手打别的名字; 每次打开面板按当前分工刷新候选)。历史: v1.7.7: 无水印下载加标题/文案区 (用户圈出下载记录区要求: 显示解析出的标题与正文文案, 各加复制按钮 — XHS 解析器补提取 desc, yt-dlp 用 description; 解析与整条下载完成都会填入); 原「标题/平台/文件」下载记录列表按用户定版整块删除 (没有任何实际意义, 三处 tree.insert 一并去掉, 空间让给画廊); AI 回复卡的「回复」改豆包式「追问」 (用户发豆包截图定版: 点追问不在输入框塞引用头, 改为输入框上方出现引用条 — 蓝色色条+引用摘要+✕+「解释一下/详细展开/举个例子」建议词, 输入框空时点建议词直接发送、已打字时接在后面; 发送时 send() 把【追问: …】头拼进消息并清引用条, 切换/新建/清空对话也清; 图标换双引号 _draw_quote); 系统设置 AI 区加「智能回复风格」三条可编辑文本框 (用户定版: 三条候选的风格由用户逐条自己填 — 存 [AI] ReplyStyle1/2/3, 风格名或一句话描述都行, 失焦/回车落盘; 没改/留空回退内置默认 自然口语/礼貌稳妥/简短干练 且提示词与原版逐字一致, _reply_prompt_for_styles 拼词, Shift+F4 候选与结果窗/浮动条两条链路都走 _reply_prompt(); 注: 本条曾先做成单选四档, 用户纠正后改为可编辑文本框); 复制即译加自动模式 (用户追加: 翻译中心顶栏新增「复制即自动翻译」开关, 存 [Translate] CopyTransAuto 默认关 — 开后在别的软件里复制文字即在光标旁弹卡翻译不用按 F11, 与剪贴板历史共用 800ms tick (_clip_loop_active 任一开关开即续排, 历史关着也为自动模式起轮询), 防打扰四道闸: 本程序自己的复制不弹 (self 标记)、KIVO 前台时不弹、同一段不重复弹、1.2 秒内连环复制不重复触发, 文本资格 _ct_auto_text_ok (2~2000 字且含字母), 触发后走与 F11 相同的 _copy_trans_start); 复制即译小卡对齐截图翻译 (用户追加: ①卡上加语言行 — 源语言「自动检测」+13 种可自选、目标语言可改, 改选即重译 _ct_translate (源语言真传两条引擎), 默认目标跟随翻译设置 ②「复制双语」改「复制原文」 (与截图翻译结果窗同款; 文本面板的复制双语不动) ③加「AI 智能回复」按钮 — 复制的是文字不是截图, 走文本通道 _reply_text_prompt (与图片版共用用户自定义三风格) + _ai_chat_messages route=reply, 候选渲染同截图版 (粘贴/复制/换一批), 点后取消卡的 20 秒自动关闭 _ct_keep; 卡内容长高后 _ct_reposition 按锚点钳回屏幕内)。历史: v1.7.6: 无水印下载解析画廊 (用户要求: 解析成功后把每个文件列成缩略图卡展示在下方, 每张图下有单独下载键, 可勾选后一键批量下载; 每张卡另加「预览」键拉原图大图查看 (单击/Esc 关闭, 无封面的视频禁用); 单文件抓取与整条下载共用 dl_fetch_file, 保存目录规则与「开始下载」一致 (含每次询问); yt-dlp 平台解析出的单个视频同样入画廊, 其下载键走原整条流程)。历史: v1.7.5: 语音转写自动转码 (用户真机反馈: 智谱转写只收 wav/mp3 且单次 ≤30 秒, ogg 被 1214 拒) — 构建打包 ffmpeg (GyanD 7.1.1 essentials, 构建时按 sha256 验哈希再 --add-binary 入包, LICENSE 一并入包), _voice_transcribe 上传前按 _voice_limits 的服务商约束自动备文件 (_voice_prepare: 受限服务商如智谱 bigmodel.cn/z.ai → ffmpeg 转 mp3 单声道 16kHz + 28 秒切片逐段转写拼回, 中文拼接不加空格/西文加空格; 时长先 ffmpeg -i 探, wav/mp3 且 ≤30 秒原样直传; 无约束的 OpenAI 兼容服务原样直传; ffmpeg 不可用时受限格式给人话报错); 另修 F4 切语言失败 (用户真机反馈: 浮动条/结果窗切目标语言只走免费通道, Google 免费接口与 MyMemory 同时限流/不通就整段失败, 配好的 AI 通道闲置): translate_text_to 免费通道全灭时加 AI 兜底 (复用 _ai_text_translate, 受「启用AI翻译」开关约束, 关了绝不调; 已 AI 优先的文本面板/F10/F11/自检调用点传 ai_fallback=False 防重复调用); 另修 AI 对话发图不显示 (用户真机反馈: 图本有存盘并发给 AI, 但气泡只显示 🖼 占位、从不渲染): 气泡按 image_paths 画真实缩略图 (单图 240/多图 150 三列网格, 点击看大图, PhotoImage 引用挂 row 防回收, 文件已清掉退回占位), 发送即时路径补传 msg_ref; 另修 AI 回复卡四角 (用户真机圈出: 直角外框 + 圆角气泡两层叠放, 气泡四角露页面底色成白色缺角): 回复合成一张 Canvas 圆角卡 (圆角底/文字/分隔线直绘, 图标行同色内嵌 Frame 承载), bubble() 画布背景改跟随父级; 另按用户要求去掉回复卡的点赞/点踩/分享 (没实际作用), 分享改为「回复」 (引用该条回复到输入框接着追问, 新增 _draw_reply 图标)。历史: v1.7.4: 时间天气改造 (用户定版) — ①「世界时钟」改名「时间天气」 ②卡片放大 (每行 3 张、大字号, 卡片+日历区可滚动) ③可添加城市上限 15→11 (本地不算) ④新增日历 (本地月历, 可翻月/回到今天, 今天高亮, 中国法定假日标在格子里) ⑤每张卡加当地节日行 (今日节日/下一个节日; 内置 24 个国家/地区节日数据: 固定日期+规则推算 (第N个周X/复活节偏移)+2026-2027 逐年表 (农历/宗教节日, 已逐项核对公开年历), 离线可用, 目录外城市按 tzdata 国家表匹配) ⑥AI 聊天输入框可直接粘贴图片 (Ctrl+V: 截图/复制的图片直接挂附件, 资源管理器里复制的图片文件也行, 文字粘贴不受影响, 走选图同一条管线含 9 张上限) ⑦检查更新改走网页直连 (用户反馈总是失败: 旧顺序先打 api.github.com, 它在不少网络下连不上; 改为先探 github.com/releases/latest 跳转拿版号, 安装包/.sig 地址按发布命名规则直拼 —— 已对真实仓库验证资产存在, 安装时仍有签名+哈希双重验证兜底; API 降为兜底, 另加跟随跳转看落点的第二探法) ⑧AI 助手新增「项目」 (仿 ChatGPT/豆包, 用户拍板): 侧边栏项目区 (列表/搜索外新建/置顶), 对话可归入项目 (右键移动到项目, 项目内新建直接归属), 项目页「聊天/数据源」双页签, 项目指令作为系统提示注入项目内所有对话, 数据源挂本地文件/文本/文件夹 (发消息时作背景资料注入, 总长封顶), 记忆模式二选一 (默认记忆/仅限项目记忆=不注入全局长期记忆), 删项目连其对话一起删 (带确认, GPT 原样); 存 ai_projects.json 并进备份清单; 测试 267 项。历史: v1.7.3 (未单独发布, 内容并入本版): 无水印下载增强 + F4 浮动条译文框高度修复 (真机反馈) — ①小红书改走内置直连解析 (手机 UA 拉 H5 页 __INITIAL_STATE__, 免登录拿图/视频, 短链与 rednote 域名同样路由, yt-dlp 降为兜底) ②新增「导入登录文件」: cookies.txt 导入后合并存数据目录 dl_cookies.txt, 下载时以 cookiefile 优先于 Chrome 登录状态 (绕开新版 Chrome App-Bound 加密导致 yt-dlp 解不开 cookie 的坑, 浏览器也不用关) ③报错按签名人话化 (DPAPI 解密失败/无格式/需登录/不支持分别给可执行提示 + 附原始报错) ④F4 浮动条译文框改按 Tk 真实折行定高 (旧版字符宽度估行数×固定 24px 行高, 中文最后一行被切; 结果窗 v1.7.1 已修, 浮动条漏网, 本版补齐; count 返回元组的 Python 版本也兼容) ⑤移除「项目」工作台 (用户定版不用: 侧边栏入口/面板/数据层/图标一并删除; 已有 projects.json 数据文件保留在数据目录不删); 测试 232 项。历史: v1.7.2: 修页面切换叠屏 (真机反馈) — AI 助手/剪贴板/汇率/开发者工具/图片批量五个视图入口的隐藏清单漏了后加的面板 (项目/语音等), 切走后旧面板赖着不走、页面叠罗汉; 全部 _show_* 入口收敛到共用 _forget_main_panels + 面板全集 _MAIN_PANELS, 新增 test_panel_switch 回归守卫 (AST 静态检查每个入口都藏全); 测试 224 项。历史: v1.7.1: 修复截图翻译结果窗中文译文显示不完整 — 译文框改用 Tk 真实折行(displaylines)定高度, 不再依赖手算行数(中文/字体度量偏差会把最后一行挤出框); 译文框改浅灰底 UI_SOFT 与原文白底区分, 高度随内容贴合、不再强制与原文框等高; 测试 221 项。历史: v1.7.0: 新增语音翻译工作台 — 左侧导航独立项, 选音频文件(OGG/Opus、M4A/AAC、MP3、WAV、WEBM、FLAC 等, ≤25MB)后走 OpenAI 兼容 /audio/transcriptions 云端转写(标准库手写 multipart, 转写模型可改, 复用现有服务商 Key, 新增 RouteVoice 分工), 再用现有 AI 通道译成目标语言, 原文/译文双卡片展示并支持复制与 Windows TTS 朗读; 测试 216 项。历史: v1.6.3: AI 助手七项优化 — ①token 预算上下文裁剪+早期对话自动摘要 ②长期记忆按相关性注入 TopN ③429 按 Retry-After 自动退避重试 ④提示词库/角色预设(本地 ai_prompts.json, 按会话持久化) ⑤图片统一压到长边 1568/JPEG q85+data URL 缓存+一轮多图 ⑥流式中断后断点续写 ⑦跨对话搜索+首轮自动标题; 测试 197 项。历史: v1.6.2: 九个新功能 — ①全局快捷面板(F12, 搜索记录/常用语/安全算术, 回车即粘贴) ②划词 AI(Ctrl+Alt+A, 光标浮窗: 翻译/润色/总结/解释/换语气, 自动还原剪贴板) ③截图贴图增强(取色器历史色板 HEX/RGB/HSL+屏幕取色、屏幕标尺、二维码生成) ④开发者工具箱(时间戳/JSON/正则/Base64/单位换算, 纯标准库) ⑤深色模式(31 个深色令牌, 重启生效) ⑥番茄钟(25/5, 时长可配) ⑦窗口管理(置顶/半透明/分屏/居中) ⑧更新镜像通道(GitHub 兼容反代, 镜像优先) ⑨图片批量处理(缩放/格式/质量/水印, 后台线程); 测试 170 项。历史: v1.4.22: ①去掉内置浏览器整套 (Jane 真机定版不好用: 面板/书签/历史/菜单/pywebview 子进程全删, 工具栏回 8 按钮, 自检减为六项, 打包去 pywebview) ②世界时间加「刷新」(绕过天气 15 分钟节流立即重拉) ③文本翻译框自适应高度 (默认 8 行, 随内容长高至 24 行封顶, 按钮行跟随) ④系统设置/软件自检/历史截图/城市选择全部改为主窗口内面板 (Jane 定版「能收的都收」, 不再弹独立窗口, 重复开窗问题从结构上消除) ⑤启动时清理浏览器残留文件 (bookmarks/browser_history/browser_profile) ⑥工具栏改一行 8 按钮 ⑦截图翻译学有道: F4 出无边框浮动条 (原文区透明盖选区透出真实截图对照/译文框在选区下方、不够翻上方/大小随内容/源语言可选/条内复制原文·译文·AI 智能回复), 完整结果窗保留给无选区入口; v1.4.23: ①修真 bug: 配置解析关 % 插值 (分隔符/路径/接口地址带 % 不再抛错) ②备份导入加固 (JSON 先验货后落盘, 坏备份整包拒绝) + 备份说明去掉书签残留文案 ③英文模式运行时漏网文案两批全清 (汇率/托盘/取色器/下载提示/识别结果窗/AI 气泡与接口报错/测试连接结果/计算器/截图浮层, 三个翻译助手改实例方法并本地化报错) ④F4 纯数字/符号截图提示「没有可翻译的文字」不再误报失败 ⑤删死代码, 新增边缘测试套件; v1.4.24: 修 AI 聊天真机 400 (Jane 实测): 智谱 glm-4v-flash 的 max_tokens 上限 1024, 聊天面板传 2048 被拒 (code 1210); 已在 _ai_chat_messages 对智谱统一钳制 [1,1024], 别家不受影响, test_edge 扩至 17 项含此用例; v1.4.25: ①F4 截图翻译合并引擎 (Jane 定案): 配了 AI Key 先 AI 看图翻译 (一次读图+翻译, 尝试上限 20 秒), AI 失效/没配 Key 立刻回退 OCR 通道 ②F4 提速: 免费翻译通道黏性 (通的通道 120 秒内优先)、Google 超时 12→8 秒、MyMemory 12→10 秒、逐行兜底改并发 ③文本翻译源语言改下拉可选 (自动检测+13 种, 改选即重译并真传引擎) ④文本翻译接 AI 通道 + 「启用AI翻译」勾选 (默认开: 勾上才优先 AI、失效回退在线; 不勾绝不调 AI; 选择落盘 TTUseAI) ⑤_ai_chat_image/_ai_chat_messages 加 timeout 参数 (默认 90 不变); v1.4.26: ①F4 修 AI 回复把提示词的「第一部分/第二部分」标签回声进正文 (改提示词措辞+解析层剥标签兜底) ②全部勾选/单选改圆点指示 (选中绿点/未选空心圈, PIL 生成 Dot.indicator, 含经典 tk 城市勾选) ③工具栏 8 按钮统一样式 (AI 功能去掉蓝色描边款) ④F4 第二轮提速: OCR 与 AI 并行 (回退零等待, Jane 定案保持并行)、OCR 引擎启动预热、「翻译中…」占位浮签 ⑤马赛克/模糊加强: 强度随区域自适应 (旧版几乎无效), F1 编辑器预览改真效果 ⑥全面审查修复 18 项: 多显示器坐标校正、长截图/F4 后台线程兜底、备份验 Config.ini+导出原子写、迷你窗脏值兜底、天气失败负缓存改 60 秒、画廊/预览句柄泄漏、计算器英文错误态、AI 空白返回、强力粘贴验返回值、GlobalLock 判空、WinOCR 逐行容错、import_txt 支持 UTF-16、复制反馈存活守卫、配置双编码全新 parser、分隔符脏值校验; 两 ini 438 键同集 (新增 long_fail); v1.4.27: 功能与 1.4.26 相同, 首次提供安装版 (Inno Setup: 按用户安装/原地升级/开始菜单与桌面快捷方式/设置里可卸载; 发布页同时附 KIVO.exe 单文件版与 KIVO-Setup 安装包, Jane 2026-11-25 定案); v1.4.28: ①修任务栏恢复闪黑 (列表补刷推迟到窗口画出后, 不再同步重建堵第一帧) ②截图/贴图设置并入系统设置 (截图翻译目标语言/对照翻译/延时秒数/UI 检测, 与主窗口共用同一变量两处同步) ③F4 浮动条重做: 原文框全透明只留 1px 细边、与选区等大, 译文框独立白卡与原文框像素等宽左对齐, 功能条独立成条保持自然宽度 ④F4 截图翻译不使用 UI 检测 (纯自由框选, F1 等不受影响) ⑤UI 检测三招: 悬停常驻 UIA 桥实时查元素、假框过滤 (占整窗 85% 以上的容器矩形不要)、拖拽边缘 8px 磁吸 ⑥AI 分工: AI 聊天/看图翻译/标注栏 AI/智能回复/文本翻译五路可各选一家 (缺省跟随当前服务, 指定的那家没 Key 自动回退当前服务), 预设扩到 14 家 (新增 OpenAI/Gemini/Claude/DeepSeek/Kimi/火山豆包/腾讯混元/百度千帆/Grok/Ollama 本地自建), 修 _ai_cfg 镜像串扰真 bug (读别家配置会串到当前服务的 key/地址/模型, 分工会把请求发错地方) ⑦第五轮审查优化: UIA 桥读行加 2.5 秒超时杀桥 (防挂起应用堵死检测)、历史截图画廊缩略图分批渲染 (打开不冻结)、备份导入单文件 64MB 上限、记录/常用语落盘改紧凑 JSON (文件小三成读写更快); v1.4.29: ①品牌升级为 KIVO 启沃 (新 Logo/配色/功能改名/启动页/关于 KIVO) ②左侧边栏导航 (Jane 定序: AI 助手第一/翻译中心第二, 世界时钟与货币汇率分开) ③Dots.ai 第 15 家预设 + 深度思考开关 (实测: 正文被思考吃空时自动关思考重试一次) ④AI 聊天 GPT/豆包式改造 (+菜单附件/建议行/最近对话置顶重命名删除/圆角弹窗/气泡内豆包式图标行含朗读) ⑤迷你翻译 F10 + 复制即译 F11 (独立开关与热键, 跟随文本翻译的 AI 开关, 复制即译只按热键触发不监听剪贴板) ⑥约时间换算 (含单语复制模式)/对方作息提示/复制双语 ⑦计算器放大居中+计算历史/汇率 30 币种国旗/世界时钟天气图标+温馨提醒+分享 ⑧全局圆角 (主窗口外框直角除外)+KIVO 配色+弹窗美化, 标注默认矩形 ⑨设置内检查更新+一键更新 (下载字节数检/MZ 验头/SHA256+RSA 签名双重验证, 无 .sig 的版本拒装) ⑩第六轮深度审查: 边栏最小高度 600 防裁设置项 v1.4.30: 千问审查整改 — OCR 引擎锁竞态 (锁改为类定义时建好)、F7 消费模式只在粘成功时删记录、F4 碎片合并框并集底边、下载链接剥尾标点、恢复 _ini_scalar/_http_base 护栏、save_config/save_phrases 落盘失败记 crash.log。 v1.5.0: AI 助手全面升级 — 模型中心 (多服务商多模型档案/任务级选模型/连接测试/同服务商故障切换)、聊天流式输出与停止生成、图片上下文与图片备份、长期记忆、PDF/Word/Excel 附件解析、附件与历史读取上限、深色边栏与品牌蓝统一、备份事务回滚、热键冲突提示、AI 报错脱敏加固。
+VERSION = "1.7.9"  # v1.7.9 审查整改 (2026-11-30 全量审查, 用户批准 P0+全部 P1): ①P0 转写模型跟随分工 — _voice_send_model: 任务分配给转写/语音显式分工且解析出的服务正是分工服务时用分工模型 (含 RouteSttModel), 原先永远发 VoiceModel, 分工选的模型不生效还会拼出别家地址+本家模型的错误组合; ②P0 Config.ini 补 .bak — 保存时同步原子写 Config.ini.bak (两处落盘点), load_config 主文件两轮编码都读不出时回退 .bak, 用了备份/回退默认打 _config_recovered 标记并在启动后弹一次提示 (新文案 config_recovered/config_reset), 不再静默丢全部 Key; ③P1 summary 未设分工回落 chat (同 stt→voice 模式; 原先直接掉回当前服务, 当前服务没 Key 时自动标题/摘要静默停摆); ④P1 save_config 返回 bool, AI 模型中心保存与代理应用在失败时明示「保存失败」 (新文案 save_failed), 不再照报已保存; ⑤P1 JSON 存储 .bak 改上一代轮换 _write_with_bak (records/phrases/ai_chats/ai_memory/ai_projects/ai_prompts 六处): 先把当前主文件轮换成 .bak 再写新数据, 防逻辑写坏时主备同坏; 提示词库加载同步补 .bak 回退; ⑥P1 四处静默存储失败改记 crash.log (ai_memory/ai_projects/ai_prompts/计算器历史), 与全仓留痕政策对齐; ⑦P1 非流式 AI 响应补 2MiB 上限 (与流式兜底同款), 流式 SSE 错误事件改走 _redact_ai_detail 脱敏后再抛; ⑧P1 分工解析补行为测试 tests/test_audit_fixes_v179.py (原先只有 AST 字符串断言, P0-1 正是这样漏过去的)。 P2 十四项亦于当晚全修 (用户批准): known_case 补齐分工键与模型键大小写、备份清单补 ai_prompts.json、429 无 Retry-After 时默认退避 2 秒且日期形式钳制 30 秒、转写响应验长 + 五处翻译通道响应加 1MiB 上限、进语音页签焦点接管到转写下拉、转写下拉保留手打未保存的模型名、故障切换候选空回复单独报错、crash.log 落盘前统一脱敏、_redact_secrets 与 _redact_ai_detail 对齐 (AIza/ghp_ 形状 + 当前 Key 原文替换)、AI 请求加总时长预算 (慢滴漏封顶)、备份导入暂存/回滚写盘补 fsync、ai_chats 写改代次号+锁串行化且退出同步写、顶栏与转写下拉共用 _ai_model_choice_list、「只纠读取」措辞修正 (见上)。 Gemini 预设默认模型 gemini-2.0-flash 已被谷歌下线 (用户真机连接测试 404, 谷歌报错指引用 gemini-3.8-flash), 预设默认改 gemini-3.8-flash; AI 服务设置整理 (用户反馈谷歌旧模型堆积混乱): 已下线模型 (gemini-1.5-/2.0- 整代) 在读取时统一剔除/纠正 — _ai_model_retired/_ai_filter_rows 覆盖设置列表、聊天顶栏模型切换、任务分工校验与同服务商故障切换四处读取点, _ai_cfg 对已存的下线模型名自动纠正为现行默认 (只纠读取不主动改配置文件, 保存 AI 设置时随保存写回); 任务分配里「AI 聊天」改名「AI 助手」 (与侧边栏叫法统一); 语音翻译并入翻译中心 (用户要求): 侧边栏去掉独立「语音翻译」项, 翻译中心改 Notebook 双页签 (文本翻译/语音翻译, 面板标题改「翻译中心」, 文本页内容与开关不变), 语音面板改建在 Notebook 里 (去掉重复的大标题, 边距收紧), open_voice 改为打开翻译中心并选中语音页签; 所有翻译默认目标语言改简体中文 (用户定版): 代码默认本就是 zh-CN, 但老配置里存着的 zh-TW 让全部入口 (截图/文本/迷你/复制即译共读 [Snip] TransTarget) 都走繁体, 故加一次性迁移 _migrate_target_simplified (zh-TW→zh-CN, 带 TgtSimplified179 标记只跑一次, 用户日后再改回繁体不被打回), 语音面板目标语言改统一读 trans_target() (原先单读的 [Translate] Target 是无人写入的死键); 翻译功能四个开关 (启用AI翻译/启用迷你翻译/启用复制即译/复制即自动翻译) 从翻译中心顶栏搬进系统设置「翻译服务设置」区 (用户要求; 该区表单用 grid, 开关行跟着 grid 排 — 混 pack 直接抛错, 截图验收抓到并已修), 开关变量改在 __init__ 统一建 (_init_trans_toggle_vars), 不再跟翻译中心面板懒建 (防没打开过设置时已保存的开关值被误读成默认); 任务分配按系统实际用到的 AI 功能详细分类 (用户要求): 全量盘点调用点后扩为九路 — AI 助手/摘要与标题/看图翻译/标注栏 AI/智能回复/划词 AI/文本翻译/语音转写/语音翻译; 补三个缺口: RouteVoice 自 v1.7.0 有代码却从没进过任务分配界面 (本版补行), 划词 AI (Ctrl+Alt+A) 原先没传 route 只能跟随当前服务 (新增 RouteSelect 并接线), 自动标题与长对话摘要原先混在 chat 路 (拆出 RouteSummary, 可给便宜小模型); 语音转写从 RouteVoice 里拆出 RouteStt (转写取配置三处改走 stt, 没单独指定时 _ai_cfg_for 回落 voice, 老用户行为不变), 两 ini 补 ai_route_voice/stt/select/summary 四键; 转写模型选择列表与 AI 助手顶栏同款 (用户要求): _voice_model_choices 把全部已配 Key 服务商的模型档案以「服务商 · 模型」标签列出 (当前转写服务商的 ASR 裸名候选附后, 手打裸名仍可用), 点选标签即切 RouteStt+RouteSttModel+VoiceModel (_voice_model_picked, 与顶栏切换同规矩), 发送时经 _voice_model_effective 还原真实模型名 (不把标签当模型发); 追问引用条的 ✕ 关闭按钮挪到整个引用条右端垂直居中并放大加深 (用户指图要求: 原 ✕ 在摘要行尾 10pt 浅灰, 且 pack 顺序在长文本之后, 宽度常被挤没 — 等于一直看不见; 改为在 quote_bar 里先 pack 占位, 悬停变蓝)。历史: v1.7.8: 按 jakubkrehel/skills 设计方案做 UI 改版 P0+P1 (用户批准): 全局令牌 — 辅助文字对比提阶 (UI_MUTED #8E8E93→#6E6E73, 白/浅灰底 ≥4.5:1; UI_MUTED_2 #AEAEB2→#8E8E93; 深色同步), 侧边栏选中态改品牌蓝浅底+蓝字 (用户定版 UI_SIDE_ACTIVE_BG=#D6E6FF/UI_SIDE_ACTIVE_TEXT, 深色 #1E3A5F/#5AAEFF), 新增按钮文字档 Link.TButton 并归档 (剪贴板「更多操作」、下载「复制标题/复制文案」), 圆角背板默认对齐 R_CARD 12; 设置页分区统一 (去蓝竖条, 标题走 TYPE card 令牌, 圆角 R_CARD, 顶部行距入阶梯); 无水印下载按钮归档 (解析/导入登录文件/批量下载回次按钮档, 开始下载保持唯一主按钮) + 进度条只在忙碌时出现 (set_busy 控制) + 画廊空状态引导行与滚动条按需显示; 时间天气节日行红色 #C44536 改品牌蓝信息色、卡内左边缘统一 12、分享命中区加大; AI 空对话建议行改浅底候选卡 (hover 变色); 复制即译卡悬停暂停 20 秒自动关 (_ct_autoclose_check, 已点智能回复照旧不关); 另修语音转写 1211 (用户真机实测: 转写走智谱但模型还是默认 whisper-1 — 智谱没有这个 OpenAI 模型名, 发送前 _voice_resolve_model 按服务商纠正为 glm-asr-2512, 用户自填名不动; 1211/1214 报错经 _voice_error_hint 人话化); 语音面板「转写模型」改可编辑下拉 (用户要求像 AI 助手一样选模型: _voice_model_candidates 按语音分工的服务商给候选 — 智谱 glm-asr-2512 / OpenAI whisper-1 与 gpt-4o-transcribe 系 / 硅基流动 SenseVoiceSmall, 当前值保首位, 仍可手打别的名字; 每次打开面板按当前分工刷新候选)。历史: v1.7.7: 无水印下载加标题/文案区 (用户圈出下载记录区要求: 显示解析出的标题与正文文案, 各加复制按钮 — XHS 解析器补提取 desc, yt-dlp 用 description; 解析与整条下载完成都会填入); 原「标题/平台/文件」下载记录列表按用户定版整块删除 (没有任何实际意义, 三处 tree.insert 一并去掉, 空间让给画廊); AI 回复卡的「回复」改豆包式「追问」 (用户发豆包截图定版: 点追问不在输入框塞引用头, 改为输入框上方出现引用条 — 蓝色色条+引用摘要+✕+「解释一下/详细展开/举个例子」建议词, 输入框空时点建议词直接发送、已打字时接在后面; 发送时 send() 把【追问: …】头拼进消息并清引用条, 切换/新建/清空对话也清; 图标换双引号 _draw_quote); 系统设置 AI 区加「智能回复风格」三条可编辑文本框 (用户定版: 三条候选的风格由用户逐条自己填 — 存 [AI] ReplyStyle1/2/3, 风格名或一句话描述都行, 失焦/回车落盘; 没改/留空回退内置默认 自然口语/礼貌稳妥/简短干练 且提示词与原版逐字一致, _reply_prompt_for_styles 拼词, Shift+F4 候选与结果窗/浮动条两条链路都走 _reply_prompt(); 注: 本条曾先做成单选四档, 用户纠正后改为可编辑文本框); 复制即译加自动模式 (用户追加: 翻译中心顶栏新增「复制即自动翻译」开关, 存 [Translate] CopyTransAuto 默认关 — 开后在别的软件里复制文字即在光标旁弹卡翻译不用按 F11, 与剪贴板历史共用 800ms tick (_clip_loop_active 任一开关开即续排, 历史关着也为自动模式起轮询), 防打扰四道闸: 本程序自己的复制不弹 (self 标记)、KIVO 前台时不弹、同一段不重复弹、1.2 秒内连环复制不重复触发, 文本资格 _ct_auto_text_ok (2~2000 字且含字母), 触发后走与 F11 相同的 _copy_trans_start); 复制即译小卡对齐截图翻译 (用户追加: ①卡上加语言行 — 源语言「自动检测」+13 种可自选、目标语言可改, 改选即重译 _ct_translate (源语言真传两条引擎), 默认目标跟随翻译设置 ②「复制双语」改「复制原文」 (与截图翻译结果窗同款; 文本面板的复制双语不动) ③加「AI 智能回复」按钮 — 复制的是文字不是截图, 走文本通道 _reply_text_prompt (与图片版共用用户自定义三风格) + _ai_chat_messages route=reply, 候选渲染同截图版 (粘贴/复制/换一批), 点后取消卡的 20 秒自动关闭 _ct_keep; 卡内容长高后 _ct_reposition 按锚点钳回屏幕内)。历史: v1.7.6: 无水印下载解析画廊 (用户要求: 解析成功后把每个文件列成缩略图卡展示在下方, 每张图下有单独下载键, 可勾选后一键批量下载; 每张卡另加「预览」键拉原图大图查看 (单击/Esc 关闭, 无封面的视频禁用); 单文件抓取与整条下载共用 dl_fetch_file, 保存目录规则与「开始下载」一致 (含每次询问); yt-dlp 平台解析出的单个视频同样入画廊, 其下载键走原整条流程)。历史: v1.7.5: 语音转写自动转码 (用户真机反馈: 智谱转写只收 wav/mp3 且单次 ≤30 秒, ogg 被 1214 拒) — 构建打包 ffmpeg (GyanD 7.1.1 essentials, 构建时按 sha256 验哈希再 --add-binary 入包, LICENSE 一并入包), _voice_transcribe 上传前按 _voice_limits 的服务商约束自动备文件 (_voice_prepare: 受限服务商如智谱 bigmodel.cn/z.ai → ffmpeg 转 mp3 单声道 16kHz + 28 秒切片逐段转写拼回, 中文拼接不加空格/西文加空格; 时长先 ffmpeg -i 探, wav/mp3 且 ≤30 秒原样直传; 无约束的 OpenAI 兼容服务原样直传; ffmpeg 不可用时受限格式给人话报错); 另修 F4 切语言失败 (用户真机反馈: 浮动条/结果窗切目标语言只走免费通道, Google 免费接口与 MyMemory 同时限流/不通就整段失败, 配好的 AI 通道闲置): translate_text_to 免费通道全灭时加 AI 兜底 (复用 _ai_text_translate, 受「启用AI翻译」开关约束, 关了绝不调; 已 AI 优先的文本面板/F10/F11/自检调用点传 ai_fallback=False 防重复调用); 另修 AI 对话发图不显示 (用户真机反馈: 图本有存盘并发给 AI, 但气泡只显示 🖼 占位、从不渲染): 气泡按 image_paths 画真实缩略图 (单图 240/多图 150 三列网格, 点击看大图, PhotoImage 引用挂 row 防回收, 文件已清掉退回占位), 发送即时路径补传 msg_ref; 另修 AI 回复卡四角 (用户真机圈出: 直角外框 + 圆角气泡两层叠放, 气泡四角露页面底色成白色缺角): 回复合成一张 Canvas 圆角卡 (圆角底/文字/分隔线直绘, 图标行同色内嵌 Frame 承载), bubble() 画布背景改跟随父级; 另按用户要求去掉回复卡的点赞/点踩/分享 (没实际作用), 分享改为「回复」 (引用该条回复到输入框接着追问, 新增 _draw_reply 图标)。历史: v1.7.4: 时间天气改造 (用户定版) — ①「世界时钟」改名「时间天气」 ②卡片放大 (每行 3 张、大字号, 卡片+日历区可滚动) ③可添加城市上限 15→11 (本地不算) ④新增日历 (本地月历, 可翻月/回到今天, 今天高亮, 中国法定假日标在格子里) ⑤每张卡加当地节日行 (今日节日/下一个节日; 内置 24 个国家/地区节日数据: 固定日期+规则推算 (第N个周X/复活节偏移)+2026-2027 逐年表 (农历/宗教节日, 已逐项核对公开年历), 离线可用, 目录外城市按 tzdata 国家表匹配) ⑥AI 聊天输入框可直接粘贴图片 (Ctrl+V: 截图/复制的图片直接挂附件, 资源管理器里复制的图片文件也行, 文字粘贴不受影响, 走选图同一条管线含 9 张上限) ⑦检查更新改走网页直连 (用户反馈总是失败: 旧顺序先打 api.github.com, 它在不少网络下连不上; 改为先探 github.com/releases/latest 跳转拿版号, 安装包/.sig 地址按发布命名规则直拼 —— 已对真实仓库验证资产存在, 安装时仍有签名+哈希双重验证兜底; API 降为兜底, 另加跟随跳转看落点的第二探法) ⑧AI 助手新增「项目」 (仿 ChatGPT/豆包, 用户拍板): 侧边栏项目区 (列表/搜索外新建/置顶), 对话可归入项目 (右键移动到项目, 项目内新建直接归属), 项目页「聊天/数据源」双页签, 项目指令作为系统提示注入项目内所有对话, 数据源挂本地文件/文本/文件夹 (发消息时作背景资料注入, 总长封顶), 记忆模式二选一 (默认记忆/仅限项目记忆=不注入全局长期记忆), 删项目连其对话一起删 (带确认, GPT 原样); 存 ai_projects.json 并进备份清单; 测试 267 项。历史: v1.7.3 (未单独发布, 内容并入本版): 无水印下载增强 + F4 浮动条译文框高度修复 (真机反馈) — ①小红书改走内置直连解析 (手机 UA 拉 H5 页 __INITIAL_STATE__, 免登录拿图/视频, 短链与 rednote 域名同样路由, yt-dlp 降为兜底) ②新增「导入登录文件」: cookies.txt 导入后合并存数据目录 dl_cookies.txt, 下载时以 cookiefile 优先于 Chrome 登录状态 (绕开新版 Chrome App-Bound 加密导致 yt-dlp 解不开 cookie 的坑, 浏览器也不用关) ③报错按签名人话化 (DPAPI 解密失败/无格式/需登录/不支持分别给可执行提示 + 附原始报错) ④F4 浮动条译文框改按 Tk 真实折行定高 (旧版字符宽度估行数×固定 24px 行高, 中文最后一行被切; 结果窗 v1.7.1 已修, 浮动条漏网, 本版补齐; count 返回元组的 Python 版本也兼容) ⑤移除「项目」工作台 (用户定版不用: 侧边栏入口/面板/数据层/图标一并删除; 已有 projects.json 数据文件保留在数据目录不删); 测试 232 项。历史: v1.7.2: 修页面切换叠屏 (真机反馈) — AI 助手/剪贴板/汇率/开发者工具/图片批量五个视图入口的隐藏清单漏了后加的面板 (项目/语音等), 切走后旧面板赖着不走、页面叠罗汉; 全部 _show_* 入口收敛到共用 _forget_main_panels + 面板全集 _MAIN_PANELS, 新增 test_panel_switch 回归守卫 (AST 静态检查每个入口都藏全); 测试 224 项。历史: v1.7.1: 修复截图翻译结果窗中文译文显示不完整 — 译文框改用 Tk 真实折行(displaylines)定高度, 不再依赖手算行数(中文/字体度量偏差会把最后一行挤出框); 译文框改浅灰底 UI_SOFT 与原文白底区分, 高度随内容贴合、不再强制与原文框等高; 测试 221 项。历史: v1.7.0: 新增语音翻译工作台 — 左侧导航独立项, 选音频文件(OGG/Opus、M4A/AAC、MP3、WAV、WEBM、FLAC 等, ≤25MB)后走 OpenAI 兼容 /audio/transcriptions 云端转写(标准库手写 multipart, 转写模型可改, 复用现有服务商 Key, 新增 RouteVoice 分工), 再用现有 AI 通道译成目标语言, 原文/译文双卡片展示并支持复制与 Windows TTS 朗读; 测试 216 项。历史: v1.6.3: AI 助手七项优化 — ①token 预算上下文裁剪+早期对话自动摘要 ②长期记忆按相关性注入 TopN ③429 按 Retry-After 自动退避重试 ④提示词库/角色预设(本地 ai_prompts.json, 按会话持久化) ⑤图片统一压到长边 1568/JPEG q85+data URL 缓存+一轮多图 ⑥流式中断后断点续写 ⑦跨对话搜索+首轮自动标题; 测试 197 项。历史: v1.6.2: 九个新功能 — ①全局快捷面板(F12, 搜索记录/常用语/安全算术, 回车即粘贴) ②划词 AI(Ctrl+Alt+A, 光标浮窗: 翻译/润色/总结/解释/换语气, 自动还原剪贴板) ③截图贴图增强(取色器历史色板 HEX/RGB/HSL+屏幕取色、屏幕标尺、二维码生成) ④开发者工具箱(时间戳/JSON/正则/Base64/单位换算, 纯标准库) ⑤深色模式(31 个深色令牌, 重启生效) ⑥番茄钟(25/5, 时长可配) ⑦窗口管理(置顶/半透明/分屏/居中) ⑧更新镜像通道(GitHub 兼容反代, 镜像优先) ⑨图片批量处理(缩放/格式/质量/水印, 后台线程); 测试 170 项。历史: v1.4.22: ①去掉内置浏览器整套 (Jane 真机定版不好用: 面板/书签/历史/菜单/pywebview 子进程全删, 工具栏回 8 按钮, 自检减为六项, 打包去 pywebview) ②世界时间加「刷新」(绕过天气 15 分钟节流立即重拉) ③文本翻译框自适应高度 (默认 8 行, 随内容长高至 24 行封顶, 按钮行跟随) ④系统设置/软件自检/历史截图/城市选择全部改为主窗口内面板 (Jane 定版「能收的都收」, 不再弹独立窗口, 重复开窗问题从结构上消除) ⑤启动时清理浏览器残留文件 (bookmarks/browser_history/browser_profile) ⑥工具栏改一行 8 按钮 ⑦截图翻译学有道: F4 出无边框浮动条 (原文区透明盖选区透出真实截图对照/译文框在选区下方、不够翻上方/大小随内容/源语言可选/条内复制原文·译文·AI 智能回复), 完整结果窗保留给无选区入口; v1.4.23: ①修真 bug: 配置解析关 % 插值 (分隔符/路径/接口地址带 % 不再抛错) ②备份导入加固 (JSON 先验货后落盘, 坏备份整包拒绝) + 备份说明去掉书签残留文案 ③英文模式运行时漏网文案两批全清 (汇率/托盘/取色器/下载提示/识别结果窗/AI 气泡与接口报错/测试连接结果/计算器/截图浮层, 三个翻译助手改实例方法并本地化报错) ④F4 纯数字/符号截图提示「没有可翻译的文字」不再误报失败 ⑤删死代码, 新增边缘测试套件; v1.4.24: 修 AI 聊天真机 400 (Jane 实测): 智谱 glm-4v-flash 的 max_tokens 上限 1024, 聊天面板传 2048 被拒 (code 1210); 已在 _ai_chat_messages 对智谱统一钳制 [1,1024], 别家不受影响, test_edge 扩至 17 项含此用例; v1.4.25: ①F4 截图翻译合并引擎 (Jane 定案): 配了 AI Key 先 AI 看图翻译 (一次读图+翻译, 尝试上限 20 秒), AI 失效/没配 Key 立刻回退 OCR 通道 ②F4 提速: 免费翻译通道黏性 (通的通道 120 秒内优先)、Google 超时 12→8 秒、MyMemory 12→10 秒、逐行兜底改并发 ③文本翻译源语言改下拉可选 (自动检测+13 种, 改选即重译并真传引擎) ④文本翻译接 AI 通道 + 「启用AI翻译」勾选 (默认开: 勾上才优先 AI、失效回退在线; 不勾绝不调 AI; 选择落盘 TTUseAI) ⑤_ai_chat_image/_ai_chat_messages 加 timeout 参数 (默认 90 不变); v1.4.26: ①F4 修 AI 回复把提示词的「第一部分/第二部分」标签回声进正文 (改提示词措辞+解析层剥标签兜底) ②全部勾选/单选改圆点指示 (选中绿点/未选空心圈, PIL 生成 Dot.indicator, 含经典 tk 城市勾选) ③工具栏 8 按钮统一样式 (AI 功能去掉蓝色描边款) ④F4 第二轮提速: OCR 与 AI 并行 (回退零等待, Jane 定案保持并行)、OCR 引擎启动预热、「翻译中…」占位浮签 ⑤马赛克/模糊加强: 强度随区域自适应 (旧版几乎无效), F1 编辑器预览改真效果 ⑥全面审查修复 18 项: 多显示器坐标校正、长截图/F4 后台线程兜底、备份验 Config.ini+导出原子写、迷你窗脏值兜底、天气失败负缓存改 60 秒、画廊/预览句柄泄漏、计算器英文错误态、AI 空白返回、强力粘贴验返回值、GlobalLock 判空、WinOCR 逐行容错、import_txt 支持 UTF-16、复制反馈存活守卫、配置双编码全新 parser、分隔符脏值校验; 两 ini 438 键同集 (新增 long_fail); v1.4.27: 功能与 1.4.26 相同, 首次提供安装版 (Inno Setup: 按用户安装/原地升级/开始菜单与桌面快捷方式/设置里可卸载; 发布页同时附 KIVO.exe 单文件版与 KIVO-Setup 安装包, Jane 2026-11-25 定案); v1.4.28: ①修任务栏恢复闪黑 (列表补刷推迟到窗口画出后, 不再同步重建堵第一帧) ②截图/贴图设置并入系统设置 (截图翻译目标语言/对照翻译/延时秒数/UI 检测, 与主窗口共用同一变量两处同步) ③F4 浮动条重做: 原文框全透明只留 1px 细边、与选区等大, 译文框独立白卡与原文框像素等宽左对齐, 功能条独立成条保持自然宽度 ④F4 截图翻译不使用 UI 检测 (纯自由框选, F1 等不受影响) ⑤UI 检测三招: 悬停常驻 UIA 桥实时查元素、假框过滤 (占整窗 85% 以上的容器矩形不要)、拖拽边缘 8px 磁吸 ⑥AI 分工: AI 聊天/看图翻译/标注栏 AI/智能回复/文本翻译五路可各选一家 (缺省跟随当前服务, 指定的那家没 Key 自动回退当前服务), 预设扩到 14 家 (新增 OpenAI/Gemini/Claude/DeepSeek/Kimi/火山豆包/腾讯混元/百度千帆/Grok/Ollama 本地自建), 修 _ai_cfg 镜像串扰真 bug (读别家配置会串到当前服务的 key/地址/模型, 分工会把请求发错地方) ⑦第五轮审查优化: UIA 桥读行加 2.5 秒超时杀桥 (防挂起应用堵死检测)、历史截图画廊缩略图分批渲染 (打开不冻结)、备份导入单文件 64MB 上限、记录/常用语落盘改紧凑 JSON (文件小三成读写更快); v1.4.29: ①品牌升级为 KIVO 启沃 (新 Logo/配色/功能改名/启动页/关于 KIVO) ②左侧边栏导航 (Jane 定序: AI 助手第一/翻译中心第二, 世界时钟与货币汇率分开) ③Dots.ai 第 15 家预设 + 深度思考开关 (实测: 正文被思考吃空时自动关思考重试一次) ④AI 聊天 GPT/豆包式改造 (+菜单附件/建议行/最近对话置顶重命名删除/圆角弹窗/气泡内豆包式图标行含朗读) ⑤迷你翻译 F10 + 复制即译 F11 (独立开关与热键, 跟随文本翻译的 AI 开关, 复制即译只按热键触发不监听剪贴板) ⑥约时间换算 (含单语复制模式)/对方作息提示/复制双语 ⑦计算器放大居中+计算历史/汇率 30 币种国旗/世界时钟天气图标+温馨提醒+分享 ⑧全局圆角 (主窗口外框直角除外)+KIVO 配色+弹窗美化, 标注默认矩形 ⑨设置内检查更新+一键更新 (下载字节数检/MZ 验头/SHA256+RSA 签名双重验证, 无 .sig 的版本拒装) ⑩第六轮深度审查: 边栏最小高度 600 防裁设置项 v1.4.30: 千问审查整改 — OCR 引擎锁竞态 (锁改为类定义时建好)、F7 消费模式只在粘成功时删记录、F4 碎片合并框并集底边、下载链接剥尾标点、恢复 _ini_scalar/_http_base 护栏、save_config/save_phrases 落盘失败记 crash.log。 v1.5.0: AI 助手全面升级 — 模型中心 (多服务商多模型档案/任务级选模型/连接测试/同服务商故障切换)、聊天流式输出与停止生成、图片上下文与图片备份、长期记忆、PDF/Word/Excel 附件解析、附件与历史读取上限、深色边栏与品牌蓝统一、备份事务回滚、热键冲突提示、AI 报错脱敏加固。
 # v1.4.20: 瘦身版, 功能零变化 — 打包侧剔除未用组件 (cv2 视频插件/级联数据、numpy 测试集、onnxruntime 的 transformers/tools/quantization/datasets/backend), 已模拟验证删除后 OCR 中英文识别正常
 # v1.4.19: ①AI 面板侧边栏去掉「AI 功能」快捷入口组 (功能本体全保留) ②修复 v1.4.18 的 F4 截图翻译主流程 (_translate_lines 误标 @staticmethod 致后台线程静默失败) ③记录上限改硬线 (全锁定时不再突破 2000) ④截图翻译目标语言扩到 13 种 ⑤内嵌微型浏览器 (WebView2 子进程收编: 谷歌翻译主页/书签栏前 8+书签管理/浏览历史/清除数据/页面缩放/下载说明) ⑥文本翻译面板 (打字停笔 350ms 自动翻译, 无缓存每次实时译) + 工具栏按序重排为两行并配线条图标 ⑦品牌头重排 (系统设置移左上挨着 KIVO, 副标题「多功能工作台」居中, 右上留空) + 软件图标换 Jane 的樱花小女孩原图 ⑧窗口最小高度解锁 (最大化/缩放恢复正常) ⑨全界面双语化补齐 (约 330 条文案入语言文件, 英文模式复检残留中文 0 条) + 第八轮深查 (线程/网络/浏览器生命周期/热键英文保存往返全过)
 # v1.4.18: ①截图翻译修复 (OCR 碎片合并+整段翻译, 结果窗改纯文本) ②翻译结果窗内嵌 AI 智能回复 ③AI/热键/翻译设置全并入系统设置 ④AI 功能改内嵌面板+豆包式侧边栏+最近对话存档 (圆角气泡) ⑤主窗口简约重设计 (方角) ⑥货币汇率 ⑦计算器 ⑧常用语库面板化+序号 ⑨世界时间 (全球城市自选+当地天气) ⑩无水印下载 (FB/IG/小红书等, 保存位置可每次询问或固定) ⑪历史截图保存设置 (张数/不保存, 含 GIF) ⑫移除网络搜索 ⑬三轮深查整改: AI 回复防串话/时钟计时链/天气失败重试/设置窗滚轮隔离/下载实际文件名/汇率过期刷新/AI 回复增量渲染 (320ms→24ms)/单实例保护/单对话存档封顶 200 条
@@ -484,6 +484,7 @@ def _log_crash(where, exc_type, exc, tb):
     try:
         import traceback as _tb
         text = "".join(_tb.format_exception(exc_type, exc, tb)) if exc_type else str(exc)
+        text = _redact_secrets(text)  # 审查 P2: 日志落盘前统一脱敏 (各抛错点多已在源头脱敏, 这里防未来新增的异常带着 Key/URL 落盘)
         key = (where, text.strip().splitlines()[-1] if text.strip() else "")
         now = time.time()
         if now - _crash_seen.get(key, 0) < 60: return
@@ -543,14 +544,17 @@ def _write_with_bak(path, text):
             if old: _atomic_write(path + ".bak", old)
     except Exception: pass
     _atomic_write(path, text)
-def _redact_secrets(text):
+def _redact_secrets(text, secret=""):
     """把文本里的密钥类内容抹掉再显示/记录 (2026-11-27 GPT 审计 P1-06): 接口报错可能回显请求头、
-    谷歌翻译的报错 URL 里直接带着 key, 这些文本会进弹窗和日志, 必须先脱敏。"""
+    谷歌翻译的报错 URL 里直接带着 key, 这些文本会进弹窗和日志, 必须先脱敏。
+    审查 P2: 与 _redact_ai_detail 对齐 — 补 AIza/ghp_ 形状与「当前 Key 原文」兜底替换 (secret 给了才替)。"""
     s = str(text or "")
     s = re.sub(r"(?i)bearer\s+[A-Za-z0-9\-._~+/]+={0,2}", "Bearer ***", s)
     s = re.sub(r"(?i)([?&]key=)[^&\s]+", r"\1***", s)
     s = re.sub(r"(?i)((?:api[-_]?key|secret|sign|token)[\"']?\s*[:=]\s*[\"']?)[^\"'\s,}]+", r"\1***", s)
     s = re.sub(r"sk-[A-Za-z0-9\-_]{8,}", "sk-***", s)
+    s = re.sub(r"\b(AIza[A-Za-z0-9_\-]{10,}|ghp_[A-Za-z0-9]{12,})", "***", s)
+    if secret and len(secret) >= 4: s = s.replace(secret, "***")
     return s
 
 def _pdf_unescape_literal(b):
@@ -1378,7 +1382,9 @@ class App(tk.Tk):
                        "ReplyKey", "ApiKey", "Model", "BaseUrl",
                        "ZhipuKey", "ZhipuModel", "ZhipuBase", "BailianKey", "BailianModel", "BailianBase",
                        "SiliconflowKey", "SiliconflowModel", "SiliconflowBase", "CustomKey", "CustomModel", "CustomBase",
-                       "RouteChat", "RouteVision", "RouteReply", "RouteText", "RouteAnnotate", "Thinking",
+                       "RouteChat", "RouteVision", "RouteReply", "RouteText", "RouteAnnotate", "RouteVoice", "RouteStt", "RouteSelect", "RouteSummary", "Thinking",
+                       "RouteChatModel", "RouteVisionModel", "RouteReplyModel", "RouteTextModel", "RouteAnnotateModel", "RouteVoiceModel", "RouteSttModel", "RouteSelectModel", "RouteSummaryModel",
+                       "VoiceModel", "ModelProfiles", "TgtSimplified179",
                        "OpenaiKey", "OpenaiModel", "OpenaiBase", "GeminiKey", "GeminiModel", "GeminiBase",
                        "ClaudeKey", "ClaudeModel", "ClaudeBase", "DeepseekKey", "DeepseekModel", "DeepseekBase",
                        "MoonshotKey", "MoonshotModel", "MoonshotBase", "VolcengineKey", "VolcengineModel", "VolcengineBase",
@@ -2609,7 +2615,8 @@ class App(tk.Tk):
         threading.Thread(target=work, daemon=True).start()
     # ---------- 数据备份/恢复 ----------
     _BACKUP_FILES = ["Config.ini", "records.json", "records.json.bak", "phrases.json", "phrases.json.bak",
-                     "ai_chats.json", "ai_memory.json", "ai_projects.json"]
+                     "ai_chats.json", "ai_memory.json", "ai_projects.json",
+                     "ai_prompts.json", "ai_prompts.json.bak"]  # 审查 P2: 提示词库原先不在备份内
     def _export_backup(self, path):
         import zipfile
         tmp = path + ".tmp"  # 先写临时再换名: 旧版直接在目标路径建 zip, 中途失败会把原有的一份好备份截断销毁 (审查发现)
@@ -2702,7 +2709,7 @@ class App(tk.Tk):
                         raise ValueError("invalid backup path")
                     os.makedirs(os.path.dirname(destination), exist_ok=True)
                     tmp = destination + ".tmp"
-                    with open(tmp, "wb") as f: f.write(data)
+                    with open(tmp, "wb") as f: f.write(data); f.flush(); os.fsync(f.fileno())  # 审查 P2: 暂存落盘补 fsync, 与 _atomic_write 同等结实 (防导入途中断电留撕裂文件)
                     staged.append((tmp, destination))
                 for tmp, dst in staged: os.replace(tmp, dst)
             except Exception:
@@ -2715,7 +2722,7 @@ class App(tk.Tk):
                         if old is None:
                             if os.path.exists(p): os.remove(p)
                         else:
-                            with open(p, "wb") as f: f.write(old)
+                            with open(p, "wb") as f: f.write(old); f.flush(); os.fsync(f.fileno())
                     except Exception: pass
                 raise
     def _backup_export_dialog(self):
@@ -5518,7 +5525,9 @@ try {
              "appid": appid, "salt": salt, "sign": sign})
         req = urllib.request.Request(url, headers={"User-Agent": "KIVO"})
         with _open(req, timeout=12) as r:
-            d = _json.loads(r.read().decode("utf-8"))
+            raw = r.read(1024 * 1024 + 1)  # 审查 P2: 响应加上限, 防异常端点回超大响应吃内存 (下同)
+            if len(raw) > 1024 * 1024: raise RuntimeError("百度翻译返回的内容过大，已中止")
+            d = _json.loads(raw.decode("utf-8"))
         if d.get("error_code"): raise RuntimeError(f"{self.t('tr_err_baidu', '百度翻译错误')} {d.get('error_code')}: {d.get('error_msg', '')}")
         return "\n".join(seg.get("dst", "") for seg in d.get("trans_result") or [])
     def _youdao_translate(self, q, target, appkey, secret, source=None):
@@ -5534,7 +5543,9 @@ try {
         req = urllib.request.Request("https://openapi.youdao.com/api", data=data,
                                      headers={"Content-Type": "application/x-www-form-urlencoded", "User-Agent": "KIVO"})
         with _open(req, timeout=12) as r:
-            d = _json.loads(r.read().decode("utf-8"))
+            raw = r.read(1024 * 1024 + 1)
+            if len(raw) > 1024 * 1024: raise RuntimeError("有道翻译返回的内容过大，已中止")
+            d = _json.loads(raw.decode("utf-8"))
         if str(d.get("errorCode", "0")) != "0": raise RuntimeError(f"{self.t('tr_err_youdao', '有道翻译错误码')} {d.get('errorCode')}")
         return "\n".join(d.get("translation") or [])
     def _google_translate(self, q, target, apikey, source=None):
@@ -5549,9 +5560,11 @@ try {
                                      headers={"Content-Type": "application/x-www-form-urlencoded", "User-Agent": "KIVO"})
         try:
             with _open(req, timeout=12) as r:
-                d = _json.loads(r.read().decode("utf-8"))
+                raw = r.read(1024 * 1024 + 1)
+                if len(raw) > 1024 * 1024: raise RuntimeError("谷歌翻译返回的内容过大，已中止")
+                d = _json.loads(raw.decode("utf-8"))
         except Exception as e:  # 异常文本里带着含 key 的 URL, 脱敏后再往上抛 (2026-11-27 GPT 审计 P1-06)
-            raise RuntimeError(_redact_secrets(str(e))) from None
+            raise RuntimeError(_redact_secrets(str(e), apikey)) from None
         if d.get("error"): raise RuntimeError(f"{self.t('tr_err_google', '谷歌翻译错误')} {d['error'].get('code')}: {d['error'].get('message', '')}")
         trs = (d.get("data") or {}).get("translations") or []
         return _html.unescape(trs[0].get("translatedText", "")) if trs else ""
@@ -5773,7 +5786,7 @@ try {
         # 读别家配置时把当前服务的 key/地址/模型全串了过去 (表单里别家字段会显示当前服务的 key, 分工会把请求发错地方)
         active = svc == (g("Service", "zhipu") or "zhipu")
         model = g(pre + "Model") or (g("Model") if active else "") or pmodel
-        if self._ai_model_retired(svc, model): model = pmodel  # 已存的下线模型名 (如 gemini-2.0-flash) 读取时自动纠正为现行默认, 只纠读取不改配置文件
+        if self._ai_model_retired(svc, model): model = pmodel  # 已存的下线模型名 (如 gemini-2.0-flash) 读取时自动纠正为现行默认; 只纠读取不主动改配置文件 (用户在模型中心保存时会随保存写回纠正值)
         return {"service": svc, "key": g(pre + "Key") or (g("ApiKey") if active else ""),
                 "base": g(pre + "Base") or (g("BaseUrl") if active else "") or pbase,
                 "model": model}
@@ -6129,7 +6142,8 @@ try {
         try:
             import email.utils
             dt = email.utils.parsedate_to_datetime(value)
-            return max(0.0, (dt - datetime.datetime.now(dt.tzinfo)).total_seconds())
+            secs = max(0.0, (dt - datetime.datetime.now(dt.tzinfo)).total_seconds())
+            return secs if secs <= 30 else None  # 审查 P2: 日期形式同样钳制 30 秒 (原先不设上限, 调用方截断后会提前重试再撞限流)
         except Exception:
             return None
     def _ai_chat_messages(self, messages, cfg=None, temperature=0.7, max_tokens=1024, timeout=90, route=None, stream_callback=None, cancel_event=None):
@@ -6159,12 +6173,19 @@ try {
                                          data=_json.dumps(req_payload).encode("utf-8"), headers=headers)
             try:
                 open_timeout = min(timeout, 45) if stream_callback is not None else timeout
+                _t0 = time.monotonic()  # 审查 P2: 总时长预算 — urllib 的 timeout 只管单次 socket 操作, 服务端慢滴漏能把后台线程长挂, 这里按调用方给的 timeout 封顶总时长
                 with _open(req, timeout=open_timeout) as r:
                     if stream_callback is None:
-                        raw = r.read(2 * 1024 * 1024 + 1)  # 审查整改 (P1): 原先无上限全量读, 自定义/局域网端点回超大响应能吃爆内存; 与流式兜底同款 2 MiB 上限
+                        raw = bytearray()
+                        while len(raw) <= 2 * 1024 * 1024:  # 审查整改 (P1): 分块读 + 2 MiB 上限 (原先无上限全量读, 异常端点能吃爆内存)
+                            chunk = r.read(65536)
+                            if not chunk: break
+                            raw += chunk
+                            if time.monotonic() - _t0 > timeout:
+                                raise RuntimeError("AI 响应超时，已中止")
                         if len(raw) > 2 * 1024 * 1024:
                             raise RuntimeError("AI 响应超过 2 MiB，已中止")
-                        return _json.loads(raw.decode("utf-8"))
+                        return _json.loads(bytes(raw).decode("utf-8"))
                     chunks = []
                     raw_lines = []
                     saw_sse = False
@@ -6174,6 +6195,8 @@ try {
                             break
                         if len(line) > 1024 * 1024:
                             raise RuntimeError("AI 流式响应单行超过 1 MiB，已中止")
+                        if time.monotonic() - _t0 > timeout:  # 同上: 流式慢滴漏 (每几十秒发一行) 也受总时长预算约束
+                            raise RuntimeError("AI 响应超时，已中止")
                         line = line.decode("utf-8", "replace").strip()
                         if not line:
                             continue
@@ -6213,14 +6236,13 @@ try {
                 # 429 限流: 按 Retry-After 等待后重试一次 (最多等 10 秒), 避免高峰期误判模型故障
                 if e.code == 429 and not _rate_retried:
                     wait_s = self._parse_retry_after(e.headers.get("Retry-After"))
-                    if wait_s is not None:
-                        capped = min(10.0, wait_s)
-                        if cancel_event is not None:
-                            if cancel_event.wait(capped):
-                                raise RuntimeError("stopped")
-                        else:
-                            time.sleep(capped)
-                        return _send(pl, True)
+                    capped = min(10.0, wait_s) if wait_s is not None else 2.0  # 审查 P2: 不少服务商 429 不带 Retry-After, 原先直接不重试; 给默认 2 秒退避
+                    if cancel_event is not None:
+                        if cancel_event.wait(capped):
+                            raise RuntimeError("stopped")
+                    else:
+                        time.sleep(capped)
+                    return _send(pl, True)
                 # Never surface raw server diagnostics: they may echo credentials or request data.
                 try: detail = e.read(2048).decode("utf-8", "ignore")[:200]
                 except Exception: detail = ""
@@ -6231,7 +6253,7 @@ try {
                 raise err
             except Exception as e:
                 if isinstance(e, RuntimeError): raise
-                raise RuntimeError(self.t("ai_err_conn", "AI 接口连不上 ({e}), 检查网络后重试。").replace("{e}", _redact_secrets(str(e))))
+                raise RuntimeError(self.t("ai_err_conn", "AI 接口连不上 ({e}), 检查网络后重试。").replace("{e}", _redact_secrets(str(e), cfg.get("key") or "")))
         def _extract(d):
             try: msg = d["choices"][0]["message"]
             except Exception: raise RuntimeError("AI 接口返回的格式看不懂, 换个模型或检查接口地址。")
@@ -6256,6 +6278,7 @@ try {
                 rows = []
             attempted = {cfg.get("model")}
             tried = 0
+            last_empty = False
             for profile in rows if isinstance(rows, list) else []:
                 if not isinstance(profile, dict) or not profile.get("enabled", True): continue
                 candidate = str(profile.get("model", "")).strip()[:200]
@@ -6269,9 +6292,12 @@ try {
                 try:
                     content, reasoning = _extract(_send(retry_payload))
                     if content: break
+                    last_empty = True  # 审查 P2: 候选「成功但空回复」原先被吞掉, 耗尽后报的还是主模型那个不相干的错
                 except Exception:
+                    last_empty = False
                     continue
             else:
+                if last_empty: raise RuntimeError("备用模型返回了空回复，请稍后重试或检查模型设置。")
                 raise primary_error
         if not content and reasoning and cfg.get("service") == "dots":
             # Dots 实测 (2026-11-27, Jane 的 Key): 深度思考的推理会占用 max_tokens, 推理太长时正文反而是空的 —— 关掉思考重试一次, 保证拿到答案
@@ -6867,7 +6893,7 @@ try {
         正好压在流式输出结束那一刻, 界面会明显顿一下; 真正的写在 _ai_chats_write 的后台线程。"""
         if immediate:
             self._ai_chats_dirty = False
-            self._ai_chats_write(); return
+            self._ai_chats_write(sync=True); return  # 审查 P2: 退出时同步写完再关窗 (原先仍走线程, 与 destroy 赛跑)
         self._ai_chats_dirty = True
         if not getattr(self, "_ai_chats_flush_pending", False):
             self._ai_chats_flush_pending = True
@@ -6879,16 +6905,23 @@ try {
         if getattr(self, "_ai_chats_dirty", False):
             self._ai_chats_dirty = False
             self._ai_chats_write()
-    def _ai_chats_write(self):
+    def _ai_chats_write(self, sync=False):
         try: text = json.dumps(self._ai_chats, ensure_ascii=False)
         except Exception: return
+        # 审查 P2: 写串行化 — 原先每次写都新起线程捕获当时快照, 两次临近写完成顺序不保证, 旧快照可能后落盘盖掉新数据。
+        # 代次号 + 锁: 拿到锁时若已有更新一代, 旧的直接跳过; sync=True (退出) 在当前线程内写完。
+        self._ai_chats_gen = getattr(self, "_ai_chats_gen", 0) + 1
+        gen = self._ai_chats_gen
+        lock = getattr(self, "_ai_chats_lock", None)
+        if lock is None: lock = self._ai_chats_lock = threading.Lock()
         def work():
-            try: _write_with_bak(AI_CHATS_PATH, text)
-            except Exception: _log_crash("store-ai-chats", *sys.exc_info())
+            with lock:
+                if gen != self._ai_chats_gen: return
+                try: _write_with_bak(AI_CHATS_PATH, text)
+                except Exception: _log_crash("store-ai-chats", *sys.exc_info())
+        if sync: work(); return
         try: threading.Thread(target=work, daemon=True).start()
-        except Exception:  # 线程起不来 (极端情况): 退回同步写, 保住数据
-            try: _write_with_bak(AI_CHATS_PATH, text)
-            except Exception: _log_crash("store-ai-chats", *sys.exc_info())
+        except Exception: work()  # 线程起不来 (极端情况): 退回同步写, 保住数据
 
     def _load_ai_memory(self):
         """读 AI 长期记忆 (ai_memory.json, 带 .bak 兜底): 每条 {text, ts}; 最多 100 条、单条截 500 字; 坏档返回空表不抛错"""
@@ -10502,23 +10535,8 @@ try {
         chat_model_map = {}
         chat_model_var = tk.StringVar()
         def refresh_chat_models():
-            chat_model_map.clear()
-            values = []
-            for svc_key in self._AI_PRESETS:
-                cfg = self._ai_cfg(svc_key)
-                if not cfg.get("key"): continue
-                rows = []
-                try:
-                    raw = json.loads(self.cfg.get("AI", "ModelProfiles", fallback="{}") or "{}")
-                    rows = raw.get(svc_key, []) if isinstance(raw, dict) else []
-                except Exception: rows = []
-                rows = self._ai_filter_rows(svc_key, rows)  # 聊天顶栏的模型切换列表同样不列下线模型
-                model_ids = [x.get("model") for x in rows if isinstance(x, dict) and x.get("enabled", True) and x.get("model")]
-                if cfg.get("model") and cfg["model"] not in model_ids: model_ids.insert(0, cfg["model"])
-                for model_id in model_ids:
-                    label = "%s · %s" % (self._ai_preset_name(svc_key), model_id)
-                    chat_model_map[label] = (svc_key, model_id)
-                    values.append(label)
+            values, mp = self._ai_model_choice_list()  # 与转写下拉共用构建逻辑 (含下线模型过滤), 防两处漂移
+            chat_model_map.clear(); chat_model_map.update(mp)
             chat_model_box.configure(values=values)
             current = self._ai_cfg_for("chat")
             current_label = next((label for label, pair in chat_model_map.items()
@@ -11321,14 +11339,18 @@ try {
                 {"client": "gtx", "sl": source or "auto", "tl": target, "dt": "t", "q": q})
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             with _open_url_loose(req, timeout=5) as r:  # 5s: 国内这条基本不通, 别让 8s 超时拖着整批
-                d = _json.loads(r.read().decode("utf-8"))
+                raw = r.read(1024 * 1024 + 1)
+                if len(raw) > 1024 * 1024: raise RuntimeError("翻译返回的内容过大，已中止")
+                d = _json.loads(raw.decode("utf-8"))
             return "".join(seg[0] for seg in (d[0] or []) if seg and seg[0])
         def via_mymemory(q):
             src = source or ("zh-CN" if has_cjk else "en")
             url = "https://api.mymemory.translated.net/get?" + urllib.parse.urlencode({"q": q, "langpair": f"{src}|{target}"})
             req = urllib.request.Request(url, headers={"User-Agent": "KIVO"})
             with _open_url_loose(req, timeout=6) as r:
-                d = _json.loads(r.read().decode("utf-8"))
+                raw = r.read(1024 * 1024 + 1)
+                if len(raw) > 1024 * 1024: raise RuntimeError("翻译返回的内容过大，已中止")
+                d = _json.loads(raw.decode("utf-8"))
             return (d.get("responseData") or {}).get("translatedText") or ""
         def via_api(q):
             tc = self._trans_cfg()
@@ -12969,10 +12991,9 @@ try {
         cur = (current or "").strip()
         if cur and cur not in cands: cands = [cur] + cands
         return cands
-    def _voice_model_choices(self):
-        """转写模型候选与 AI 助手顶栏同款 (用户要求两处一样): 全部已配 Key 服务商的模型档案
-        「服务商 · 模型」标签在前, 当前转写服务商的 ASR 候选名 (裸名) 在后;
-        返回 (values, {标签: (服务键, 模型)})。"""
+    def _ai_model_choice_list(self):
+        """「服务商 · 模型」标签列表 (AI 助手顶栏与转写下拉共用一份构建逻辑, 防两处漂移 — 审查 P2):
+        全部已配 Key 服务商的启用档案 + 各家当前模型置顶; 返回 (values, {标签: (服务键, 模型)})。"""
         values, mp = [], {}
         for svc_key in self._AI_PRESETS:
             cfg = self._ai_cfg(svc_key)
@@ -12988,6 +13009,12 @@ try {
             for model_id in model_ids:
                 label = "%s · %s" % (self._ai_preset_name(svc_key), model_id)
                 if label not in mp: mp[label] = (svc_key, model_id); values.append(label)
+        return values, mp
+    def _voice_model_choices(self):
+        """转写模型候选与 AI 助手顶栏同款 (用户要求两处一样): 全部已配 Key 服务商的模型档案
+        「服务商 · 模型」标签在前, 当前转写服务商的 ASR 候选名 (裸名) 在后;
+        返回 (values, {标签: (服务键, 模型)})。"""
+        values, mp = self._ai_model_choice_list()
         try: stt_cfg = self._ai_cfg_for("stt")
         except Exception: stt_cfg = {}
         for name in self._voice_model_candidates(stt_cfg, self._voice_stt_model()):
@@ -13005,7 +13032,11 @@ try {
             cur_model = self._voice_stt_model()
             cur_svc = self._ai_cfg_for("stt").get("service")
             label = next((l for l, p in mp.items() if p == (cur_svc, cur_model)), None)
-            self._voice_model_var.set(label or cur_model)
+            typed = self._voice_model_var.get()
+            # 审查 P2: 用户手打了还没保存的模型名时别冲掉 — 只有框里为空、或还是上次我们摆的值时才按已存值重置
+            if not typed or typed == getattr(self, "_voice_combo_shown", None):
+                shown = label or cur_model
+                self._voice_model_var.set(shown); self._voice_combo_shown = shown
         except Exception: pass
     def _voice_model_effective(self):
         """下拉里选中的实际模型名: 选的是「服务商 · 模型」标签时取标签里的模型, 否则就是框里的裸名。"""
@@ -13183,6 +13214,8 @@ try {
         try:
             with _open(req, timeout=max(5, min(int(timeout), 300))) as resp:
                 raw = resp.read(8 * 1024 * 1024 + 1)
+            if len(raw) > 8 * 1024 * 1024:  # 审查 P2: 原先只读不验, 超限时静默截断后报「不是有效 JSON」的误导错误
+                raise RuntimeError("转写服务返回的内容过大，已中止。")
         except urllib.error.HTTPError as exc:
             detail = ""
             try: detail = exc.read(2048).decode("utf-8", "replace")
@@ -13222,6 +13255,10 @@ try {
             try: nb.select(self._voice_panel)
             except Exception: pass
         self._voice_refresh_model_combo()  # 每次打开刷新候选 (设置里改了档案/分工这里跟着变)
+        _combo = getattr(self, "_voice_model_combo", None)  # 审查 P2: 焦点从文本页签的输入框接过来 (原先 _show_texttrans_panel 把焦点给了隐藏页签的输入框, 头几下按键无处落)
+        if _combo is not None:
+            try: _combo.focus_set()
+            except Exception: pass
     def _voice_card(self, parent):
         """1px 细边白卡 (Sonoma): 外层细边 frame + 内层白底 padding frame。"""
         outer = tk.Frame(parent, background=self.UI_BORDER)
