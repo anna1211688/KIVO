@@ -1,0 +1,38 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local runtime data and secrets
+.env
+.env.*
+!.env.example
+Config.local.ini
+*.log
+logs/
+records.json
+app/
+shots/
+screenshots/
+history/
+cache/
+temp/
+tmp/
+
+# Build artifacts
+build/
+dist/
+*.spec
+installer/*.exe
+installer/*.sig
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
