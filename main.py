@@ -12352,7 +12352,7 @@ try {
         card = tk.Frame(win, bg=self.UI_SURFACE); card.pack(fill="both", expand=True, padx=1, pady=1)
         cx, cy = self._cursor_xy()
         sw, sh = win.winfo_screenwidth(), win.winfo_screenheight()
-        w, h = 360, 200
+        w, h = 360, 250  # v1.7.10: 结果与原文双行显示 (双语) + 复制按钮行, 高度留足防裁掉按钮
         x = min(max(10, cx + 12), sw - w - 10); y = min(max(10, cy + 12), sh - h - 10)
         win.geometry(f"{w}x{h}+{x}+{y}")
         tk.Label(card, text=self.t("select_ai_title", "划词 AI"), font=self._ui_font(10, True),
@@ -12375,7 +12375,13 @@ try {
     def _select_ai_run(self, win, state, action):
         if state["busy"]: return
         state["busy"] = True
-        state["res_lb"].configure(text=self.t("select_ai_working", "AI 处理中…"), fg=self.UI_MUTED)
+        ans = state.get("ans_lb")
+        if ans is None:
+            ans = tk.Label(state["body"], text="", font=self._ui_font(10), bg=self.UI_SURFACE,
+                           fg=self.UI_TEXT, justify="left", wraplength=320)
+            ans.pack(anchor="w", pady=(4, 0))
+            state["ans_lb"] = ans
+        ans.configure(text=self.t("select_ai_working", "AI 处理中…"), fg=self.UI_MUTED)  # 原文行 (res_lb) 保持不动: 结果另起一行, 双语同屏
         prompt = self._select_ai_prompt(action, state["text"])
         def work():
             try:
@@ -12383,13 +12389,13 @@ try {
                     [{"role": "user", "content": prompt}], temperature=0.3, max_tokens=800, timeout=30, route="select")
                 def done():
                     state["busy"] = False
-                    state["res_lb"].configure(text=answer, fg=self.UI_TEXT)
+                    ans.configure(text=answer, fg=self.UI_TEXT)
                     self._select_ai_add_copy(win, state["body"], state["text"], answer, action == "trans")
             except Exception as e:
                 err = str(e)
                 def done():
                     state["busy"] = False
-                    state["res_lb"].configure(text=err, fg=self.UI_DANGER)
+                    ans.configure(text=err, fg=self.UI_DANGER)
             self._ui_queue.put(done)
         threading.Thread(target=work, daemon=True).start()
     def _select_ai_add_copy(self, win, parent, orig, answer, is_translate=False):
