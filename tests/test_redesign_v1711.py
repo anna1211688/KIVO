@@ -66,6 +66,15 @@ class IconAssetTests(unittest.TestCase):
             size, _ = _png_size(K._LUCIDE_B64[name])
             self.assertEqual(size, (96, 96), name)
 
+    def test_round2_structure(self):
+        # 第二轮结构级放大 (用户反馈第一轮变化不明显): 侧栏/导航/圆角/标题定版值
+        A = K.App
+        self.assertEqual((A.R_CARD, A.R_BTN, A.R_INPUT), (16, 10, 10))
+        self.assertEqual(A.TYPE["page"], 18)
+        self.assertEqual(A.TYPE["card"], 12)
+        self.assertIn("width=232", SOURCE)
+        self.assertIn("width=204, height=44", SOURCE)
+
     def test_nav_icon_split(self):
         # 番茄钟/窗口管理不再与时间天气/设置共用图标
         self.assertIn('_nav("pomo", self.t("pomo_title", "番茄钟"), "timer"', SOURCE)

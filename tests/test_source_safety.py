@@ -973,12 +973,12 @@ class UiRedesignPhase1Tests(unittest.TestCase):
                       "UI_DANGER", "UI_DANGER_BG", "UI_SIDE", "UI_SIDE_TEXT", "UI_SIDE_ACTIVE_BG"):
             self.assertIn(token + " = \"#", SOURCE, token)
         for token in ("SP_1, SP_2, SP_3, SP_4, SP_5, SP_6 = 4, 8, 12, 16, 24, 32",
-                      "R_CARD, R_BTN, R_INPUT, R_PILL = 12, 8, 8, 999",
+                      "R_CARD, R_BTN, R_INPUT, R_PILL = 16, 10, 10, 999",
                       "DUR_FAST, DUR_BASE = 120, 180"):
             self.assertIn(token, SOURCE)
 
     def test_type_scale_is_single_source(self):
-        self.assertIn('TYPE = {"brand": 18, "page": 15, "card": 11, "body": 10, "caption": 9, "micro": 8}', SOURCE)
+        self.assertIn('TYPE = {"brand": 20, "page": 18, "card": 12, "body": 10, "caption": 9, "micro": 8}', SOURCE)  # v1.7.11 第二轮标题级放大后值
 
     def test_sidebar_selection_uses_neutral_gray(self):
         seg = SOURCE[SOURCE.find("class _NavItem"):SOURCE.find("class App")]
