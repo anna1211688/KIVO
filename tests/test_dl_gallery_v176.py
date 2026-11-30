@@ -52,7 +52,7 @@ class DlGalleryTests(unittest.TestCase):
         self.assertNotIn("tree.insert", self.panel)
 
     def test_version_bumped(self):
-        self.assertRegex(SOURCE, r'VERSION = "1\.7\.[6-9]"')  # 画廊自 1.7.6 起; 后续小版本继续带着它
+        self.assertRegex(SOURCE, r'VERSION = "1\.7\.(?:[6-9]|\d{2,})"')  # 画廊自 1.7.6 起; 后续小版本继续带着它 (1.7.10 起两位数)
 
     def test_ini_keys_both_languages(self):
         zh = (ROOT / "Chinese.ini").read_text(encoding="utf-8")

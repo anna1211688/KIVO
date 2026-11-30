@@ -435,7 +435,7 @@ _BTN_ICONS_B64 = {
     "star": "iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAACeUlEQVR4nNWUQUhUURSG/3PfffNmTGdMxRQ3ErhoxsVkkW0EayEEtRxo0SIiWhRCRfvnrFyVqNUqaNUiWhpEKyMS2pQtzAgXtQkRLH0zOE/fu++cFk8Tx4EZI5DO6t7Lf7/733PPucDhhxBE6LBdNBKxy/Zr71ra7nztiZfqO1d1uYVYY5pbb5jIuACAMVj1ttXPmSsKANJrXz6CcDylg+6V+/mN+CYkjYPdWQ0Mx+NfSxbafkTp1a48OfZ7UtoiU7m4lll5je+9Gr29Jha+AYrnzMEcA2i9/fkp7OarEAaHlZelydylenu2wfG1Wm4ttquEvgMQi9kypEgBcCB0F4oSAEE48okwCWBLWJi0owFRHJiJ8qPszx3WrmNXFJY/WOlU6rrSqceUzEDCDYA0ZNMDsJ1OIpCTAcSA7COQTQ9s/Jsl33+C7lMRisQ1UhGflhn9dBKJ9CsCjklYCUHK3ivjkOwmW4AVBKUL3nR+vvoxq8qNBK5obzo/z+H6kEg0RzqpIcK7UGHSSS0SzXG4PuRN5+fhiq6ukP11XCSDwkKiPDWwpAJ/HNohEARABEgEQKAdUoE/Xp4aWEJhIYEimWpM7QbJ5hiuq1jrkdiJGLJTFjlpKz6AhLUegesqZHNcC1EbPIYIizkCR2chTJQ86nDgv5Wt8jNymhMgIjAPYjFHGEPUIFgUiKSjp7+T7KYzwpHHQWW0tHzivDeZvcJRcFnM5jLs1GBHT38niASQfZz94EJcKYHwsJCaEd44XZroe4gXYBTEKj3oex76qwMQmglku0ULjTUaAKDp3reuPxN3Vtca79EcLIR2PqG9y0I73+nfQf+J5n+J39QzDLg7vrq5AAAAAElFTkSuQmCC",
     "voice": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAfElEQVR4nO2WwQrAIAxDrez/f9lddhgjnctapWLfqWBoQ4NoKUlioF1YelTLcFRPM+DFJwPsqhl91wC7ala/RgTTDHhcqzdQ/3o/RLXncFTHiiANpIG9DYiIoNoLrf+hiUaA+seJQIONhtb3BBrP9+JvfPEjCM3o/0OyBydhRVv+p1U1MAAAAABJRU5ErkJggg==",
 }  # 按钮小图标 (22px, PIL 手绘线条风: 图标+文字并排, 与常见软件一致)
-VERSION = "1.7.9"  # v1.7.9 审查整改 (2026-11-30 全量审查, 用户批准 P0+全部 P1): ①P0 转写模型跟随分工 — _voice_send_model: 任务分配给转写/语音显式分工且解析出的服务正是分工服务时用分工模型 (含 RouteSttModel), 原先永远发 VoiceModel, 分工选的模型不生效还会拼出别家地址+本家模型的错误组合; ②P0 Config.ini 补 .bak — 保存时同步原子写 Config.ini.bak (两处落盘点), load_config 主文件两轮编码都读不出时回退 .bak, 用了备份/回退默认打 _config_recovered 标记并在启动后弹一次提示 (新文案 config_recovered/config_reset), 不再静默丢全部 Key; ③P1 summary 未设分工回落 chat (同 stt→voice 模式; 原先直接掉回当前服务, 当前服务没 Key 时自动标题/摘要静默停摆); ④P1 save_config 返回 bool, AI 模型中心保存与代理应用在失败时明示「保存失败」 (新文案 save_failed), 不再照报已保存; ⑤P1 JSON 存储 .bak 改上一代轮换 _write_with_bak (records/phrases/ai_chats/ai_memory/ai_projects/ai_prompts 六处): 先把当前主文件轮换成 .bak 再写新数据, 防逻辑写坏时主备同坏; 提示词库加载同步补 .bak 回退; ⑥P1 四处静默存储失败改记 crash.log (ai_memory/ai_projects/ai_prompts/计算器历史), 与全仓留痕政策对齐; ⑦P1 非流式 AI 响应补 2MiB 上限 (与流式兜底同款), 流式 SSE 错误事件改走 _redact_ai_detail 脱敏后再抛; ⑧P1 分工解析补行为测试 tests/test_audit_fixes_v179.py (原先只有 AST 字符串断言, P0-1 正是这样漏过去的)。 P2 十四项亦于当晚全修 (用户批准): known_case 补齐分工键与模型键大小写、备份清单补 ai_prompts.json、429 无 Retry-After 时默认退避 2 秒且日期形式钳制 30 秒、转写响应验长 + 五处翻译通道响应加 1MiB 上限、进语音页签焦点接管到转写下拉、转写下拉保留手打未保存的模型名、故障切换候选空回复单独报错、crash.log 落盘前统一脱敏、_redact_secrets 与 _redact_ai_detail 对齐 (AIza/ghp_ 形状 + 当前 Key 原文替换)、AI 请求加总时长预算 (慢滴漏封顶)、备份导入暂存/回滚写盘补 fsync、ai_chats 写改代次号+锁串行化且退出同步写、顶栏与转写下拉共用 _ai_model_choice_list、「只纠读取」措辞修正 (见上)。 Gemini 预设默认模型 gemini-2.0-flash 已被谷歌下线 (用户真机连接测试 404, 谷歌报错指引用 gemini-3.8-flash), 预设默认改 gemini-3.8-flash; AI 服务设置整理 (用户反馈谷歌旧模型堆积混乱): 已下线模型 (gemini-1.5-/2.0- 整代) 在读取时统一剔除/纠正 — _ai_model_retired/_ai_filter_rows 覆盖设置列表、聊天顶栏模型切换、任务分工校验与同服务商故障切换四处读取点, _ai_cfg 对已存的下线模型名自动纠正为现行默认 (只纠读取不主动改配置文件, 保存 AI 设置时随保存写回); 任务分配里「AI 聊天」改名「AI 助手」 (与侧边栏叫法统一); 语音翻译并入翻译中心 (用户要求): 侧边栏去掉独立「语音翻译」项, 翻译中心改 Notebook 双页签 (文本翻译/语音翻译, 面板标题改「翻译中心」, 文本页内容与开关不变), 语音面板改建在 Notebook 里 (去掉重复的大标题, 边距收紧), open_voice 改为打开翻译中心并选中语音页签; 所有翻译默认目标语言改简体中文 (用户定版): 代码默认本就是 zh-CN, 但老配置里存着的 zh-TW 让全部入口 (截图/文本/迷你/复制即译共读 [Snip] TransTarget) 都走繁体, 故加一次性迁移 _migrate_target_simplified (zh-TW→zh-CN, 带 TgtSimplified179 标记只跑一次, 用户日后再改回繁体不被打回), 语音面板目标语言改统一读 trans_target() (原先单读的 [Translate] Target 是无人写入的死键); 翻译功能四个开关 (启用AI翻译/启用迷你翻译/启用复制即译/复制即自动翻译) 从翻译中心顶栏搬进系统设置「翻译服务设置」区 (用户要求; 该区表单用 grid, 开关行跟着 grid 排 — 混 pack 直接抛错, 截图验收抓到并已修), 开关变量改在 __init__ 统一建 (_init_trans_toggle_vars), 不再跟翻译中心面板懒建 (防没打开过设置时已保存的开关值被误读成默认); 任务分配按系统实际用到的 AI 功能详细分类 (用户要求): 全量盘点调用点后扩为九路 — AI 助手/摘要与标题/看图翻译/标注栏 AI/智能回复/划词 AI/文本翻译/语音转写/语音翻译; 补三个缺口: RouteVoice 自 v1.7.0 有代码却从没进过任务分配界面 (本版补行), 划词 AI (Ctrl+Alt+A) 原先没传 route 只能跟随当前服务 (新增 RouteSelect 并接线), 自动标题与长对话摘要原先混在 chat 路 (拆出 RouteSummary, 可给便宜小模型); 语音转写从 RouteVoice 里拆出 RouteStt (转写取配置三处改走 stt, 没单独指定时 _ai_cfg_for 回落 voice, 老用户行为不变), 两 ini 补 ai_route_voice/stt/select/summary 四键; 转写模型选择列表与 AI 助手顶栏同款 (用户要求): _voice_model_choices 把全部已配 Key 服务商的模型档案以「服务商 · 模型」标签列出 (当前转写服务商的 ASR 裸名候选附后, 手打裸名仍可用), 点选标签即切 RouteStt+RouteSttModel+VoiceModel (_voice_model_picked, 与顶栏切换同规矩), 发送时经 _voice_model_effective 还原真实模型名 (不把标签当模型发); 追问引用条的 ✕ 关闭按钮挪到整个引用条右端垂直居中并放大加深 (用户指图要求: 原 ✕ 在摘要行尾 10pt 浅灰, 且 pack 顺序在长文本之后, 宽度常被挤没 — 等于一直看不见; 改为在 quote_bar 里先 pack 占位, 悬停变蓝)。历史: v1.7.8: 按 jakubkrehel/skills 设计方案做 UI 改版 P0+P1 (用户批准): 全局令牌 — 辅助文字对比提阶 (UI_MUTED #8E8E93→#6E6E73, 白/浅灰底 ≥4.5:1; UI_MUTED_2 #AEAEB2→#8E8E93; 深色同步), 侧边栏选中态改品牌蓝浅底+蓝字 (用户定版 UI_SIDE_ACTIVE_BG=#D6E6FF/UI_SIDE_ACTIVE_TEXT, 深色 #1E3A5F/#5AAEFF), 新增按钮文字档 Link.TButton 并归档 (剪贴板「更多操作」、下载「复制标题/复制文案」), 圆角背板默认对齐 R_CARD 12; 设置页分区统一 (去蓝竖条, 标题走 TYPE card 令牌, 圆角 R_CARD, 顶部行距入阶梯); 无水印下载按钮归档 (解析/导入登录文件/批量下载回次按钮档, 开始下载保持唯一主按钮) + 进度条只在忙碌时出现 (set_busy 控制) + 画廊空状态引导行与滚动条按需显示; 时间天气节日行红色 #C44536 改品牌蓝信息色、卡内左边缘统一 12、分享命中区加大; AI 空对话建议行改浅底候选卡 (hover 变色); 复制即译卡悬停暂停 20 秒自动关 (_ct_autoclose_check, 已点智能回复照旧不关); 另修语音转写 1211 (用户真机实测: 转写走智谱但模型还是默认 whisper-1 — 智谱没有这个 OpenAI 模型名, 发送前 _voice_resolve_model 按服务商纠正为 glm-asr-2512, 用户自填名不动; 1211/1214 报错经 _voice_error_hint 人话化); 语音面板「转写模型」改可编辑下拉 (用户要求像 AI 助手一样选模型: _voice_model_candidates 按语音分工的服务商给候选 — 智谱 glm-asr-2512 / OpenAI whisper-1 与 gpt-4o-transcribe 系 / 硅基流动 SenseVoiceSmall, 当前值保首位, 仍可手打别的名字; 每次打开面板按当前分工刷新候选)。历史: v1.7.7: 无水印下载加标题/文案区 (用户圈出下载记录区要求: 显示解析出的标题与正文文案, 各加复制按钮 — XHS 解析器补提取 desc, yt-dlp 用 description; 解析与整条下载完成都会填入); 原「标题/平台/文件」下载记录列表按用户定版整块删除 (没有任何实际意义, 三处 tree.insert 一并去掉, 空间让给画廊); AI 回复卡的「回复」改豆包式「追问」 (用户发豆包截图定版: 点追问不在输入框塞引用头, 改为输入框上方出现引用条 — 蓝色色条+引用摘要+✕+「解释一下/详细展开/举个例子」建议词, 输入框空时点建议词直接发送、已打字时接在后面; 发送时 send() 把【追问: …】头拼进消息并清引用条, 切换/新建/清空对话也清; 图标换双引号 _draw_quote); 系统设置 AI 区加「智能回复风格」三条可编辑文本框 (用户定版: 三条候选的风格由用户逐条自己填 — 存 [AI] ReplyStyle1/2/3, 风格名或一句话描述都行, 失焦/回车落盘; 没改/留空回退内置默认 自然口语/礼貌稳妥/简短干练 且提示词与原版逐字一致, _reply_prompt_for_styles 拼词, Shift+F4 候选与结果窗/浮动条两条链路都走 _reply_prompt(); 注: 本条曾先做成单选四档, 用户纠正后改为可编辑文本框); 复制即译加自动模式 (用户追加: 翻译中心顶栏新增「复制即自动翻译」开关, 存 [Translate] CopyTransAuto 默认关 — 开后在别的软件里复制文字即在光标旁弹卡翻译不用按 F11, 与剪贴板历史共用 800ms tick (_clip_loop_active 任一开关开即续排, 历史关着也为自动模式起轮询), 防打扰四道闸: 本程序自己的复制不弹 (self 标记)、KIVO 前台时不弹、同一段不重复弹、1.2 秒内连环复制不重复触发, 文本资格 _ct_auto_text_ok (2~2000 字且含字母), 触发后走与 F11 相同的 _copy_trans_start); 复制即译小卡对齐截图翻译 (用户追加: ①卡上加语言行 — 源语言「自动检测」+13 种可自选、目标语言可改, 改选即重译 _ct_translate (源语言真传两条引擎), 默认目标跟随翻译设置 ②「复制双语」改「复制原文」 (与截图翻译结果窗同款; 文本面板的复制双语不动) ③加「AI 智能回复」按钮 — 复制的是文字不是截图, 走文本通道 _reply_text_prompt (与图片版共用用户自定义三风格) + _ai_chat_messages route=reply, 候选渲染同截图版 (粘贴/复制/换一批), 点后取消卡的 20 秒自动关闭 _ct_keep; 卡内容长高后 _ct_reposition 按锚点钳回屏幕内)。历史: v1.7.6: 无水印下载解析画廊 (用户要求: 解析成功后把每个文件列成缩略图卡展示在下方, 每张图下有单独下载键, 可勾选后一键批量下载; 每张卡另加「预览」键拉原图大图查看 (单击/Esc 关闭, 无封面的视频禁用); 单文件抓取与整条下载共用 dl_fetch_file, 保存目录规则与「开始下载」一致 (含每次询问); yt-dlp 平台解析出的单个视频同样入画廊, 其下载键走原整条流程)。历史: v1.7.5: 语音转写自动转码 (用户真机反馈: 智谱转写只收 wav/mp3 且单次 ≤30 秒, ogg 被 1214 拒) — 构建打包 ffmpeg (GyanD 7.1.1 essentials, 构建时按 sha256 验哈希再 --add-binary 入包, LICENSE 一并入包), _voice_transcribe 上传前按 _voice_limits 的服务商约束自动备文件 (_voice_prepare: 受限服务商如智谱 bigmodel.cn/z.ai → ffmpeg 转 mp3 单声道 16kHz + 28 秒切片逐段转写拼回, 中文拼接不加空格/西文加空格; 时长先 ffmpeg -i 探, wav/mp3 且 ≤30 秒原样直传; 无约束的 OpenAI 兼容服务原样直传; ffmpeg 不可用时受限格式给人话报错); 另修 F4 切语言失败 (用户真机反馈: 浮动条/结果窗切目标语言只走免费通道, Google 免费接口与 MyMemory 同时限流/不通就整段失败, 配好的 AI 通道闲置): translate_text_to 免费通道全灭时加 AI 兜底 (复用 _ai_text_translate, 受「启用AI翻译」开关约束, 关了绝不调; 已 AI 优先的文本面板/F10/F11/自检调用点传 ai_fallback=False 防重复调用); 另修 AI 对话发图不显示 (用户真机反馈: 图本有存盘并发给 AI, 但气泡只显示 🖼 占位、从不渲染): 气泡按 image_paths 画真实缩略图 (单图 240/多图 150 三列网格, 点击看大图, PhotoImage 引用挂 row 防回收, 文件已清掉退回占位), 发送即时路径补传 msg_ref; 另修 AI 回复卡四角 (用户真机圈出: 直角外框 + 圆角气泡两层叠放, 气泡四角露页面底色成白色缺角): 回复合成一张 Canvas 圆角卡 (圆角底/文字/分隔线直绘, 图标行同色内嵌 Frame 承载), bubble() 画布背景改跟随父级; 另按用户要求去掉回复卡的点赞/点踩/分享 (没实际作用), 分享改为「回复」 (引用该条回复到输入框接着追问, 新增 _draw_reply 图标)。历史: v1.7.4: 时间天气改造 (用户定版) — ①「世界时钟」改名「时间天气」 ②卡片放大 (每行 3 张、大字号, 卡片+日历区可滚动) ③可添加城市上限 15→11 (本地不算) ④新增日历 (本地月历, 可翻月/回到今天, 今天高亮, 中国法定假日标在格子里) ⑤每张卡加当地节日行 (今日节日/下一个节日; 内置 24 个国家/地区节日数据: 固定日期+规则推算 (第N个周X/复活节偏移)+2026-2027 逐年表 (农历/宗教节日, 已逐项核对公开年历), 离线可用, 目录外城市按 tzdata 国家表匹配) ⑥AI 聊天输入框可直接粘贴图片 (Ctrl+V: 截图/复制的图片直接挂附件, 资源管理器里复制的图片文件也行, 文字粘贴不受影响, 走选图同一条管线含 9 张上限) ⑦检查更新改走网页直连 (用户反馈总是失败: 旧顺序先打 api.github.com, 它在不少网络下连不上; 改为先探 github.com/releases/latest 跳转拿版号, 安装包/.sig 地址按发布命名规则直拼 —— 已对真实仓库验证资产存在, 安装时仍有签名+哈希双重验证兜底; API 降为兜底, 另加跟随跳转看落点的第二探法) ⑧AI 助手新增「项目」 (仿 ChatGPT/豆包, 用户拍板): 侧边栏项目区 (列表/搜索外新建/置顶), 对话可归入项目 (右键移动到项目, 项目内新建直接归属), 项目页「聊天/数据源」双页签, 项目指令作为系统提示注入项目内所有对话, 数据源挂本地文件/文本/文件夹 (发消息时作背景资料注入, 总长封顶), 记忆模式二选一 (默认记忆/仅限项目记忆=不注入全局长期记忆), 删项目连其对话一起删 (带确认, GPT 原样); 存 ai_projects.json 并进备份清单; 测试 267 项。历史: v1.7.3 (未单独发布, 内容并入本版): 无水印下载增强 + F4 浮动条译文框高度修复 (真机反馈) — ①小红书改走内置直连解析 (手机 UA 拉 H5 页 __INITIAL_STATE__, 免登录拿图/视频, 短链与 rednote 域名同样路由, yt-dlp 降为兜底) ②新增「导入登录文件」: cookies.txt 导入后合并存数据目录 dl_cookies.txt, 下载时以 cookiefile 优先于 Chrome 登录状态 (绕开新版 Chrome App-Bound 加密导致 yt-dlp 解不开 cookie 的坑, 浏览器也不用关) ③报错按签名人话化 (DPAPI 解密失败/无格式/需登录/不支持分别给可执行提示 + 附原始报错) ④F4 浮动条译文框改按 Tk 真实折行定高 (旧版字符宽度估行数×固定 24px 行高, 中文最后一行被切; 结果窗 v1.7.1 已修, 浮动条漏网, 本版补齐; count 返回元组的 Python 版本也兼容) ⑤移除「项目」工作台 (用户定版不用: 侧边栏入口/面板/数据层/图标一并删除; 已有 projects.json 数据文件保留在数据目录不删); 测试 232 项。历史: v1.7.2: 修页面切换叠屏 (真机反馈) — AI 助手/剪贴板/汇率/开发者工具/图片批量五个视图入口的隐藏清单漏了后加的面板 (项目/语音等), 切走后旧面板赖着不走、页面叠罗汉; 全部 _show_* 入口收敛到共用 _forget_main_panels + 面板全集 _MAIN_PANELS, 新增 test_panel_switch 回归守卫 (AST 静态检查每个入口都藏全); 测试 224 项。历史: v1.7.1: 修复截图翻译结果窗中文译文显示不完整 — 译文框改用 Tk 真实折行(displaylines)定高度, 不再依赖手算行数(中文/字体度量偏差会把最后一行挤出框); 译文框改浅灰底 UI_SOFT 与原文白底区分, 高度随内容贴合、不再强制与原文框等高; 测试 221 项。历史: v1.7.0: 新增语音翻译工作台 — 左侧导航独立项, 选音频文件(OGG/Opus、M4A/AAC、MP3、WAV、WEBM、FLAC 等, ≤25MB)后走 OpenAI 兼容 /audio/transcriptions 云端转写(标准库手写 multipart, 转写模型可改, 复用现有服务商 Key, 新增 RouteVoice 分工), 再用现有 AI 通道译成目标语言, 原文/译文双卡片展示并支持复制与 Windows TTS 朗读; 测试 216 项。历史: v1.6.3: AI 助手七项优化 — ①token 预算上下文裁剪+早期对话自动摘要 ②长期记忆按相关性注入 TopN ③429 按 Retry-After 自动退避重试 ④提示词库/角色预设(本地 ai_prompts.json, 按会话持久化) ⑤图片统一压到长边 1568/JPEG q85+data URL 缓存+一轮多图 ⑥流式中断后断点续写 ⑦跨对话搜索+首轮自动标题; 测试 197 项。历史: v1.6.2: 九个新功能 — ①全局快捷面板(F12, 搜索记录/常用语/安全算术, 回车即粘贴) ②划词 AI(Ctrl+Alt+A, 光标浮窗: 翻译/润色/总结/解释/换语气, 自动还原剪贴板) ③截图贴图增强(取色器历史色板 HEX/RGB/HSL+屏幕取色、屏幕标尺、二维码生成) ④开发者工具箱(时间戳/JSON/正则/Base64/单位换算, 纯标准库) ⑤深色模式(31 个深色令牌, 重启生效) ⑥番茄钟(25/5, 时长可配) ⑦窗口管理(置顶/半透明/分屏/居中) ⑧更新镜像通道(GitHub 兼容反代, 镜像优先) ⑨图片批量处理(缩放/格式/质量/水印, 后台线程); 测试 170 项。历史: v1.4.22: ①去掉内置浏览器整套 (Jane 真机定版不好用: 面板/书签/历史/菜单/pywebview 子进程全删, 工具栏回 8 按钮, 自检减为六项, 打包去 pywebview) ②世界时间加「刷新」(绕过天气 15 分钟节流立即重拉) ③文本翻译框自适应高度 (默认 8 行, 随内容长高至 24 行封顶, 按钮行跟随) ④系统设置/软件自检/历史截图/城市选择全部改为主窗口内面板 (Jane 定版「能收的都收」, 不再弹独立窗口, 重复开窗问题从结构上消除) ⑤启动时清理浏览器残留文件 (bookmarks/browser_history/browser_profile) ⑥工具栏改一行 8 按钮 ⑦截图翻译学有道: F4 出无边框浮动条 (原文区透明盖选区透出真实截图对照/译文框在选区下方、不够翻上方/大小随内容/源语言可选/条内复制原文·译文·AI 智能回复), 完整结果窗保留给无选区入口; v1.4.23: ①修真 bug: 配置解析关 % 插值 (分隔符/路径/接口地址带 % 不再抛错) ②备份导入加固 (JSON 先验货后落盘, 坏备份整包拒绝) + 备份说明去掉书签残留文案 ③英文模式运行时漏网文案两批全清 (汇率/托盘/取色器/下载提示/识别结果窗/AI 气泡与接口报错/测试连接结果/计算器/截图浮层, 三个翻译助手改实例方法并本地化报错) ④F4 纯数字/符号截图提示「没有可翻译的文字」不再误报失败 ⑤删死代码, 新增边缘测试套件; v1.4.24: 修 AI 聊天真机 400 (Jane 实测): 智谱 glm-4v-flash 的 max_tokens 上限 1024, 聊天面板传 2048 被拒 (code 1210); 已在 _ai_chat_messages 对智谱统一钳制 [1,1024], 别家不受影响, test_edge 扩至 17 项含此用例; v1.4.25: ①F4 截图翻译合并引擎 (Jane 定案): 配了 AI Key 先 AI 看图翻译 (一次读图+翻译, 尝试上限 20 秒), AI 失效/没配 Key 立刻回退 OCR 通道 ②F4 提速: 免费翻译通道黏性 (通的通道 120 秒内优先)、Google 超时 12→8 秒、MyMemory 12→10 秒、逐行兜底改并发 ③文本翻译源语言改下拉可选 (自动检测+13 种, 改选即重译并真传引擎) ④文本翻译接 AI 通道 + 「启用AI翻译」勾选 (默认开: 勾上才优先 AI、失效回退在线; 不勾绝不调 AI; 选择落盘 TTUseAI) ⑤_ai_chat_image/_ai_chat_messages 加 timeout 参数 (默认 90 不变); v1.4.26: ①F4 修 AI 回复把提示词的「第一部分/第二部分」标签回声进正文 (改提示词措辞+解析层剥标签兜底) ②全部勾选/单选改圆点指示 (选中绿点/未选空心圈, PIL 生成 Dot.indicator, 含经典 tk 城市勾选) ③工具栏 8 按钮统一样式 (AI 功能去掉蓝色描边款) ④F4 第二轮提速: OCR 与 AI 并行 (回退零等待, Jane 定案保持并行)、OCR 引擎启动预热、「翻译中…」占位浮签 ⑤马赛克/模糊加强: 强度随区域自适应 (旧版几乎无效), F1 编辑器预览改真效果 ⑥全面审查修复 18 项: 多显示器坐标校正、长截图/F4 后台线程兜底、备份验 Config.ini+导出原子写、迷你窗脏值兜底、天气失败负缓存改 60 秒、画廊/预览句柄泄漏、计算器英文错误态、AI 空白返回、强力粘贴验返回值、GlobalLock 判空、WinOCR 逐行容错、import_txt 支持 UTF-16、复制反馈存活守卫、配置双编码全新 parser、分隔符脏值校验; 两 ini 438 键同集 (新增 long_fail); v1.4.27: 功能与 1.4.26 相同, 首次提供安装版 (Inno Setup: 按用户安装/原地升级/开始菜单与桌面快捷方式/设置里可卸载; 发布页同时附 KIVO.exe 单文件版与 KIVO-Setup 安装包, Jane 2026-11-25 定案); v1.4.28: ①修任务栏恢复闪黑 (列表补刷推迟到窗口画出后, 不再同步重建堵第一帧) ②截图/贴图设置并入系统设置 (截图翻译目标语言/对照翻译/延时秒数/UI 检测, 与主窗口共用同一变量两处同步) ③F4 浮动条重做: 原文框全透明只留 1px 细边、与选区等大, 译文框独立白卡与原文框像素等宽左对齐, 功能条独立成条保持自然宽度 ④F4 截图翻译不使用 UI 检测 (纯自由框选, F1 等不受影响) ⑤UI 检测三招: 悬停常驻 UIA 桥实时查元素、假框过滤 (占整窗 85% 以上的容器矩形不要)、拖拽边缘 8px 磁吸 ⑥AI 分工: AI 聊天/看图翻译/标注栏 AI/智能回复/文本翻译五路可各选一家 (缺省跟随当前服务, 指定的那家没 Key 自动回退当前服务), 预设扩到 14 家 (新增 OpenAI/Gemini/Claude/DeepSeek/Kimi/火山豆包/腾讯混元/百度千帆/Grok/Ollama 本地自建), 修 _ai_cfg 镜像串扰真 bug (读别家配置会串到当前服务的 key/地址/模型, 分工会把请求发错地方) ⑦第五轮审查优化: UIA 桥读行加 2.5 秒超时杀桥 (防挂起应用堵死检测)、历史截图画廊缩略图分批渲染 (打开不冻结)、备份导入单文件 64MB 上限、记录/常用语落盘改紧凑 JSON (文件小三成读写更快); v1.4.29: ①品牌升级为 KIVO 启沃 (新 Logo/配色/功能改名/启动页/关于 KIVO) ②左侧边栏导航 (Jane 定序: AI 助手第一/翻译中心第二, 世界时钟与货币汇率分开) ③Dots.ai 第 15 家预设 + 深度思考开关 (实测: 正文被思考吃空时自动关思考重试一次) ④AI 聊天 GPT/豆包式改造 (+菜单附件/建议行/最近对话置顶重命名删除/圆角弹窗/气泡内豆包式图标行含朗读) ⑤迷你翻译 F10 + 复制即译 F11 (独立开关与热键, 跟随文本翻译的 AI 开关, 复制即译只按热键触发不监听剪贴板) ⑥约时间换算 (含单语复制模式)/对方作息提示/复制双语 ⑦计算器放大居中+计算历史/汇率 30 币种国旗/世界时钟天气图标+温馨提醒+分享 ⑧全局圆角 (主窗口外框直角除外)+KIVO 配色+弹窗美化, 标注默认矩形 ⑨设置内检查更新+一键更新 (下载字节数检/MZ 验头/SHA256+RSA 签名双重验证, 无 .sig 的版本拒装) ⑩第六轮深度审查: 边栏最小高度 600 防裁设置项 v1.4.30: 千问审查整改 — OCR 引擎锁竞态 (锁改为类定义时建好)、F7 消费模式只在粘成功时删记录、F4 碎片合并框并集底边、下载链接剥尾标点、恢复 _ini_scalar/_http_base 护栏、save_config/save_phrases 落盘失败记 crash.log。 v1.5.0: AI 助手全面升级 — 模型中心 (多服务商多模型档案/任务级选模型/连接测试/同服务商故障切换)、聊天流式输出与停止生成、图片上下文与图片备份、长期记忆、PDF/Word/Excel 附件解析、附件与历史读取上限、深色边栏与品牌蓝统一、备份事务回滚、热键冲突提示、AI 报错脱敏加固。
+VERSION = "1.7.10"  # v1.7.10: AI 智能回复改双语 (用户要求): 三处候选 (截图候选窗/截图翻译结果窗与浮动条/复制即译卡) 统一双语显示 — 候选生成后经 _reply_pairs 逐条配译文 (复制即译卡用卡上所选目标语言, 截图版用翻译目标语言; 走免费/接口通道 ai_fallback=False 不额外烧 AI; 译不出或与原文相同就只显示原文), 每条候选下加灰色译文行, 按钮由「粘贴/复制」改为「复制原文」(主按钮)/「复制译文」(有译文才出现), 提示文案 (ai_reply_hint_status/ai_reply_win_title/ai_reply_win_hint/tr_reply_head) 同步改口径; 划词 AI 同步同款 (用户追加): 结果区复制按钮改「复制原文」(划选原文)+「复制译文」(仅翻译动作, 其余动作仍叫「复制结果」), 换动作重跑换上最新一行 (_select_ai_add_copy); 另: 复制即译卡的目标语言在主线程先取好再进后台线程 (后台读 Tk 变量会抛 main thread is not in main loop, 截图验收抓到)。 历史: v1.7.9 审查整改 (2026-11-30 全量审查, 用户批准 P0+全部 P1): ①P0 转写模型跟随分工 — _voice_send_model: 任务分配给转写/语音显式分工且解析出的服务正是分工服务时用分工模型 (含 RouteSttModel), 原先永远发 VoiceModel, 分工选的模型不生效还会拼出别家地址+本家模型的错误组合; ②P0 Config.ini 补 .bak — 保存时同步原子写 Config.ini.bak (两处落盘点), load_config 主文件两轮编码都读不出时回退 .bak, 用了备份/回退默认打 _config_recovered 标记并在启动后弹一次提示 (新文案 config_recovered/config_reset), 不再静默丢全部 Key; ③P1 summary 未设分工回落 chat (同 stt→voice 模式; 原先直接掉回当前服务, 当前服务没 Key 时自动标题/摘要静默停摆); ④P1 save_config 返回 bool, AI 模型中心保存与代理应用在失败时明示「保存失败」 (新文案 save_failed), 不再照报已保存; ⑤P1 JSON 存储 .bak 改上一代轮换 _write_with_bak (records/phrases/ai_chats/ai_memory/ai_projects/ai_prompts 六处): 先把当前主文件轮换成 .bak 再写新数据, 防逻辑写坏时主备同坏; 提示词库加载同步补 .bak 回退; ⑥P1 四处静默存储失败改记 crash.log (ai_memory/ai_projects/ai_prompts/计算器历史), 与全仓留痕政策对齐; ⑦P1 非流式 AI 响应补 2MiB 上限 (与流式兜底同款), 流式 SSE 错误事件改走 _redact_ai_detail 脱敏后再抛; ⑧P1 分工解析补行为测试 tests/test_audit_fixes_v179.py (原先只有 AST 字符串断言, P0-1 正是这样漏过去的)。 P2 十四项亦于当晚全修 (用户批准): known_case 补齐分工键与模型键大小写、备份清单补 ai_prompts.json、429 无 Retry-After 时默认退避 2 秒且日期形式钳制 30 秒、转写响应验长 + 五处翻译通道响应加 1MiB 上限、进语音页签焦点接管到转写下拉、转写下拉保留手打未保存的模型名、故障切换候选空回复单独报错、crash.log 落盘前统一脱敏、_redact_secrets 与 _redact_ai_detail 对齐 (AIza/ghp_ 形状 + 当前 Key 原文替换)、AI 请求加总时长预算 (慢滴漏封顶)、备份导入暂存/回滚写盘补 fsync、ai_chats 写改代次号+锁串行化且退出同步写、顶栏与转写下拉共用 _ai_model_choice_list、「只纠读取」措辞修正 (见上)。 Gemini 预设默认模型 gemini-2.0-flash 已被谷歌下线 (用户真机连接测试 404, 谷歌报错指引用 gemini-3.8-flash), 预设默认改 gemini-3.8-flash; AI 服务设置整理 (用户反馈谷歌旧模型堆积混乱): 已下线模型 (gemini-1.5-/2.0- 整代) 在读取时统一剔除/纠正 — _ai_model_retired/_ai_filter_rows 覆盖设置列表、聊天顶栏模型切换、任务分工校验与同服务商故障切换四处读取点, _ai_cfg 对已存的下线模型名自动纠正为现行默认 (只纠读取不主动改配置文件, 保存 AI 设置时随保存写回); 任务分配里「AI 聊天」改名「AI 助手」 (与侧边栏叫法统一); 语音翻译并入翻译中心 (用户要求): 侧边栏去掉独立「语音翻译」项, 翻译中心改 Notebook 双页签 (文本翻译/语音翻译, 面板标题改「翻译中心」, 文本页内容与开关不变), 语音面板改建在 Notebook 里 (去掉重复的大标题, 边距收紧), open_voice 改为打开翻译中心并选中语音页签; 所有翻译默认目标语言改简体中文 (用户定版): 代码默认本就是 zh-CN, 但老配置里存着的 zh-TW 让全部入口 (截图/文本/迷你/复制即译共读 [Snip] TransTarget) 都走繁体, 故加一次性迁移 _migrate_target_simplified (zh-TW→zh-CN, 带 TgtSimplified179 标记只跑一次, 用户日后再改回繁体不被打回), 语音面板目标语言改统一读 trans_target() (原先单读的 [Translate] Target 是无人写入的死键); 翻译功能四个开关 (启用AI翻译/启用迷你翻译/启用复制即译/复制即自动翻译) 从翻译中心顶栏搬进系统设置「翻译服务设置」区 (用户要求; 该区表单用 grid, 开关行跟着 grid 排 — 混 pack 直接抛错, 截图验收抓到并已修), 开关变量改在 __init__ 统一建 (_init_trans_toggle_vars), 不再跟翻译中心面板懒建 (防没打开过设置时已保存的开关值被误读成默认); 任务分配按系统实际用到的 AI 功能详细分类 (用户要求): 全量盘点调用点后扩为九路 — AI 助手/摘要与标题/看图翻译/标注栏 AI/智能回复/划词 AI/文本翻译/语音转写/语音翻译; 补三个缺口: RouteVoice 自 v1.7.0 有代码却从没进过任务分配界面 (本版补行), 划词 AI (Ctrl+Alt+A) 原先没传 route 只能跟随当前服务 (新增 RouteSelect 并接线), 自动标题与长对话摘要原先混在 chat 路 (拆出 RouteSummary, 可给便宜小模型); 语音转写从 RouteVoice 里拆出 RouteStt (转写取配置三处改走 stt, 没单独指定时 _ai_cfg_for 回落 voice, 老用户行为不变), 两 ini 补 ai_route_voice/stt/select/summary 四键; 转写模型选择列表与 AI 助手顶栏同款 (用户要求): _voice_model_choices 把全部已配 Key 服务商的模型档案以「服务商 · 模型」标签列出 (当前转写服务商的 ASR 裸名候选附后, 手打裸名仍可用), 点选标签即切 RouteStt+RouteSttModel+VoiceModel (_voice_model_picked, 与顶栏切换同规矩), 发送时经 _voice_model_effective 还原真实模型名 (不把标签当模型发); 追问引用条的 ✕ 关闭按钮挪到整个引用条右端垂直居中并放大加深 (用户指图要求: 原 ✕ 在摘要行尾 10pt 浅灰, 且 pack 顺序在长文本之后, 宽度常被挤没 — 等于一直看不见; 改为在 quote_bar 里先 pack 占位, 悬停变蓝)。历史: v1.7.8: 按 jakubkrehel/skills 设计方案做 UI 改版 P0+P1 (用户批准): 全局令牌 — 辅助文字对比提阶 (UI_MUTED #8E8E93→#6E6E73, 白/浅灰底 ≥4.5:1; UI_MUTED_2 #AEAEB2→#8E8E93; 深色同步), 侧边栏选中态改品牌蓝浅底+蓝字 (用户定版 UI_SIDE_ACTIVE_BG=#D6E6FF/UI_SIDE_ACTIVE_TEXT, 深色 #1E3A5F/#5AAEFF), 新增按钮文字档 Link.TButton 并归档 (剪贴板「更多操作」、下载「复制标题/复制文案」), 圆角背板默认对齐 R_CARD 12; 设置页分区统一 (去蓝竖条, 标题走 TYPE card 令牌, 圆角 R_CARD, 顶部行距入阶梯); 无水印下载按钮归档 (解析/导入登录文件/批量下载回次按钮档, 开始下载保持唯一主按钮) + 进度条只在忙碌时出现 (set_busy 控制) + 画廊空状态引导行与滚动条按需显示; 时间天气节日行红色 #C44536 改品牌蓝信息色、卡内左边缘统一 12、分享命中区加大; AI 空对话建议行改浅底候选卡 (hover 变色); 复制即译卡悬停暂停 20 秒自动关 (_ct_autoclose_check, 已点智能回复照旧不关); 另修语音转写 1211 (用户真机实测: 转写走智谱但模型还是默认 whisper-1 — 智谱没有这个 OpenAI 模型名, 发送前 _voice_resolve_model 按服务商纠正为 glm-asr-2512, 用户自填名不动; 1211/1214 报错经 _voice_error_hint 人话化); 语音面板「转写模型」改可编辑下拉 (用户要求像 AI 助手一样选模型: _voice_model_candidates 按语音分工的服务商给候选 — 智谱 glm-asr-2512 / OpenAI whisper-1 与 gpt-4o-transcribe 系 / 硅基流动 SenseVoiceSmall, 当前值保首位, 仍可手打别的名字; 每次打开面板按当前分工刷新候选)。历史: v1.7.7: 无水印下载加标题/文案区 (用户圈出下载记录区要求: 显示解析出的标题与正文文案, 各加复制按钮 — XHS 解析器补提取 desc, yt-dlp 用 description; 解析与整条下载完成都会填入); 原「标题/平台/文件」下载记录列表按用户定版整块删除 (没有任何实际意义, 三处 tree.insert 一并去掉, 空间让给画廊); AI 回复卡的「回复」改豆包式「追问」 (用户发豆包截图定版: 点追问不在输入框塞引用头, 改为输入框上方出现引用条 — 蓝色色条+引用摘要+✕+「解释一下/详细展开/举个例子」建议词, 输入框空时点建议词直接发送、已打字时接在后面; 发送时 send() 把【追问: …】头拼进消息并清引用条, 切换/新建/清空对话也清; 图标换双引号 _draw_quote); 系统设置 AI 区加「智能回复风格」三条可编辑文本框 (用户定版: 三条候选的风格由用户逐条自己填 — 存 [AI] ReplyStyle1/2/3, 风格名或一句话描述都行, 失焦/回车落盘; 没改/留空回退内置默认 自然口语/礼貌稳妥/简短干练 且提示词与原版逐字一致, _reply_prompt_for_styles 拼词, Shift+F4 候选与结果窗/浮动条两条链路都走 _reply_prompt(); 注: 本条曾先做成单选四档, 用户纠正后改为可编辑文本框); 复制即译加自动模式 (用户追加: 翻译中心顶栏新增「复制即自动翻译」开关, 存 [Translate] CopyTransAuto 默认关 — 开后在别的软件里复制文字即在光标旁弹卡翻译不用按 F11, 与剪贴板历史共用 800ms tick (_clip_loop_active 任一开关开即续排, 历史关着也为自动模式起轮询), 防打扰四道闸: 本程序自己的复制不弹 (self 标记)、KIVO 前台时不弹、同一段不重复弹、1.2 秒内连环复制不重复触发, 文本资格 _ct_auto_text_ok (2~2000 字且含字母), 触发后走与 F11 相同的 _copy_trans_start); 复制即译小卡对齐截图翻译 (用户追加: ①卡上加语言行 — 源语言「自动检测」+13 种可自选、目标语言可改, 改选即重译 _ct_translate (源语言真传两条引擎), 默认目标跟随翻译设置 ②「复制双语」改「复制原文」 (与截图翻译结果窗同款; 文本面板的复制双语不动) ③加「AI 智能回复」按钮 — 复制的是文字不是截图, 走文本通道 _reply_text_prompt (与图片版共用用户自定义三风格) + _ai_chat_messages route=reply, 候选渲染同截图版 (粘贴/复制/换一批), 点后取消卡的 20 秒自动关闭 _ct_keep; 卡内容长高后 _ct_reposition 按锚点钳回屏幕内)。历史: v1.7.6: 无水印下载解析画廊 (用户要求: 解析成功后把每个文件列成缩略图卡展示在下方, 每张图下有单独下载键, 可勾选后一键批量下载; 每张卡另加「预览」键拉原图大图查看 (单击/Esc 关闭, 无封面的视频禁用); 单文件抓取与整条下载共用 dl_fetch_file, 保存目录规则与「开始下载」一致 (含每次询问); yt-dlp 平台解析出的单个视频同样入画廊, 其下载键走原整条流程)。历史: v1.7.5: 语音转写自动转码 (用户真机反馈: 智谱转写只收 wav/mp3 且单次 ≤30 秒, ogg 被 1214 拒) — 构建打包 ffmpeg (GyanD 7.1.1 essentials, 构建时按 sha256 验哈希再 --add-binary 入包, LICENSE 一并入包), _voice_transcribe 上传前按 _voice_limits 的服务商约束自动备文件 (_voice_prepare: 受限服务商如智谱 bigmodel.cn/z.ai → ffmpeg 转 mp3 单声道 16kHz + 28 秒切片逐段转写拼回, 中文拼接不加空格/西文加空格; 时长先 ffmpeg -i 探, wav/mp3 且 ≤30 秒原样直传; 无约束的 OpenAI 兼容服务原样直传; ffmpeg 不可用时受限格式给人话报错); 另修 F4 切语言失败 (用户真机反馈: 浮动条/结果窗切目标语言只走免费通道, Google 免费接口与 MyMemory 同时限流/不通就整段失败, 配好的 AI 通道闲置): translate_text_to 免费通道全灭时加 AI 兜底 (复用 _ai_text_translate, 受「启用AI翻译」开关约束, 关了绝不调; 已 AI 优先的文本面板/F10/F11/自检调用点传 ai_fallback=False 防重复调用); 另修 AI 对话发图不显示 (用户真机反馈: 图本有存盘并发给 AI, 但气泡只显示 🖼 占位、从不渲染): 气泡按 image_paths 画真实缩略图 (单图 240/多图 150 三列网格, 点击看大图, PhotoImage 引用挂 row 防回收, 文件已清掉退回占位), 发送即时路径补传 msg_ref; 另修 AI 回复卡四角 (用户真机圈出: 直角外框 + 圆角气泡两层叠放, 气泡四角露页面底色成白色缺角): 回复合成一张 Canvas 圆角卡 (圆角底/文字/分隔线直绘, 图标行同色内嵌 Frame 承载), bubble() 画布背景改跟随父级; 另按用户要求去掉回复卡的点赞/点踩/分享 (没实际作用), 分享改为「回复」 (引用该条回复到输入框接着追问, 新增 _draw_reply 图标)。历史: v1.7.4: 时间天气改造 (用户定版) — ①「世界时钟」改名「时间天气」 ②卡片放大 (每行 3 张、大字号, 卡片+日历区可滚动) ③可添加城市上限 15→11 (本地不算) ④新增日历 (本地月历, 可翻月/回到今天, 今天高亮, 中国法定假日标在格子里) ⑤每张卡加当地节日行 (今日节日/下一个节日; 内置 24 个国家/地区节日数据: 固定日期+规则推算 (第N个周X/复活节偏移)+2026-2027 逐年表 (农历/宗教节日, 已逐项核对公开年历), 离线可用, 目录外城市按 tzdata 国家表匹配) ⑥AI 聊天输入框可直接粘贴图片 (Ctrl+V: 截图/复制的图片直接挂附件, 资源管理器里复制的图片文件也行, 文字粘贴不受影响, 走选图同一条管线含 9 张上限) ⑦检查更新改走网页直连 (用户反馈总是失败: 旧顺序先打 api.github.com, 它在不少网络下连不上; 改为先探 github.com/releases/latest 跳转拿版号, 安装包/.sig 地址按发布命名规则直拼 —— 已对真实仓库验证资产存在, 安装时仍有签名+哈希双重验证兜底; API 降为兜底, 另加跟随跳转看落点的第二探法) ⑧AI 助手新增「项目」 (仿 ChatGPT/豆包, 用户拍板): 侧边栏项目区 (列表/搜索外新建/置顶), 对话可归入项目 (右键移动到项目, 项目内新建直接归属), 项目页「聊天/数据源」双页签, 项目指令作为系统提示注入项目内所有对话, 数据源挂本地文件/文本/文件夹 (发消息时作背景资料注入, 总长封顶), 记忆模式二选一 (默认记忆/仅限项目记忆=不注入全局长期记忆), 删项目连其对话一起删 (带确认, GPT 原样); 存 ai_projects.json 并进备份清单; 测试 267 项。历史: v1.7.3 (未单独发布, 内容并入本版): 无水印下载增强 + F4 浮动条译文框高度修复 (真机反馈) — ①小红书改走内置直连解析 (手机 UA 拉 H5 页 __INITIAL_STATE__, 免登录拿图/视频, 短链与 rednote 域名同样路由, yt-dlp 降为兜底) ②新增「导入登录文件」: cookies.txt 导入后合并存数据目录 dl_cookies.txt, 下载时以 cookiefile 优先于 Chrome 登录状态 (绕开新版 Chrome App-Bound 加密导致 yt-dlp 解不开 cookie 的坑, 浏览器也不用关) ③报错按签名人话化 (DPAPI 解密失败/无格式/需登录/不支持分别给可执行提示 + 附原始报错) ④F4 浮动条译文框改按 Tk 真实折行定高 (旧版字符宽度估行数×固定 24px 行高, 中文最后一行被切; 结果窗 v1.7.1 已修, 浮动条漏网, 本版补齐; count 返回元组的 Python 版本也兼容) ⑤移除「项目」工作台 (用户定版不用: 侧边栏入口/面板/数据层/图标一并删除; 已有 projects.json 数据文件保留在数据目录不删); 测试 232 项。历史: v1.7.2: 修页面切换叠屏 (真机反馈) — AI 助手/剪贴板/汇率/开发者工具/图片批量五个视图入口的隐藏清单漏了后加的面板 (项目/语音等), 切走后旧面板赖着不走、页面叠罗汉; 全部 _show_* 入口收敛到共用 _forget_main_panels + 面板全集 _MAIN_PANELS, 新增 test_panel_switch 回归守卫 (AST 静态检查每个入口都藏全); 测试 224 项。历史: v1.7.1: 修复截图翻译结果窗中文译文显示不完整 — 译文框改用 Tk 真实折行(displaylines)定高度, 不再依赖手算行数(中文/字体度量偏差会把最后一行挤出框); 译文框改浅灰底 UI_SOFT 与原文白底区分, 高度随内容贴合、不再强制与原文框等高; 测试 221 项。历史: v1.7.0: 新增语音翻译工作台 — 左侧导航独立项, 选音频文件(OGG/Opus、M4A/AAC、MP3、WAV、WEBM、FLAC 等, ≤25MB)后走 OpenAI 兼容 /audio/transcriptions 云端转写(标准库手写 multipart, 转写模型可改, 复用现有服务商 Key, 新增 RouteVoice 分工), 再用现有 AI 通道译成目标语言, 原文/译文双卡片展示并支持复制与 Windows TTS 朗读; 测试 216 项。历史: v1.6.3: AI 助手七项优化 — ①token 预算上下文裁剪+早期对话自动摘要 ②长期记忆按相关性注入 TopN ③429 按 Retry-After 自动退避重试 ④提示词库/角色预设(本地 ai_prompts.json, 按会话持久化) ⑤图片统一压到长边 1568/JPEG q85+data URL 缓存+一轮多图 ⑥流式中断后断点续写 ⑦跨对话搜索+首轮自动标题; 测试 197 项。历史: v1.6.2: 九个新功能 — ①全局快捷面板(F12, 搜索记录/常用语/安全算术, 回车即粘贴) ②划词 AI(Ctrl+Alt+A, 光标浮窗: 翻译/润色/总结/解释/换语气, 自动还原剪贴板) ③截图贴图增强(取色器历史色板 HEX/RGB/HSL+屏幕取色、屏幕标尺、二维码生成) ④开发者工具箱(时间戳/JSON/正则/Base64/单位换算, 纯标准库) ⑤深色模式(31 个深色令牌, 重启生效) ⑥番茄钟(25/5, 时长可配) ⑦窗口管理(置顶/半透明/分屏/居中) ⑧更新镜像通道(GitHub 兼容反代, 镜像优先) ⑨图片批量处理(缩放/格式/质量/水印, 后台线程); 测试 170 项。历史: v1.4.22: ①去掉内置浏览器整套 (Jane 真机定版不好用: 面板/书签/历史/菜单/pywebview 子进程全删, 工具栏回 8 按钮, 自检减为六项, 打包去 pywebview) ②世界时间加「刷新」(绕过天气 15 分钟节流立即重拉) ③文本翻译框自适应高度 (默认 8 行, 随内容长高至 24 行封顶, 按钮行跟随) ④系统设置/软件自检/历史截图/城市选择全部改为主窗口内面板 (Jane 定版「能收的都收」, 不再弹独立窗口, 重复开窗问题从结构上消除) ⑤启动时清理浏览器残留文件 (bookmarks/browser_history/browser_profile) ⑥工具栏改一行 8 按钮 ⑦截图翻译学有道: F4 出无边框浮动条 (原文区透明盖选区透出真实截图对照/译文框在选区下方、不够翻上方/大小随内容/源语言可选/条内复制原文·译文·AI 智能回复), 完整结果窗保留给无选区入口; v1.4.23: ①修真 bug: 配置解析关 % 插值 (分隔符/路径/接口地址带 % 不再抛错) ②备份导入加固 (JSON 先验货后落盘, 坏备份整包拒绝) + 备份说明去掉书签残留文案 ③英文模式运行时漏网文案两批全清 (汇率/托盘/取色器/下载提示/识别结果窗/AI 气泡与接口报错/测试连接结果/计算器/截图浮层, 三个翻译助手改实例方法并本地化报错) ④F4 纯数字/符号截图提示「没有可翻译的文字」不再误报失败 ⑤删死代码, 新增边缘测试套件; v1.4.24: 修 AI 聊天真机 400 (Jane 实测): 智谱 glm-4v-flash 的 max_tokens 上限 1024, 聊天面板传 2048 被拒 (code 1210); 已在 _ai_chat_messages 对智谱统一钳制 [1,1024], 别家不受影响, test_edge 扩至 17 项含此用例; v1.4.25: ①F4 截图翻译合并引擎 (Jane 定案): 配了 AI Key 先 AI 看图翻译 (一次读图+翻译, 尝试上限 20 秒), AI 失效/没配 Key 立刻回退 OCR 通道 ②F4 提速: 免费翻译通道黏性 (通的通道 120 秒内优先)、Google 超时 12→8 秒、MyMemory 12→10 秒、逐行兜底改并发 ③文本翻译源语言改下拉可选 (自动检测+13 种, 改选即重译并真传引擎) ④文本翻译接 AI 通道 + 「启用AI翻译」勾选 (默认开: 勾上才优先 AI、失效回退在线; 不勾绝不调 AI; 选择落盘 TTUseAI) ⑤_ai_chat_image/_ai_chat_messages 加 timeout 参数 (默认 90 不变); v1.4.26: ①F4 修 AI 回复把提示词的「第一部分/第二部分」标签回声进正文 (改提示词措辞+解析层剥标签兜底) ②全部勾选/单选改圆点指示 (选中绿点/未选空心圈, PIL 生成 Dot.indicator, 含经典 tk 城市勾选) ③工具栏 8 按钮统一样式 (AI 功能去掉蓝色描边款) ④F4 第二轮提速: OCR 与 AI 并行 (回退零等待, Jane 定案保持并行)、OCR 引擎启动预热、「翻译中…」占位浮签 ⑤马赛克/模糊加强: 强度随区域自适应 (旧版几乎无效), F1 编辑器预览改真效果 ⑥全面审查修复 18 项: 多显示器坐标校正、长截图/F4 后台线程兜底、备份验 Config.ini+导出原子写、迷你窗脏值兜底、天气失败负缓存改 60 秒、画廊/预览句柄泄漏、计算器英文错误态、AI 空白返回、强力粘贴验返回值、GlobalLock 判空、WinOCR 逐行容错、import_txt 支持 UTF-16、复制反馈存活守卫、配置双编码全新 parser、分隔符脏值校验; 两 ini 438 键同集 (新增 long_fail); v1.4.27: 功能与 1.4.26 相同, 首次提供安装版 (Inno Setup: 按用户安装/原地升级/开始菜单与桌面快捷方式/设置里可卸载; 发布页同时附 KIVO.exe 单文件版与 KIVO-Setup 安装包, Jane 2026-11-25 定案); v1.4.28: ①修任务栏恢复闪黑 (列表补刷推迟到窗口画出后, 不再同步重建堵第一帧) ②截图/贴图设置并入系统设置 (截图翻译目标语言/对照翻译/延时秒数/UI 检测, 与主窗口共用同一变量两处同步) ③F4 浮动条重做: 原文框全透明只留 1px 细边、与选区等大, 译文框独立白卡与原文框像素等宽左对齐, 功能条独立成条保持自然宽度 ④F4 截图翻译不使用 UI 检测 (纯自由框选, F1 等不受影响) ⑤UI 检测三招: 悬停常驻 UIA 桥实时查元素、假框过滤 (占整窗 85% 以上的容器矩形不要)、拖拽边缘 8px 磁吸 ⑥AI 分工: AI 聊天/看图翻译/标注栏 AI/智能回复/文本翻译五路可各选一家 (缺省跟随当前服务, 指定的那家没 Key 自动回退当前服务), 预设扩到 14 家 (新增 OpenAI/Gemini/Claude/DeepSeek/Kimi/火山豆包/腾讯混元/百度千帆/Grok/Ollama 本地自建), 修 _ai_cfg 镜像串扰真 bug (读别家配置会串到当前服务的 key/地址/模型, 分工会把请求发错地方) ⑦第五轮审查优化: UIA 桥读行加 2.5 秒超时杀桥 (防挂起应用堵死检测)、历史截图画廊缩略图分批渲染 (打开不冻结)、备份导入单文件 64MB 上限、记录/常用语落盘改紧凑 JSON (文件小三成读写更快); v1.4.29: ①品牌升级为 KIVO 启沃 (新 Logo/配色/功能改名/启动页/关于 KIVO) ②左侧边栏导航 (Jane 定序: AI 助手第一/翻译中心第二, 世界时钟与货币汇率分开) ③Dots.ai 第 15 家预设 + 深度思考开关 (实测: 正文被思考吃空时自动关思考重试一次) ④AI 聊天 GPT/豆包式改造 (+菜单附件/建议行/最近对话置顶重命名删除/圆角弹窗/气泡内豆包式图标行含朗读) ⑤迷你翻译 F10 + 复制即译 F11 (独立开关与热键, 跟随文本翻译的 AI 开关, 复制即译只按热键触发不监听剪贴板) ⑥约时间换算 (含单语复制模式)/对方作息提示/复制双语 ⑦计算器放大居中+计算历史/汇率 30 币种国旗/世界时钟天气图标+温馨提醒+分享 ⑧全局圆角 (主窗口外框直角除外)+KIVO 配色+弹窗美化, 标注默认矩形 ⑨设置内检查更新+一键更新 (下载字节数检/MZ 验头/SHA256+RSA 签名双重验证, 无 .sig 的版本拒装) ⑩第六轮深度审查: 边栏最小高度 600 防裁设置项 v1.4.30: 千问审查整改 — OCR 引擎锁竞态 (锁改为类定义时建好)、F7 消费模式只在粘成功时删记录、F4 碎片合并框并集底边、下载链接剥尾标点、恢复 _ini_scalar/_http_base 护栏、save_config/save_phrases 落盘失败记 crash.log。 v1.5.0: AI 助手全面升级 — 模型中心 (多服务商多模型档案/任务级选模型/连接测试/同服务商故障切换)、聊天流式输出与停止生成、图片上下文与图片备份、长期记忆、PDF/Word/Excel 附件解析、附件与历史读取上限、深色边栏与品牌蓝统一、备份事务回滚、热键冲突提示、AI 报错脱敏加固。
 # v1.4.20: 瘦身版, 功能零变化 — 打包侧剔除未用组件 (cv2 视频插件/级联数据、numpy 测试集、onnxruntime 的 transformers/tools/quantization/datasets/backend), 已模拟验证删除后 OCR 中英文识别正常
 # v1.4.19: ①AI 面板侧边栏去掉「AI 功能」快捷入口组 (功能本体全保留) ②修复 v1.4.18 的 F4 截图翻译主流程 (_translate_lines 误标 @staticmethod 致后台线程静默失败) ③记录上限改硬线 (全锁定时不再突破 2000) ④截图翻译目标语言扩到 13 种 ⑤内嵌微型浏览器 (WebView2 子进程收编: 谷歌翻译主页/书签栏前 8+书签管理/浏览历史/清除数据/页面缩放/下载说明) ⑥文本翻译面板 (打字停笔 350ms 自动翻译, 无缓存每次实时译) + 工具栏按序重排为两行并配线条图标 ⑦品牌头重排 (系统设置移左上挨着 KIVO, 副标题「多功能工作台」居中, 右上留空) + 软件图标换 Jane 的樱花小女孩原图 ⑧窗口最小高度解锁 (最大化/缩放恢复正常) ⑨全界面双语化补齐 (约 330 条文案入语言文件, 英文模式复检残留中文 0 条) + 第八轮深查 (线程/网络/浏览器生命周期/热键英文保存往返全过)
 # v1.4.18: ①截图翻译修复 (OCR 碎片合并+整段翻译, 结果窗改纯文本) ②翻译结果窗内嵌 AI 智能回复 ③AI/热键/翻译设置全并入系统设置 ④AI 功能改内嵌面板+豆包式侧边栏+最近对话存档 (圆角气泡) ⑤主窗口简约重设计 (方角) ⑥货币汇率 ⑦计算器 ⑧常用语库面板化+序号 ⑨世界时间 (全球城市自选+当地天气) ⑩无水印下载 (FB/IG/小红书等, 保存位置可每次询问或固定) ⑪历史截图保存设置 (张数/不保存, 含 GIF) ⑫移除网络搜索 ⑬三轮深查整改: AI 回复防串话/时钟计时链/天气失败重试/设置窗滚轮隔离/下载实际文件名/汇率过期刷新/AI 回复增量渲染 (320ms→24ms)/单实例保护/单对话存档封顶 200 条
@@ -6797,8 +6797,20 @@ try {
             s = re.sub(r"^\s*(\d+\s*[.、)）:：]|[-•·])\s*", "", ln).strip()
             if s: out.append(s)
         return out[:3] if out else []
+    def _reply_pairs(self, cands, target):
+        """给智能回复候选配译文 (用户要求双语显示): 逐条译成 target (复制即译卡=卡上所选目标语言,
+        截图版=翻译目标语言), 译不出或与原文相同就只留原文。返回 [(原文, 译文或空串)]。
+        须在后台线程调用 (走网络); 译文走免费/接口通道 (ai_fallback=False, 不为译文再烧一次 AI)。"""
+        pairs = []
+        for c in cands or []:
+            tr = ""
+            try: tr = (self.translate_text_to(c, target, budget=4, ai_fallback=False) or "").strip()
+            except Exception: tr = ""
+            if tr == c: tr = ""
+            pairs.append((c, tr))
+        return pairs
     def snip_reply(self):
-        """智能回复: 框选聊天区域 -> AI 读懂对话给 3 条候选 -> 点一条直接粘进刚才的聊天窗口"""
+        """智能回复: 框选聊天区域 -> AI 读懂对话给 3 条候选 (双语显示, 复制原文/译文)"""
         if not self._ai_ready("reply"): return  # 先查 key: 没填就别让用户白框选一趟, 截完才弹窗问
         self._snip_finish_mode = "reply"; self.snip_region()
     def ai_smart_reply(self, img):
@@ -6812,33 +6824,33 @@ try {
             try:
                 res = self._ai_chat_image(img, self._reply_prompt(), route="reply")
                 cands = self._parse_replies(res) or ([res] if res else [])
-                self._ui_queue.put(lambda: (setattr(self, "_ai_busy", False), self._show_reply_candidates(img, cands)))
+                pairs = self._reply_pairs(cands, self.trans_target())
+                self._ui_queue.put(lambda: (setattr(self, "_ai_busy", False), self._show_reply_candidates(img, pairs)))
             except Exception as e:
                 msg = str(e)
                 self._ui_queue.put(lambda: (setattr(self, "_ai_busy", False), self.status.set(self.t("ai_reply_failed", "智能回复失败")), messagebox.showinfo(self.t("ai_reply_title", "智能回复"), msg)))
         threading.Thread(target=work, daemon=True).start()
-    def _show_reply_candidates(self, img, cands):
-        self.status.set(self.t("ai_reply_hint_status", "智能回复: 点一条即可粘贴到刚才的软件"))
-        if not cands:
+    def _show_reply_candidates(self, img, pairs):
+        self.status.set(self.t("ai_reply_hint_status", "智能回复: 双语显示, 点按钮复制原文或译文"))
+        if not pairs:
             messagebox.showinfo(self.t("ai_reply_title", "智能回复"), self.t("ai_reply_none", "模型没给出候选回复, 换个更完整的对话截图再试。")); return
-        win = tk.Toplevel(self); win.title(self.t("ai_reply_win_title", "智能回复 — 点一条直接粘贴")); win.minsize(540, 0); win.attributes("-topmost", True)  # 高度不写死: 候选条数不定, 让窗口按内容自适应 (写死高度会把按钮挤出窗外)
+        win = tk.Toplevel(self); win.title(self.t("ai_reply_win_title", "智能回复 — 双语")); win.minsize(540, 0); win.attributes("-topmost", True)  # 高度不写死: 候选条数不定, 让窗口按内容自适应 (写死高度会把按钮挤出窗外)
         try: win.configure(background=self.UI_BG)
         except Exception: pass
         win.bind("<Escape>", lambda e: win.destroy())
-        ttk.Label(win, text=self.t("ai_reply_win_hint", "AI 按对话语境想了这几条, 点「粘贴」直接发到刚才的聊天窗口:"), style="Muted.TLabel").pack(anchor="w", padx=10, pady=(10, 4))
-        def paste_it(text):
-            win.destroy()
-            if self.winfo_viewable():
-                if self._tray is not None: self._hide_to_tray()
-                else: self.withdraw()
-            self.after(180, lambda: self._paste_text(text))  # 与常用语库同一套: 先让焦点回到刚才的软件再粘
-        for i, c in enumerate(cands, 1):
+        ttk.Label(win, text=self.t("ai_reply_win_hint", "AI 按对话语境想了这几条 (双语显示):"), style="Muted.TLabel").pack(anchor="w", padx=10, pady=(10, 4))
+        for i, (c, tr) in enumerate(pairs, 1):
             row = tk.Frame(win, background=self.UI_BG); row.pack(fill="x", padx=10, pady=4)
             self._rounded_backing(row, radius=8, fill=self.UI_SURFACE, bg=self.UI_BG)
-            tk.Label(row, text=f"{i}. {c}", wraplength=400, background=self.UI_SURFACE, foreground=self.UI_TEXT,
-                     font=self._ui_font(10), justify="left").pack(side="left", fill="x", expand=True, padx=(10, 4), pady=7)
-            ttk.Button(row, text=self.t("cmn_paste", "粘贴"), style="Accent.TButton", command=lambda t=c: paste_it(t)).pack(side="right", padx=(2, 8), pady=6)
-            ttk.Button(row, text=self.t("cmn_copy", "复制"), command=lambda t=c: self.clip_set(t)).pack(side="right", padx=2, pady=6)
+            texts = tk.Frame(row, background=self.UI_SURFACE); texts.pack(side="left", fill="x", expand=True, padx=(10, 4), pady=7)
+            tk.Label(texts, text=f"{i}. {c}", wraplength=400, background=self.UI_SURFACE, foreground=self.UI_TEXT,
+                     font=self._ui_font(10), justify="left").pack(anchor="w")
+            if tr:
+                tk.Label(texts, text=tr, wraplength=400, background=self.UI_SURFACE, foreground=self.UI_MUTED,
+                         font=self._ui_font(9), justify="left").pack(anchor="w", pady=(2, 0))
+            ttk.Button(row, text=self.t("tr_copy_orig", "复制原文"), style="Accent.TButton", command=lambda t=c: self.clip_set(t)).pack(side="right", padx=(2, 8), pady=6)
+            if tr:
+                ttk.Button(row, text=self.t("tt_copy", "复制译文"), command=lambda t=tr: self.clip_set(t)).pack(side="right", padx=2, pady=6)
         bar = ttk.Frame(win); bar.pack(fill="x", padx=10, pady=(6, 10))
         def again():
             win.destroy(); self.ai_smart_reply(img)
@@ -9386,39 +9398,38 @@ try {
         self._ct_reposition()
     def _ct_ai_reply(self):
         """复制即译卡上的「AI 智能回复」: 复制的是文字不是截图, 走文本通道按用户自定义三风格出候选;
-        渲染与截图版 _result_ai_reply 同款 (粘贴=关卡+隐藏主窗+粘回刚才的窗口, 复制, 换一批)。"""
+        渲染与截图版 _result_ai_reply 同款 (双语显示: 候选+卡上目标语言译文, 复制原文/复制译文, 换一批)。"""
         if getattr(self, "_ai_busy", False):
             self.status.set(self.t("ai_busy", "AI 正在处理上一张图, 稍等它回复完再试")); return
         if not self._ai_ready("reply"): return
         text = getattr(self, "_ct_orig", "")
         box = getattr(self, "_ct_reply_box", None)
         if not text or box is None: return
+        tgt = self._ct_lang_codes()[1]  # 目标语言在主线程先取好: 后台线程读 Tk 变量会抛 main thread is not in main loop
         self._ct_keep = True
         self._ai_busy = True
         for c in box.winfo_children(): c.destroy()
         ttk.Label(box, text=self.t("tr_reply_working", "AI 正在读这段文字、想回复…"), style="Muted.TLabel").pack(anchor="w", padx=10, pady=(6, 4))
         self._ct_reposition()
-        def show(cands, err=None):
+        def show(pairs, err=None):
             self._ai_busy = False
             win = getattr(self, "_copy_trans_win", None)
             if win is None or not win.winfo_exists(): return
             for c in box.winfo_children(): c.destroy()
             if err:
                 ttk.Label(box, text=f"{self.t('ai_reply_failed', '智能回复失败')}: {err}", style="Muted.TLabel", wraplength=380).pack(anchor="w", padx=10, pady=(6, 4))
-            elif not cands:
+            elif not pairs:
                 ttk.Label(box, text=self.t("ai_reply_none", "模型没给出候选回复, 换个更完整的对话截图再试。"), style="Muted.TLabel", wraplength=380).pack(anchor="w", padx=10, pady=(6, 4))
             else:
-                def paste_it(t):
-                    self._close_copy_trans()
-                    if self.winfo_viewable():
-                        if self._tray is not None: self._hide_to_tray()
-                        else: self.withdraw()
-                    self.after(180, lambda: self._paste_text(t))
-                for i, c in enumerate(cands, 1):
+                for i, (c, tr) in enumerate(pairs, 1):
                     row = ttk.Frame(box); row.pack(fill="x", padx=10, pady=2)
-                    ttk.Label(row, text=f"{i}. {c}", wraplength=290).pack(side="left", fill="x", expand=True)
-                    ttk.Button(row, text=self.t("cmn_paste", "粘贴"), style="Accent.TButton", command=lambda t=c: paste_it(t)).pack(side="right", padx=2)
-                    ttk.Button(row, text=self.t("cmn_copy", "复制"), command=lambda t=c: self.clip_set(t)).pack(side="right", padx=2)
+                    texts = ttk.Frame(row); texts.pack(side="left", fill="x", expand=True)
+                    ttk.Label(texts, text=f"{i}. {c}", wraplength=290).pack(anchor="w")
+                    if tr:
+                        ttk.Label(texts, text=tr, style="Muted.TLabel", wraplength=290).pack(anchor="w", pady=(1, 0))
+                    ttk.Button(row, text=self.t("tr_copy_orig", "复制原文"), style="Accent.TButton", command=lambda t=c: self.clip_set(t)).pack(side="right", padx=2)
+                    if tr:
+                        ttk.Button(row, text=self.t("tt_copy", "复制译文"), command=lambda t=tr: self.clip_set(t)).pack(side="right", padx=2)
                 rb = ttk.Frame(box); rb.pack(fill="x", padx=10, pady=(2, 8))
                 ttk.Button(rb, text=self.t("ai_another", "换一批"), command=self._ct_ai_reply).pack(side="left", padx=2)
             self._ct_reposition()
@@ -9426,7 +9437,8 @@ try {
             try:
                 res = self._ai_chat_messages([{"role": "user", "content": self._reply_text_prompt(text)}], timeout=30, route="reply")
                 cands = self._parse_replies(res) or ([res] if res else [])
-                self._ui_queue.put(lambda: show(cands))
+                pairs = self._reply_pairs(cands, tgt)
+                self._ui_queue.put(lambda: show(pairs))
             except Exception as e:
                 msg = str(e)
                 self._ui_queue.put(lambda: show(None, msg))
@@ -11633,7 +11645,7 @@ try {
 
     def _result_ai_reply(self, img, host, reply_box, busy_var, on_layout=None):
         """截图翻译结果窗/浮动条共用: AI 智能回复全流程 —— 没填 Key 先引导去设置, 忙碌互斥,
-        后台用截图向 AI 要 3 条候选, 渲染进 reply_box (粘贴=关承载窗+隐藏主窗+粘回刚才的窗口, 复制, 换一批)。
+        后台用截图向 AI 要 3 条候选, 渲染进 reply_box (双语显示: 候选+译文, 复制原文/复制译文, 换一批)。
         on_layout 在每次渲染后调用 (浮动条靠它重新对齐选区; 结果窗不需要)。"""
         import threading
         if not self._ai_ready("reply"): return  # 没填 Key: 它会提示并带去系统设置
@@ -11643,27 +11655,25 @@ try {
         for c in reply_box.winfo_children(): c.destroy()
         ttk.Label(reply_box, text=self.t("tr_reply_working", "AI 正在读这张截图、想回复…"), style="Muted.TLabel").pack(anchor="w", padx=10, pady=(8, 4))
         if on_layout: on_layout()
-        def show_cands(cands, err=None):
+        def show_cands(pairs, err=None):
             self._ai_busy = False
             if not host.winfo_exists(): return
             for c in reply_box.winfo_children(): c.destroy()
             if err:
                 ttk.Label(reply_box, text=f"{self.t('ai_reply_failed', '智能回复失败')}: {err}", style="Muted.TLabel", wraplength=640).pack(anchor="w", padx=10, pady=(8, 4))
-            elif not cands:
+            elif not pairs:
                 ttk.Label(reply_box, text=self.t("ai_reply_none", "模型没给出候选回复, 换个更完整的对话截图再试。"), style="Muted.TLabel").pack(anchor="w", padx=10, pady=(8, 4))
             else:
-                ttk.Label(reply_box, text=self.t("tr_reply_head", "AI 智能回复 (点「粘贴」直接发到刚才的聊天窗口):"), style="Muted.TLabel").pack(anchor="w", padx=10, pady=(8, 2))
-                def paste_it(text):
-                    host.destroy()
-                    if self.winfo_viewable():
-                        if self._tray is not None: self._hide_to_tray()
-                        else: self.withdraw()
-                    self.after(180, lambda: self._paste_text(text))  # 与候选窗/常用语库同一套: 先让焦点回到刚才的软件再粘
-                for i, c in enumerate(cands, 1):
+                ttk.Label(reply_box, text=self.t("tr_reply_head", "AI 智能回复 (双语显示, 可复制原文或译文):"), style="Muted.TLabel").pack(anchor="w", padx=10, pady=(8, 2))
+                for i, (c, tr) in enumerate(pairs, 1):
                     row = ttk.Frame(reply_box); row.pack(fill="x", padx=10, pady=3)
-                    ttk.Label(row, text=f"{i}. {c}", wraplength=560).pack(side="left", fill="x", expand=True)
-                    ttk.Button(row, text=self.t("cmn_paste", "粘贴"), style="Accent.TButton", command=lambda t=c: paste_it(t)).pack(side="right", padx=2)
-                    ttk.Button(row, text=self.t("cmn_copy", "复制"), command=lambda t=c: self.clip_set(t)).pack(side="right", padx=2)
+                    texts = ttk.Frame(row); texts.pack(side="left", fill="x", expand=True)
+                    ttk.Label(texts, text=f"{i}. {c}", wraplength=560).pack(anchor="w")
+                    if tr:
+                        ttk.Label(texts, text=tr, style="Muted.TLabel", wraplength=560).pack(anchor="w", pady=(1, 0))
+                    ttk.Button(row, text=self.t("tr_copy_orig", "复制原文"), style="Accent.TButton", command=lambda t=c: self.clip_set(t)).pack(side="right", padx=2)
+                    if tr:
+                        ttk.Button(row, text=self.t("tt_copy", "复制译文"), command=lambda t=tr: self.clip_set(t)).pack(side="right", padx=2)
                 rb = ttk.Frame(reply_box); rb.pack(fill="x", padx=10, pady=(2, 8))
                 ttk.Button(rb, text=self.t("ai_another", "换一批"), command=lambda: self._result_ai_reply(img, host, reply_box, busy_var, on_layout)).pack(side="left", padx=2)
             if on_layout: on_layout()
@@ -11671,7 +11681,8 @@ try {
             try:
                 res = self._ai_chat_image(img, self._reply_prompt(), route="reply")
                 cands = self._parse_replies(res) or ([res] if res else [])
-                self._ui_queue.put(lambda: show_cands(cands))
+                pairs = self._reply_pairs(cands, self.trans_target())
+                self._ui_queue.put(lambda: show_cands(pairs))
             except Exception as e:
                 msg = str(e)
                 self._ui_queue.put(lambda: show_cands(None, msg))
@@ -12373,7 +12384,7 @@ try {
                 def done():
                     state["busy"] = False
                     state["res_lb"].configure(text=answer, fg=self.UI_TEXT)
-                    self._select_ai_add_copy(win, state["body"], answer)
+                    self._select_ai_add_copy(win, state["body"], state["text"], answer, action == "trans")
             except Exception as e:
                 err = str(e)
                 def done():
@@ -12381,11 +12392,20 @@ try {
                     state["res_lb"].configure(text=err, fg=self.UI_DANGER)
             self._ui_queue.put(done)
         threading.Thread(target=work, daemon=True).start()
-    def _select_ai_add_copy(self, win, parent, text):
-        if getattr(parent, "_copy_btn", None) is not None: return
-        btn = ttk.Button(parent, text=self.t("select_ai_copy", "复制结果"), style="Small.TButton",
-                         command=lambda: (self.clip_set(text), win.destroy()))
-        btn.pack(anchor="w", pady=(6, 0)); parent._copy_btn = btn
+    def _select_ai_add_copy(self, win, parent, orig, answer, is_translate=False):
+        """结果出来后给复制按钮行 (用户要求与智能回复同款): 「复制原文」复制划选的原文,
+        翻译动作第二颗叫「复制译文」(其余动作仍叫「复制结果」) 复制 AI 结果; 换动作重跑会换上最新一行。"""
+        old = getattr(parent, "_copy_row", None)
+        if old is not None:
+            try: old.destroy()
+            except Exception: pass
+        row = tk.Frame(parent, bg=self.UI_SURFACE); row.pack(anchor="w", pady=(6, 0))
+        ttk.Button(row, text=self.t("tr_copy_orig", "复制原文"), style="Small.TButton",
+                   command=lambda: (self.clip_set(orig), win.destroy())).pack(side="left", padx=(0, 4))
+        ttk.Button(row, text=self.t("tt_copy", "复制译文") if is_translate else self.t("select_ai_copy", "复制结果"),
+                   style="Small.TButton",
+                   command=lambda: (self.clip_set(answer), win.destroy())).pack(side="left")
+        parent._copy_row = row
 
     # ---------- 取色器增强 (v1.6.2): 历史色板 + HEX/RGB/HSL 复制 + 独立屏幕取色 ----------
     _COLOR_HISTORY_MAX = 24
