@@ -469,7 +469,7 @@ _LUCIDE_B64 = {
     "clipboard": "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAACeUlEQVR42u2d/U3jQBBHf6GBCxVgKjh3QKgAl5AOcAd3JVwHhAoIFRA6gAqACuJU4PtnraC7SJs49s7Yfk9aydIqye4875dBHgkAAKbKzEEbckl3khbhet7z71WS3iRtJD2H68lyL6k2LNvQhknyZBz87+VpasEvHQW/KeVUgp87DH4zHeWpg3FhIKBwemPMLdpmIWDheHQmb5vFNnSbYKt5zhb1csgCsrCnL0KQc4c3Rd3iM29BzjqcHT693TmZpIeOFkMlEHBueQh9dkERppV6QgKaXZP5hmLZw3ZwKAKashxT8IcooLYYCVnH087QBWxTrwmrHk+kQxRQh5gku/trBBwsJ4+CNifhY+a7Z0m34VAz+6fsDAMUE7w70N5Z6Murl8csm0gH12d+3rJszmz7JsUIuIrU/zmiE16Jte13pP6HHMyhMfJwrPd291dHPDqZO1jDOmlAqeH+QWYUAhTWCi/BXxv031xAMxIq42mnNOx/q0e/dcffmYft2yJc972Q7bT/t5RVi0fLnfbfg4Ch0Wn/LwSmIAABCAAEIAAQgABAAAIAAQgABCAAEIAAQAACAAEIAAQgABCAAEAAAgABCAAEIAAQgABAAAIAAQgABCAAEIAAQAACAAEIAAQgABCAAEAAAgABCBgTcw8CviL1ixELyCP17ykEfEbqx5wc81ekvkrRiFLHJce8kd98YadyI+lFPeSjbPOOz0zSB8vBQa514otg205Bj8T6Px6VMMFbJp+voLd8B3WW2nhB4O3SWDUsCb5dIrfvI6Ga6LRTeFmAMvWbW8xbWXU15/eRzrbQPp3tz5HscN61T2e7lsN0tgAAMDz+AkWRUqYjfNSDAAAAAElFTkSuQmCC",
     "message-square-quote": "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAACwUlEQVR42u2dzXHbMBhEV04OOTIdIB3omFvkCqISXII6iEtIB1YHoSuwUkGkCuwOyA6SA5mJ88Pg3wCk92ZwomY5swsCID6KlAAAAAAA4NJYef7eSPooaSupk7TGQknSUdIoqZd0L+kp9QmMpDtJ32lO7W72LAlbSQOmerdh9i6KG4yMbjeYX75tQ8Z8hp20w9E/54RXCwF8lvSexU0y3kh6O6+SrMtQI+kRz7Lw7s8l6tXCqsfGvaTrOdUVTdeSvjquKK0cLONZT0cO9u7gIvJoEdng8yIbi3ffXERsMzos0/n6t1oIIOX+0aXh5d8VfpWFAAiAAIAACAAIgABeEiPpi9y2vIf5t6Yi/ew3EjnvhI3Cag2Do0m59bP7lzuAXuGFjb4C/eYDiKm0DRXoJ/WvxBwQs5fUVaDf/CR8aFz/LCbhMWKYKK3f/Bzw06Q+0Kga9JP5V2M9IPf5q9LnTpitCAIAAiAAIAACAAIgACAAAoALDqBrXL/5ANaW46fK9ZsP4JPl+Fi5fhJK/D/gg6QHh3PvKtVP6t9LFWRcn9t53kwl+k0HYBT25MK+Ev3mA+gDzBk9emdu/eYDCOmd24r0mw9gVN6XXeTWv5ghaAzsmbn1z2IStvXSfcSYnFv/bJah/TOjjpqeaNslMia3fjL/+J9wngCc/WM3lM04AgACIAAgAAIAAmiejgDKsrYcPxFAXpLUnHlnnD/BNeece0Gdpm8NbDRtgG3I6e8Xt+a4Arr5UuTd04E155gAjKZ3Y2J4RM05NIA1vT5NzTkkAMxPWHP2DQDzE9ecfQLA/Mia8+vIu74HVfjIdwFO+vUZq16Rn7FyuQJ8e/6t+OZYsgB8zB8xPn0AmF84AMyvPADMLxgA5ifgiPll2WN+WQzml2eH+eW51f+fsz+qojeOnyudpg97Pun3r8HtsAYAACCOH6/RyKUweju6AAAAAElFTkSuQmCC",
 }  # Lucide 图标 masters 96px (AI 菜单/候选 chip/空状态等, 运行时按令牌色染色) (22px, PIL 手绘线条风: 图标+文字并排, 与常见软件一致)
-VERSION = "1.7.19"  # v1.7.19: 全功能默认简体中文 (用户定版): AI 聊天注入全局语言规则 _AI_LANG_DIRECTIVE (两条发送路径), 内置「通用助手」预设、自动标题、上下文摘要、智能回复 (截图/文字)、划词 AI 五动作、看图翻译与 F4 视觉翻译的含糊「中文」一律钉简体; 翻译类目标语言本已默认简体 (v1.7.9 迁移)。初始窗口改小 (用户要求): 默认屏幕 1/2 宽 x 2/3 高 (v1.7.16 的 80%/85% 应用户反馈改回), 内容需求更大仍防裁切。 AI 智能回复候选行「复制原文/复制译文」位置互换 (用户要求: 原文在左、译文在右, 三处候选渲染同改)。
+VERSION = "1.7.19"  # v1.7.19: 全功能默认简体中文 (用户定版): AI 聊天注入全局语言规则 _AI_LANG_DIRECTIVE (两条发送路径), 内置「通用助手」预设、自动标题、上下文摘要、智能回复 (截图/文字)、划词 AI 五动作、看图翻译与 F4 视觉翻译的含糊「中文」一律钉简体; 翻译类目标语言本已默认简体 (v1.7.9 迁移)。初始窗口改小 (用户要求): 默认屏幕 1/2 宽 x 2/3 高 (v1.7.16 的 80%/85% 应用户反馈改回), 内容需求更大仍防裁切。 AI 智能回复候选行「复制原文/复制译文」位置互换 (用户要求: 原文在左、译文在右, 三处候选渲染同改)。 主界面改可滚动 (body 内套 Canvas, 滚轮 bind_all 同设置面板款), 初始高度 2/3 落地。
 # v1.4.20: 瘦身版, 功能零变化 — 打包侧剔除未用组件 (cv2 视频插件/级联数据、numpy 测试集、onnxruntime 的 transformers/tools/quantization/datasets/backend), 已模拟验证删除后 OCR 中英文识别正常
 # v1.4.19: ①AI 面板侧边栏去掉「AI 功能」快捷入口组 (功能本体全保留) ②修复 v1.4.18 的 F4 截图翻译主流程 (_translate_lines 误标 @staticmethod 致后台线程静默失败) ③记录上限改硬线 (全锁定时不再突破 2000) ④截图翻译目标语言扩到 13 种 ⑤内嵌微型浏览器 (WebView2 子进程收编: 谷歌翻译主页/书签栏前 8+书签管理/浏览历史/清除数据/页面缩放/下载说明) ⑥文本翻译面板 (打字停笔 350ms 自动翻译, 无缓存每次实时译) + 工具栏按序重排为两行并配线条图标 ⑦品牌头重排 (系统设置移左上挨着 KIVO, 副标题「多功能工作台」居中, 右上留空) + 软件图标换 Jane 的樱花小女孩原图 ⑧窗口最小高度解锁 (最大化/缩放恢复正常) ⑨全界面双语化补齐 (约 330 条文案入语言文件, 英文模式复检残留中文 0 条) + 第八轮深查 (线程/网络/浏览器生命周期/热键英文保存往返全过)
 # v1.4.18: ①截图翻译修复 (OCR 碎片合并+整段翻译, 结果窗改纯文本) ②翻译结果窗内嵌 AI 智能回复 ③AI/热键/翻译设置全并入系统设置 ④AI 功能改内嵌面板+豆包式侧边栏+最近对话存档 (圆角气泡) ⑤主窗口简约重设计 (方角) ⑥货币汇率 ⑦计算器 ⑧常用语库面板化+序号 ⑨世界时间 (全球城市自选+当地天气) ⑩无水印下载 (FB/IG/小红书等, 保存位置可每次询问或固定) ⑪历史截图保存设置 (张数/不保存, 含 GIF) ⑫移除网络搜索 ⑬三轮深查整改: AI 回复防串话/时钟计时链/天气失败重试/设置窗滚轮隔离/下载实际文件名/汇率过期刷新/AI 回复增量渲染 (320ms→24ms)/单实例保护/单对话存档封顶 200 条
@@ -1216,10 +1216,11 @@ class App(tk.Tk):
             self.update_idletasks()
             req_w, req_h = self.winfo_reqwidth(), self.winfo_reqheight()
             sw, sh = self.winfo_screenwidth(), self.winfo_screenheight()
-            # 初始尺寸 (v1.7.19, 用户要求改小): 默认给到屏幕约 1/2 宽 / 2/3 高, 贴合日常屏幕;
-            # 内容需求更大时 (高缩放屏) 仍以内容为准防裁切。(v1.7.16 曾放大到 80%/85%, 用户反馈偏大后改回。)
+            # 初始尺寸 (v1.7.19, 用户定版): 默认给到屏幕约 1/2 宽 / 2/3 高, 贴合日常屏幕;
+            # 宽度仍以内容需求为准防横向裁切; 高度不再被内容顶住 —— 主界面已改可滚动, 内容靠滚轮翻。
+            # (v1.7.16 曾放大到 80%/85%, 用户反馈偏大后改回。)
             w = min(max(680, req_w, int(sw * 0.5)), sw)
-            h = min(max(req_h, int(sh * 2 / 3)), max(500, sh - 50))
+            h = min(max(500, int(sh * 2 / 3)), max(500, sh - 50))
             self.geometry(f"{w}x{h}")
             min_h = 600 if sh >= 700 else 500  # 边栏版: 边栏底部有「设置」入口, 窗口缩得太矮会被裁掉; 高屏保底 600, 矮屏仍 500
             self.minsize(min(620, w), min(min_h, h))  # 最小高度只保底: 窗口可自由缩放/最大化, 标题栏 ─ ▢ ✕ 都是系统标准按钮
@@ -1794,6 +1795,23 @@ class App(tk.Tk):
         # 下半区容器: 记录卡/操作行/各设置卡都装在这里; 点「AI 功能」时整块被聊天面板盖住 (Jane 要求不弹新窗)
         body = tk.Frame(self._content, background=self.UI_BG); body.pack(fill="both", expand=True)
         self._body = body
+        # v1.7.19: 主界面改可滚动 (用户定版: 初始窗口高 2/3, 内容靠滚轮翻) —— body 仍是面板帧 (pack/pack_forget 机制不动),
+        # 里面套 Canvas+滚动条, 本函数后续的卡片改建到 inner 里; 滚轮在 _show_main_view 里 bind_all (与设置面板同款)。
+        _mwrap = tk.Frame(body, background=self.UI_BG); _mwrap.pack(fill="both", expand=True)
+        _mcv = tk.Canvas(_mwrap, background=self.UI_BG, highlightthickness=0, bd=0, width=200, height=120)
+        self._main_cv = _mcv
+        _msb = ttk.Scrollbar(_mwrap, orient="vertical", command=_mcv.yview)
+        _mcv.configure(yscrollcommand=_msb.set)
+        _msb.pack(side="right", fill="y"); _mcv.pack(side="left", fill="both", expand=True)
+        _minner = tk.Frame(_mcv, background=self.UI_BG)
+        _mwin = _mcv.create_window((0, 0), window=_minner, anchor="nw")
+        _minner.bind("<Configure>", lambda e: _mcv.configure(scrollregion=_mcv.bbox("all")))
+        def _main_cv_resize(e):
+            # 窗高 = 内容需求与画布高取大: 内容比窗口矮时记录卡照常撑满 (列表长高), 高时滚动
+            _mcv.itemconfigure(_mwin, width=e.width, height=max(e.height, _minner.winfo_reqheight()))
+        _mcv.bind("<Configure>", _main_cv_resize)
+        self._main_wheel_bind()
+        body = _minner
         # ---------- 记录卡片: 标题行内嵌操作按钮, 列表占满整卡 ----------
         # 圆角卡片 (2026-11-28 UI P2): 复用已有 _rounded_backing 垫圆角底, 外层背景与页面底一致, 四角才透出背景;
         # 只换容器外观, 里面的控件层级/命令/绑定一律不动
@@ -10302,6 +10320,26 @@ try {
             else: cv.unbind_all("<MouseWheel>")
         except Exception: pass
 
+    def _main_wheel_bind(self):
+        """主界面可见时把滚轮绑给主界面画布 (与设置面板同款 bind_all); 切走时 _forget_aux_panels 会统一解绑。"""
+        if getattr(self, "_main_cv", None) is None: return
+        try: self.bind_all("<MouseWheel>", self._main_wheel)
+        except Exception: pass
+
+    def _main_wheel(self, e):
+        cv = getattr(self, "_main_cv", None)
+        if cv is None: return
+        try:
+            if not self._body.winfo_ismapped(): return
+            w = e.widget
+            lb = getattr(self, "listbox", None)
+            while w is not None:
+                if w is lb or isinstance(w, tk.Text): return  # 记录列表/文本框自带滚轮, 不抢
+                w = getattr(w, "master", None)
+        except Exception: pass
+        try: cv.yview_scroll(int(-e.delta / 120), "units")
+        except Exception: pass
+
     def _show_ai_panel(self):
         self._texttrans_on_hide()
         if getattr(self, "_ai_panel", None) is None:
@@ -10331,6 +10369,7 @@ try {
         except Exception: pass
         self._ai_view_on = False
         self._wheel_bind(False)
+        self._main_wheel_bind()
 
     def _build_ai_panel(self):
         """聊天面板 (嵌在主窗口下半区): 豆包式气泡 —— 圆角气泡 (画布绘制), 我的消息蓝气泡靠右, AI 的浅灰气泡靠左,

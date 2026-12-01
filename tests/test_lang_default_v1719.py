@@ -84,3 +84,18 @@ class TestReplyCopyButtonOrder(unittest.TestCase):
                           ("_result_ai_reply", "show_translate_compare")):
             s = self._seg(name, nxt)
             self.assertLess(s.index('"tt_copy"'), s.index('"tr_copy_orig"'), name)
+
+
+class TestMainViewScrollable(unittest.TestCase):
+    """v1.7.19 定版: 主界面可滚动 + 初始高度 2/3 不再被内容需求顶住。"""
+
+    def test_main_canvas_wraps_body(self):
+        self.assertIn("self._main_cv = _mcv", SOURCE)
+        self.assertIn("body = _minner", SOURCE)  # build_ui 后续卡片建到画布内层
+        self.assertIn("def _main_wheel", SOURCE)
+        seg = SOURCE[SOURCE.index("def _show_main_view"):SOURCE.index("def _build_ai_panel")]
+        self.assertIn("_main_wheel_bind()", seg)  # 回主界面时重绑滚轮
+
+    def test_fit_height_not_blocked_by_content(self):
+        self.assertIn("max(500, int(sh * 2 / 3))", SOURCE)
+        self.assertNotIn("max(req_h, int(sh * 2 / 3))", SOURCE)
