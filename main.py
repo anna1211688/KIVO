@@ -469,7 +469,7 @@ _LUCIDE_B64 = {
     "clipboard": "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAACeUlEQVR42u2d/U3jQBBHf6GBCxVgKjh3QKgAl5AOcAd3JVwHhAoIFRA6gAqACuJU4PtnraC7SJs49s7Yfk9aydIqye4875dBHgkAAKbKzEEbckl3khbhet7z71WS3iRtJD2H68lyL6k2LNvQhknyZBz87+VpasEvHQW/KeVUgp87DH4zHeWpg3FhIKBwemPMLdpmIWDheHQmb5vFNnSbYKt5zhb1csgCsrCnL0KQc4c3Rd3iM29BzjqcHT693TmZpIeOFkMlEHBueQh9dkERppV6QgKaXZP5hmLZw3ZwKAKashxT8IcooLYYCVnH087QBWxTrwmrHk+kQxRQh5gku/trBBwsJ4+CNifhY+a7Z0m34VAz+6fsDAMUE7w70N5Z6Murl8csm0gH12d+3rJszmz7JsUIuIrU/zmiE16Jte13pP6HHMyhMfJwrPd291dHPDqZO1jDOmlAqeH+QWYUAhTWCi/BXxv031xAMxIq42mnNOx/q0e/dcffmYft2yJc972Q7bT/t5RVi0fLnfbfg4Ch0Wn/LwSmIAABCAAEIAAQgABAAAIAAQgABCAAEIAAQAACAAEIAAQgABCAAEAAAgABCAAEIAAQgABAAAIAAQgABCAAEIAAQAACAAEIAAQgABCAAEAAAgABCBgTcw8CviL1ixELyCP17ykEfEbqx5wc81ekvkrRiFLHJce8kd98YadyI+lFPeSjbPOOz0zSB8vBQa514otg205Bj8T6Px6VMMFbJp+voLd8B3WW2nhB4O3SWDUsCb5dIrfvI6Ga6LRTeFmAMvWbW8xbWXU15/eRzrbQPp3tz5HscN61T2e7lsN0tgAAMDz+AkWRUqYjfNSDAAAAAElFTkSuQmCC",
     "message-square-quote": "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAACwUlEQVR42u2dzXHbMBhEV04OOTIdIB3omFvkCqISXII6iEtIB1YHoSuwUkGkCuwOyA6SA5mJ88Pg3wCk92ZwomY5swsCID6KlAAAAAAA4NJYef7eSPooaSupk7TGQknSUdIoqZd0L+kp9QmMpDtJ32lO7W72LAlbSQOmerdh9i6KG4yMbjeYX75tQ8Z8hp20w9E/54RXCwF8lvSexU0y3kh6O6+SrMtQI+kRz7Lw7s8l6tXCqsfGvaTrOdUVTdeSvjquKK0cLONZT0cO9u7gIvJoEdng8yIbi3ffXERsMzos0/n6t1oIIOX+0aXh5d8VfpWFAAiAAIAACAAIgABeEiPpi9y2vIf5t6Yi/ew3EjnvhI3Cag2Do0m59bP7lzuAXuGFjb4C/eYDiKm0DRXoJ/WvxBwQs5fUVaDf/CR8aFz/LCbhMWKYKK3f/Bzw06Q+0Kga9JP5V2M9IPf5q9LnTpitCAIAAiAAIAACAAIgACAAAoALDqBrXL/5ANaW46fK9ZsP4JPl+Fi5fhJK/D/gg6QHh3PvKtVP6t9LFWRcn9t53kwl+k0HYBT25MK+Ev3mA+gDzBk9emdu/eYDCOmd24r0mw9gVN6XXeTWv5ghaAzsmbn1z2IStvXSfcSYnFv/bJah/TOjjpqeaNslMia3fjL/+J9wngCc/WM3lM04AgACIAAgAAIAAmiejgDKsrYcPxFAXpLUnHlnnD/BNeece0Gdpm8NbDRtgG3I6e8Xt+a4Arr5UuTd04E155gAjKZ3Y2J4RM05NIA1vT5NzTkkAMxPWHP2DQDzE9ecfQLA/Mia8+vIu74HVfjIdwFO+vUZq16Rn7FyuQJ8e/6t+OZYsgB8zB8xPn0AmF84AMyvPADMLxgA5ifgiPll2WN+WQzml2eH+eW51f+fsz+qojeOnyudpg97Pun3r8HtsAYAACCOH6/RyKUweju6AAAAAElFTkSuQmCC",
 }  # Lucide 图标 masters 96px (AI 菜单/候选 chip/空状态等, 运行时按令牌色染色) (22px, PIL 手绘线条风: 图标+文字并排, 与常见软件一致)
-VERSION = "1.7.22"  # v1.7.19: 全功能默认简体中文 (用户定版): AI 聊天注入全局语言规则 _AI_LANG_DIRECTIVE (两条发送路径), 内置「通用助手」预设、自动标题、上下文摘要、智能回复 (截图/文字)、划词 AI 五动作、看图翻译与 F4 视觉翻译的含糊「中文」一律钉简体; 翻译类目标语言本已默认简体 (v1.7.9 迁移)。初始窗口改小 (用户要求): 默认屏幕 1/2 宽 x 2/3 高 (v1.7.16 的 80%/85% 应用户反馈改回), 内容需求更大仍防裁切。 AI 智能回复候选行「复制原文/复制译文」位置互换 (用户要求: 原文在左、译文在右, 三处候选渲染同改)。 主界面改可滚动 (body 内套 Canvas, 滚轮 bind_all 同设置面板款), 初始高度 2/3 落地。 三处实测修复: 截图翻译 AI 回复改走文字通道 (双语恢复); 迷你翻译「复制双语」改「复制原文」; 划词 AI 修 FocusOut 误杀 (按钮点不动) 并新增「智能回复」动作。 划词 AI 弹窗右上角加手动关闭 ✕。 截图翻译 AI 回复改混合通道 (截图+OCR 原文锚定提示词)。 划词 AI 加常驻「复制」按钮 (有结果复制结果, 无结果复制原文)。 v1.7.20: 语音转写模型体检 — 聊天/看图模型被误选作转写模型时发送前拦截并给人话提示, 1213 错误同步翻译。 v1.7.21: 转写模型保存同步分工模型 (RouteSttModel), 裸名点选也落盘 — 修面板改模型不生效。 v1.7.22: 全软件文本可划选复制 (聊天汽泡/结果框改只读可选 Text, 列表加 Ctrl+C)。
+VERSION = "1.7.23"  # v1.7.19: 全功能默认简体中文 (用户定版): AI 聊天注入全局语言规则 _AI_LANG_DIRECTIVE (两条发送路径), 内置「通用助手」预设、自动标题、上下文摘要、智能回复 (截图/文字)、划词 AI 五动作、看图翻译与 F4 视觉翻译的含糊「中文」一律钉简体; 翻译类目标语言本已默认简体 (v1.7.9 迁移)。初始窗口改小 (用户要求): 默认屏幕 1/2 宽 x 2/3 高 (v1.7.16 的 80%/85% 应用户反馈改回), 内容需求更大仍防裁切。 AI 智能回复候选行「复制原文/复制译文」位置互换 (用户要求: 原文在左、译文在右, 三处候选渲染同改)。 主界面改可滚动 (body 内套 Canvas, 滚轮 bind_all 同设置面板款), 初始高度 2/3 落地。 三处实测修复: 截图翻译 AI 回复改走文字通道 (双语恢复); 迷你翻译「复制双语」改「复制原文」; 划词 AI 修 FocusOut 误杀 (按钮点不动) 并新增「智能回复」动作。 划词 AI 弹窗右上角加手动关闭 ✕。 截图翻译 AI 回复改混合通道 (截图+OCR 原文锚定提示词)。 划词 AI 加常驻「复制」按钮 (有结果复制结果, 无结果复制原文)。 v1.7.20: 语音转写模型体检 — 聊天/看图模型被误选作转写模型时发送前拦截并给人话提示, 1213 错误同步翻译。 v1.7.21: 转写模型保存同步分工模型 (RouteSttModel), 裸名点选也落盘 — 修面板改模型不生效。 v1.7.22: 全软件文本可划选复制 (聊天汽泡/结果框改只读可选 Text, 列表加 Ctrl+C)。 v1.7.23: 审查整改 — 补 _VOICE_ASR_MODELS 修设置页崩溃 (P0), 设置页故障隔离, 三个结果框恢复可编辑。
 # v1.4.20: 瘦身版, 功能零变化 — 打包侧剔除未用组件 (cv2 视频插件/级联数据、numpy 测试集、onnxruntime 的 transformers/tools/quantization/datasets/backend), 已模拟验证删除后 OCR 中英文识别正常
 # v1.4.19: ①AI 面板侧边栏去掉「AI 功能」快捷入口组 (功能本体全保留) ②修复 v1.4.18 的 F4 截图翻译主流程 (_translate_lines 误标 @staticmethod 致后台线程静默失败) ③记录上限改硬线 (全锁定时不再突破 2000) ④截图翻译目标语言扩到 13 种 ⑤内嵌微型浏览器 (WebView2 子进程收编: 谷歌翻译主页/书签栏前 8+书签管理/浏览历史/清除数据/页面缩放/下载说明) ⑥文本翻译面板 (打字停笔 350ms 自动翻译, 无缓存每次实时译) + 工具栏按序重排为两行并配线条图标 ⑦品牌头重排 (系统设置移左上挨着 KIVO, 副标题「多功能工作台」居中, 右上留空) + 软件图标换 Jane 的樱花小女孩原图 ⑧窗口最小高度解锁 (最大化/缩放恢复正常) ⑨全界面双语化补齐 (约 330 条文案入语言文件, 英文模式复检残留中文 0 条) + 第八轮深查 (线程/网络/浏览器生命周期/热键英文保存往返全过)
 # v1.4.18: ①截图翻译修复 (OCR 碎片合并+整段翻译, 结果窗改纯文本) ②翻译结果窗内嵌 AI 智能回复 ③AI/热键/翻译设置全并入系统设置 ④AI 功能改内嵌面板+豆包式侧边栏+最近对话存档 (圆角气泡) ⑤主窗口简约重设计 (方角) ⑥货币汇率 ⑦计算器 ⑧常用语库面板化+序号 ⑨世界时间 (全球城市自选+当地天气) ⑩无水印下载 (FB/IG/小红书等, 保存位置可每次询问或固定) ⑪历史截图保存设置 (张数/不保存, 含 GIF) ⑫移除网络搜索 ⑬三轮深查整改: AI 回复防串话/时钟计时链/天气失败重试/设置窗滚轮隔离/下载实际文件名/汇率过期刷新/AI 回复增量渲染 (320ms→24ms)/单实例保护/单对话存档封顶 200 条
@@ -2338,7 +2338,13 @@ class App(tk.Tk):
         for txt, val in [(self.t("detect_none", "不检测"), "0"), (self.t("detect_win", "仅窗口"), "1"), (self.t("detect_elem", "检测元素"), "2")]:
             ttk.Radiobutton(srow3, text=txt, variable=self.ui_detect_var, value=val, command=self._save_ui_detect).pack(side="left", padx=2)
         aifrm = self._set_section(frm, self.t("set_ai_frame", "AI 服务设置 (看图翻译/智能回复)"))
-        self._build_ai_form(aifrm)
+        try:
+            self._build_ai_form(aifrm)
+        except Exception:
+            # v1.7.23 故障隔离: 子表单构建失败不能拖垮整个设置页 (v1.7.22 实证: 一处未定义属性让设置页全废且无提示)
+            _log_crash("build-ai-form", *sys.exc_info())
+            ttk.Label(aifrm, text=self.t("ai_form_failed", "AI 服务设置加载失败, 请重启软件或查看 crash.log"),
+                      foreground=self.UI_DANGER).pack(anchor="w", padx=6, pady=6)
         ttk.Label(aifrm, text=self.t("ai_reply_style", "智能回复风格 (三条候选各用一种, 可按自己的喜好改; 填风格名或一句话描述都行):")).pack(anchor="w", padx=6, pady=(0, 2))
         self._reply_style_vars = []
         for idx, dflt in enumerate(self._REPLY_STYLE_DEFAULTS, 1):
@@ -12048,8 +12054,7 @@ try {
             t = tk.Text(thold, width=width_chars, height=max(1, min(24, height_lines)),
                         wrap="word", font=self._ui_font(11), background=fill,
                         foreground=self.UI_TEXT, relief="flat", borderwidth=0, highlightthickness=0, padx=8, pady=6)
-            t.insert("1.0", content)
-            self._make_readonly_text(t)  # v1.7.22: 结果只读可划选
+            t.insert("1.0", content)  # v1.7.23: 恢复可编辑 (v1.7.22 只读化范围过大, 审查 P1)
             t.pack(fill="both", expand=True, padx=5, pady=5)
             # 手算行数只是初始值; 用 Tk 真实折行(displaylines)兜底, 防中文/字体度量偏差把最后一行挤出框外
             try:
@@ -12177,12 +12182,12 @@ try {
         else:  # 无透明能力的平台 (开发机): 回退成识别文本框, 尺寸仍与译文框一致
             orig_text = tk.Text(orig_card, wrap="word", font=self._ui_font(11), bg=self.UI_SURFACE, fg=self.UI_TEXT,
                                 relief="flat", bd=0, padx=8, pady=5, insertbackground=self.UI_ACCENT)
-            orig_text.insert("1.0", orig_txt); self._make_readonly_text(orig_text); orig_text.pack(fill="both", expand=True)
+            orig_text.insert("1.0", orig_txt); orig_text.pack(fill="both", expand=True)  # v1.7.23: 恢复可编辑
             bar._bar_orig = orig_card
         bar._bar_orig_txt = orig_txt
         tran_text = tk.Text(tran_hold, wrap="word", font=self._ui_font(13), bg=self.UI_SURFACE, fg=self.UI_TEXT,
                             relief="flat", bd=0, highlightthickness=0, padx=8, pady=5, insertbackground=self.UI_ACCENT)
-        tran_text.insert("1.0", tran_txt); self._make_readonly_text(tran_text); tran_text.pack(fill="both", expand=True, padx=5, pady=4)
+        tran_text.insert("1.0", tran_txt); tran_text.pack(fill="both", expand=True, padx=5, pady=4)  # v1.7.23: 恢复可编辑
         bar._bar_tran = tran_text
         def _fit_tran_height():
             """译文框高度按 Tk 真实折行校准 (v1.7.3): 旧版靠字符宽度估行数×固定 24px 行高定框高,
@@ -12293,7 +12298,7 @@ try {
         self._rounded_backing(bhold, radius=8, fill=self.UI_SURFACE, bg=win.cget("background"))
         box = tk.Text(bhold, wrap="word", height=10, font=self._ui_font(10), bg=self.UI_SURFACE, fg=self.UI_TEXT,
                       relief="flat", bd=0, highlightthickness=0, padx=8, pady=6, insertbackground=self.UI_ACCENT)
-        box.pack(fill="both", expand=True, padx=5, pady=5); box.insert("1.0", text); self._make_readonly_text(box)  # v1.7.22
+        box.pack(fill="both", expand=True, padx=5, pady=5); box.insert("1.0", text)  # v1.7.23: 恢复可编辑
         copy_btn = ttk.Button(bar, text=self.t("ocr_copy_result", "复制结果"), style="Accent.TButton")
         def do_copy():
             self.clip_set(box.get("1.0", "end").strip())
@@ -12742,7 +12747,7 @@ try {
                 x, y = win.winfo_x(), win.winfo_y()
                 sh = win.winfo_screenheight()
                 if y + req_h > sh - 8: y = max(0, sh - 8 - req_h)
-                win.geometry("%dx%d+%d+%d" % (win.winfo_width(), req_h, x, y))
+                win.geometry("%dx%d+%d+%d" % (max(win.winfo_width(), win.winfo_reqwidth()), req_h, x, y))  # v1.7.23: 宽度兜底 (未映射时 winfo_width 可能为 1)
         except Exception: pass
 
     def _select_ai_run(self, win, state, action):
@@ -13425,6 +13430,7 @@ try {
     _VOICE_MAX_SIZE = 25 * 1024 * 1024  # 转写接口单文件上限 25MB
     _VOICE_STT_DEFAULT = "whisper-1"    # 默认转写模型; 服务商若用别的名字可在面板里改
     _VOICE_STT_ZHIPU = "glm-asr-2512"   # 智谱的语音转写模型名 (它家没有 whisper-1, 用默认名会被 1211 拒)
+    _VOICE_ASR_MODELS = {"zhipu": "glm-asr-2512", "openai": "whisper-1", "siliconflow": "FunAudioLLM/SenseVoiceSmall"}  # 各家转写模型 (任务分配「语音转写」行候选; v1.7.23 补定义 — 此前缺失导致设置页崩溃)
     _VOICE_CHUNK_SECS = 28          # 短音频接口单次上限 30 秒 (智谱), 切片取 28 秒留余量
     _VOICE_MAX_CHUNKS = 60          # 切片数上限 (约 28 分钟), 防超长音频把转写拖死
     _VOICE_MIME = {".ogg": "audio/ogg", ".oga": "audio/ogg", ".opus": "audio/ogg",
