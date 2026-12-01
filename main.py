@@ -6844,6 +6844,15 @@ try {
         route_vars = {}
         route_boxes = {}
         route_choice_maps = {}
+        def _add_stt_choices(maps):
+            # v1.7.21: 模型档案里通常没有转写 (ASR) 模型, 不补的话「语音转写」行根本选不到 glm-asr-2512
+            extra = []
+            for svc_key, asr_model in self._VOICE_ASR_MODELS.items():
+                if svc_key in names:
+                    lbl = "%s · %s" % (names[svc_key], asr_model)
+                    if lbl not in maps: maps[lbl] = (svc_key, asr_model)
+                    if lbl not in extra: extra.append(lbl)
+            return extra
         def rebuild_route_choices():
             """任务分配的候选随模型档案实时重建 (修: 原版只在开窗时算一次, 本窗内新加/停用的模型要重开设置才出现)"""
             route_choice_maps.clear()
@@ -6855,9 +6864,11 @@ try {
                         labels.append(label)
                         route_choice_maps[label] = (svc_key, profile["model"])
             choices = list(dict.fromkeys([follow_text] + list(names.values()) + labels))
+            stt_choices = list(dict.fromkeys(choices + _add_stt_choices(route_choice_maps)))
             for rk2, var2 in route_vars.items():
-                if var2.get() not in choices: var2.set(follow_text)
-                if rk2 in route_boxes: route_boxes[rk2].configure(values=choices)
+                pool = stt_choices if rk2 == "RouteStt" else choices
+                if var2.get() not in pool: var2.set(follow_text)
+                if rk2 in route_boxes: route_boxes[rk2].configure(values=pool)
             return labels
         profile_choices = []
         for svc_key in self._AI_PRESETS:
@@ -6866,6 +6877,7 @@ try {
                     label = "%s · %s" % (names[svc_key], profile["model"])
                     profile_choices.append(label)
                     route_choice_maps[label] = (svc_key, profile["model"])
+        stt_extra_choices = _add_stt_choices(route_choice_maps)
         for rk, lk, lz in route_defs:
             row = ttk.Frame(route_tab)
             row.pack(fill="x", pady=4)
@@ -6876,6 +6888,7 @@ try {
                                   if pair == (cur_r, cur_m)), names.get(cur_r, follow_text) if cur_r else follow_text)
             var = tk.StringVar(value=current_label)
             choices = [follow_text] + list(names.values()) + profile_choices
+            if rk == "RouteStt": choices = choices + stt_extra_choices  # v1.7.21: 转写行可选各家 ASR 模型
             box = ttk.Combobox(row, textvariable=var, values=list(dict.fromkeys(choices)),
                          width=46, state="readonly")
             box.pack(side="left", padx=5)

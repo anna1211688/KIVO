@@ -77,3 +77,14 @@ class TestVoiceModelSync(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestRouteSttChoices(unittest.TestCase):
+    def test_stt_row_offers_asr_models(self):
+        import ast
+        tree = ast.parse(open(os.path.join(ROOT, "main.py"), encoding="utf-8").read())
+        fn = next(n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name == "_build_ai_form")
+        seg = ast.get_source_segment(open(os.path.join(ROOT, "main.py"), encoding="utf-8").read(), fn)
+        self.assertIn("_add_stt_choices", seg)
+        self.assertIn('rk == "RouteStt"', seg)
+        self.assertIn("_VOICE_ASR_MODELS", seg)
