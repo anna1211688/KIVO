@@ -1491,14 +1491,14 @@ class SelectAiTests(unittest.TestCase):
             self.assertIn("测试内容", p)
 
     def test_actions_and_hotkey(self):
-        self.assertEqual(len(AppStub()._SELECT_AI_ACTIONS), 5)
+        self.assertEqual(len(AppStub()._SELECT_AI_ACTIONS), 6)
         self.assertIn('"SelectAiKey": "ctrl+alt+a"', SOURCE)
         self.assertIn("def select_ai_hotkey", SOURCE)
 
 
 class AppStub:
     _SELECT_AI_ACTIONS = (("trans", "翻译"), ("polish", "润色"), ("summary", "总结"),
-                          ("explain", "解释"), ("tone", "换语气"))
+                          ("explain", "解释"), ("tone", "换语气"), ("reply", "智能回复"))
 
 
 class ColorToolsTests(unittest.TestCase):
