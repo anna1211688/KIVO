@@ -71,7 +71,8 @@ class TestFixWiring(unittest.TestCase):
             self.assertNotIn("_make_readonly_text", self._seg(fn), fn)
 
     def test_sel_ans_width_guard(self):
-        self.assertIn("winfo_reqwidth", self._seg("_sel_ans_set"))
+        # v1.7.25: 宽度兜底随统一定尺寸逻辑搬进 _sel_fit (划词窗内容区改可滚动 + 按内容定尺寸)
+        self.assertIn("winfo_reqwidth", self._seg("_sel_fit"))
 
 
 @unittest.skipUnless(os.environ.get("DISPLAY"), "需要显示环境 (Xvfb) 才跑真构建冒烟")

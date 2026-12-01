@@ -469,7 +469,7 @@ _LUCIDE_B64 = {
     "clipboard": "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAACeUlEQVR42u2d/U3jQBBHf6GBCxVgKjh3QKgAl5AOcAd3JVwHhAoIFRA6gAqACuJU4PtnraC7SJs49s7Yfk9aydIqye4875dBHgkAAKbKzEEbckl3khbhet7z71WS3iRtJD2H68lyL6k2LNvQhknyZBz87+VpasEvHQW/KeVUgp87DH4zHeWpg3FhIKBwemPMLdpmIWDheHQmb5vFNnSbYKt5zhb1csgCsrCnL0KQc4c3Rd3iM29BzjqcHT693TmZpIeOFkMlEHBueQh9dkERppV6QgKaXZP5hmLZw3ZwKAKashxT8IcooLYYCVnH087QBWxTrwmrHk+kQxRQh5gku/trBBwsJ4+CNifhY+a7Z0m34VAz+6fsDAMUE7w70N5Z6Murl8csm0gH12d+3rJszmz7JsUIuIrU/zmiE16Jte13pP6HHMyhMfJwrPd291dHPDqZO1jDOmlAqeH+QWYUAhTWCi/BXxv031xAMxIq42mnNOx/q0e/dcffmYft2yJc972Q7bT/t5RVi0fLnfbfg4Ch0Wn/LwSmIAABCAAEIAAQgABAAAIAAQgABCAAEIAAQAACAAEIAAQgABCAAEAAAgABCAAEIAAQgABAAAIAAQgABCAAEIAAQAACAAEIAAQgABCAAEAAAgABCBgTcw8CviL1ixELyCP17ykEfEbqx5wc81ekvkrRiFLHJce8kd98YadyI+lFPeSjbPOOz0zSB8vBQa514otg205Bj8T6Px6VMMFbJp+voLd8B3WW2nhB4O3SWDUsCb5dIrfvI6Ga6LRTeFmAMvWbW8xbWXU15/eRzrbQPp3tz5HscN61T2e7lsN0tgAAMDz+AkWRUqYjfNSDAAAAAElFTkSuQmCC",
     "message-square-quote": "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAACwUlEQVR42u2dzXHbMBhEV04OOTIdIB3omFvkCqISXII6iEtIB1YHoSuwUkGkCuwOyA6SA5mJ88Pg3wCk92ZwomY5swsCID6KlAAAAAAA4NJYef7eSPooaSupk7TGQknSUdIoqZd0L+kp9QmMpDtJ32lO7W72LAlbSQOmerdh9i6KG4yMbjeYX75tQ8Z8hp20w9E/54RXCwF8lvSexU0y3kh6O6+SrMtQI+kRz7Lw7s8l6tXCqsfGvaTrOdUVTdeSvjquKK0cLONZT0cO9u7gIvJoEdng8yIbi3ffXERsMzos0/n6t1oIIOX+0aXh5d8VfpWFAAiAAIAACAAIgABeEiPpi9y2vIf5t6Yi/ew3EjnvhI3Cag2Do0m59bP7lzuAXuGFjb4C/eYDiKm0DRXoJ/WvxBwQs5fUVaDf/CR8aFz/LCbhMWKYKK3f/Bzw06Q+0Kga9JP5V2M9IPf5q9LnTpitCAIAAiAAIAACAAIgACAAAoALDqBrXL/5ANaW46fK9ZsP4JPl+Fi5fhJK/D/gg6QHh3PvKtVP6t9LFWRcn9t53kwl+k0HYBT25MK+Ev3mA+gDzBk9emdu/eYDCOmd24r0mw9gVN6XXeTWv5ghaAzsmbn1z2IStvXSfcSYnFv/bJah/TOjjpqeaNslMia3fjL/+J9wngCc/WM3lM04AgACIAAgAAIAAmiejgDKsrYcPxFAXpLUnHlnnD/BNeece0Gdpm8NbDRtgG3I6e8Xt+a4Arr5UuTd04E155gAjKZ3Y2J4RM05NIA1vT5NzTkkAMxPWHP2DQDzE9ecfQLA/Mia8+vIu74HVfjIdwFO+vUZq16Rn7FyuQJ8e/6t+OZYsgB8zB8xPn0AmF84AMyvPADMLxgA5ifgiPll2WN+WQzml2eH+eW51f+fsz+qojeOnyudpg97Pun3r8HtsAYAACCOH6/RyKUweju6AAAAAElFTkSuQmCC",
 }  # Lucide 图标 masters 96px (AI 菜单/候选 chip/空状态等, 运行时按令牌色染色) (22px, PIL 手绘线条风: 图标+文字并排, 与常见软件一致)
-VERSION = "1.7.24"  # v1.7.19: 全功能默认简体中文 (用户定版): AI 聊天注入全局语言规则 _AI_LANG_DIRECTIVE (两条发送路径), 内置「通用助手」预设、自动标题、上下文摘要、智能回复 (截图/文字)、划词 AI 五动作、看图翻译与 F4 视觉翻译的含糊「中文」一律钉简体; 翻译类目标语言本已默认简体 (v1.7.9 迁移)。初始窗口改小 (用户要求): 默认屏幕 1/2 宽 x 2/3 高 (v1.7.16 的 80%/85% 应用户反馈改回), 内容需求更大仍防裁切。 AI 智能回复候选行「复制原文/复制译文」位置互换 (用户要求: 原文在左、译文在右, 三处候选渲染同改)。 主界面改可滚动 (body 内套 Canvas, 滚轮 bind_all 同设置面板款), 初始高度 2/3 落地。 三处实测修复: 截图翻译 AI 回复改走文字通道 (双语恢复); 迷你翻译「复制双语」改「复制原文」; 划词 AI 修 FocusOut 误杀 (按钮点不动) 并新增「智能回复」动作。 划词 AI 弹窗右上角加手动关闭 ✕。 截图翻译 AI 回复改混合通道 (截图+OCR 原文锚定提示词)。 划词 AI 加常驻「复制」按钮 (有结果复制结果, 无结果复制原文)。 v1.7.20: 语音转写模型体检 — 聊天/看图模型被误选作转写模型时发送前拦截并给人话提示, 1213 错误同步翻译。 v1.7.21: 转写模型保存同步分工模型 (RouteSttModel), 裸名点选也落盘 — 修面板改模型不生效。 v1.7.22: 全软件文本可划选复制 (聊天汽泡/结果框改只读可选 Text, 列表加 Ctrl+C)。 v1.7.23: 审查整改 — 补 _VOICE_ASR_MODELS 修设置页崩溃 (P0), 设置页故障隔离, 三个结果框恢复可编辑。 v1.7.24: 转写模型最终修复 — 分工模型不受聊天档案否决, 且须通过转写体检才采纳, 残留聊天模型自动回落面板模型。
+VERSION = "1.7.25"  # v1.7.19: 全功能默认简体中文 (用户定版): AI 聊天注入全局语言规则 _AI_LANG_DIRECTIVE (两条发送路径), 内置「通用助手」预设、自动标题、上下文摘要、智能回复 (截图/文字)、划词 AI 五动作、看图翻译与 F4 视觉翻译的含糊「中文」一律钉简体; 翻译类目标语言本已默认简体 (v1.7.9 迁移)。初始窗口改小 (用户要求): 默认屏幕 1/2 宽 x 2/3 高 (v1.7.16 的 80%/85% 应用户反馈改回), 内容需求更大仍防裁切。 AI 智能回复候选行「复制原文/复制译文」位置互换 (用户要求: 原文在左、译文在右, 三处候选渲染同改)。 主界面改可滚动 (body 内套 Canvas, 滚轮 bind_all 同设置面板款), 初始高度 2/3 落地。 三处实测修复: 截图翻译 AI 回复改走文字通道 (双语恢复); 迷你翻译「复制双语」改「复制原文」; 划词 AI 修 FocusOut 误杀 (按钮点不动) 并新增「智能回复」动作。 划词 AI 弹窗右上角加手动关闭 ✕。 截图翻译 AI 回复改混合通道 (截图+OCR 原文锚定提示词)。 划词 AI 加常驻「复制」按钮 (有结果复制结果, 无结果复制原文)。 v1.7.20: 语音转写模型体检 — 聊天/看图模型被误选作转写模型时发送前拦截并给人话提示, 1213 错误同步翻译。 v1.7.21: 转写模型保存同步分工模型 (RouteSttModel), 裸名点选也落盘 — 修面板改模型不生效。 v1.7.22: 全软件文本可划选复制 (聊天汽泡/结果框改只读可选 Text, 列表加 Ctrl+C)。 v1.7.23: 审查整改 — 补 _VOICE_ASR_MODELS 修设置页崩溃 (P0), 设置页故障隔离, 三个结果框恢复可编辑。 v1.7.24: 转写模型最终修复 — 分工模型不受聊天档案否决, 且须通过转写体检才采纳, 残留聊天模型自动回落面板模型。 v1.7.25: 浮动窗按内容定尺寸 — 划词 AI 改可滚动内容区 (不再固定 480 裁候选), 复制即译/迷你翻译改 CJK 断行 + 真实折行定高, 迷你翻译新增 AI 智能回复。
 # v1.4.20: 瘦身版, 功能零变化 — 打包侧剔除未用组件 (cv2 视频插件/级联数据、numpy 测试集、onnxruntime 的 transformers/tools/quantization/datasets/backend), 已模拟验证删除后 OCR 中英文识别正常
 # v1.4.19: ①AI 面板侧边栏去掉「AI 功能」快捷入口组 (功能本体全保留) ②修复 v1.4.18 的 F4 截图翻译主流程 (_translate_lines 误标 @staticmethod 致后台线程静默失败) ③记录上限改硬线 (全锁定时不再突破 2000) ④截图翻译目标语言扩到 13 种 ⑤内嵌微型浏览器 (WebView2 子进程收编: 谷歌翻译主页/书签栏前 8+书签管理/浏览历史/清除数据/页面缩放/下载说明) ⑥文本翻译面板 (打字停笔 350ms 自动翻译, 无缓存每次实时译) + 工具栏按序重排为两行并配线条图标 ⑦品牌头重排 (系统设置移左上挨着 KIVO, 副标题「多功能工作台」居中, 右上留空) + 软件图标换 Jane 的樱花小女孩原图 ⑧窗口最小高度解锁 (最大化/缩放恢复正常) ⑨全界面双语化补齐 (约 330 条文案入语言文件, 英文模式复检残留中文 0 条) + 第八轮深查 (线程/网络/浏览器生命周期/热键英文保存往返全过)
 # v1.4.18: ①截图翻译修复 (OCR 碎片合并+整段翻译, 结果窗改纯文本) ②翻译结果窗内嵌 AI 智能回复 ③AI/热键/翻译设置全并入系统设置 ④AI 功能改内嵌面板+豆包式侧边栏+最近对话存档 (圆角气泡) ⑤主窗口简约重设计 (方角) ⑥货币汇率 ⑦计算器 ⑧常用语库面板化+序号 ⑨世界时间 (全球城市自选+当地天气) ⑩无水印下载 (FB/IG/小红书等, 保存位置可每次询问或固定) ⑪历史截图保存设置 (张数/不保存, 含 GIF) ⑫移除网络搜索 ⑬三轮深查整改: AI 回复防串话/时钟计时链/天气失败重试/设置窗滚轮隔离/下载实际文件名/汇率过期刷新/AI 回复增量渲染 (320ms→24ms)/单实例保护/单对话存档封顶 200 条
@@ -9458,17 +9458,19 @@ try {
         cb.pack(side="left", padx=4); cb.bind("<<ComboboxSelected>>", lambda e: self._mini_trans_go())
         self._mt_status = tk.StringVar(value="")
         tk.Label(ctrl, textvariable=self._mt_status, font=self._ui_font(9), background=self.UI_SURFACE, foreground=self.UI_MUTED).pack(side="left", padx=6)
-        self._mt_in = tk.Text(outer, wrap="word", font=self._ui_font(11), width=46, height=5, relief="flat", bd=0, highlightthickness=1,
+        self._mt_in = tk.Text(outer, wrap="char", font=self._ui_font(11), width=46, height=5, relief="flat", bd=0, highlightthickness=1,
                               highlightbackground=self.UI_BORDER, highlightcolor=self.UI_ACCENT, padx=8, pady=6, insertbackground=self.UI_ACCENT)
         self._mt_in.pack(fill="x", padx=10)
         self._mt_in.bind("<KeyRelease>", lambda e: self._mini_trans_schedule())
-        self._mt_out = tk.Text(outer, wrap="word", font=self._ui_font(11), width=46, height=5, relief="flat", bd=0, highlightthickness=1,
+        self._mt_out = tk.Text(outer, wrap="char", font=self._ui_font(11), width=46, height=5, relief="flat", bd=0, highlightthickness=1,
                                highlightbackground=self.UI_BORDER, background=self.UI_BG, padx=8, pady=6)
         self._mt_out.pack(fill="x", padx=10, pady=(8, 0))
         btns = tk.Frame(outer, background=self.UI_SURFACE); btns.pack(fill="x", padx=10, pady=8)
         ttk.Button(btns, text=self.t("tt_copy", "复制译文"), command=lambda: self._mini_trans_copy(False), style="Accent.TButton").pack(side="right", padx=2)
         ttk.Button(btns, text=self.t("tr_copy_orig", "复制原文"), command=lambda: self._mini_trans_copy_orig()).pack(side="right", padx=2)
         ttk.Button(btns, text=self.t("tt_clear", "清空"), command=self._mini_trans_clear).pack(side="left", padx=2)
+        ttk.Button(btns, text=self.t("tr_ai_btn", "AI 智能回复"), command=self._mt_ai_reply, style="Accent.TButton").pack(side="left", padx=2)  # v1.7.25: 用户要求迷你翻译也加智能回复
+        self._mt_reply_box = tk.Frame(outer, background=self.UI_SURFACE); self._mt_reply_box.pack(fill="x", padx=10, pady=(0, 8))  # v1.7.25: AI 智能回复候选区
         self._mt_gen = 0; self._mt_after = None
 
     def _mini_trans_schedule(self):
@@ -9496,6 +9498,7 @@ try {
                 if res is None:
                     self._mt_status.set(self.t("tt_failed", "翻译失败: 检查网络后重试")); return
                 self._mt_out.delete("1.0", "end"); self._mt_out.insert("1.0", res); self._mt_status.set("")
+                self._fit_text_lines(self._mt_out, 10); self._mt_reposition()  # v1.7.25: 译文框按内容定高, 窗口随之长高并钳回屏幕
             self._ui_queue.put(done)
         import threading
         threading.Thread(target=work, daemon=True).start()
@@ -9518,6 +9521,70 @@ try {
 
     def _mini_trans_clear(self):
         self._mt_in.delete("1.0", "end"); self._mt_out.delete("1.0", "end"); self._mt_status.set("")
+        box = getattr(self, "_mt_reply_box", None)
+        if box is not None:
+            for c in box.winfo_children(): c.destroy()
+        self._mt_reposition()
+
+    def _mt_reposition(self):
+        """迷你翻译窗内容长高后钳回屏幕内 (v1.7.25): 位置尽量不动, 底部/右侧溢出才移。"""
+        win = getattr(self, "_mini_trans_win", None)
+        if win is None or not win.winfo_exists(): return
+        try:
+            win.update_idletasks()
+            sw, sh = win.winfo_screenwidth(), win.winfo_screenheight()
+            x, y = win.winfo_x(), win.winfo_y()
+            w, h = win.winfo_reqwidth(), win.winfo_reqheight()
+            if x + w > sw - 4: x = max(0, sw - 4 - w)
+            if y + h > sh - 8: y = max(0, sh - 8 - h)
+            win.geometry(f"+{x}+{y}")
+        except Exception: pass
+
+    def _mt_ai_reply(self):
+        """迷你翻译「AI 智能回复」 (v1.7.25 用户要求): 对输入框文字生成双语候选, 渲染在窗内 (与复制即译卡同款)。"""
+        if getattr(self, "_ai_busy", False):
+            self._mt_status.set(self.t("ai_busy", "AI 正在处理上一项, 稍等它回复完再试")); return
+        if not self._ai_ready("reply"): return
+        text = self._mt_in.get("1.0", "end").strip()
+        box = getattr(self, "_mt_reply_box", None)
+        if not text or box is None: return
+        tgt = self._tgt_code(self._mt_tgt_var.get())  # 目标语言在主线程先取好 (后台线程不能读 Tk 变量)
+        self._ai_busy = True
+        for c in box.winfo_children(): c.destroy()
+        ttk.Label(box, text=self.t("tr_reply_working", "AI 正在读这段文字、想回复…"), style="Muted.TLabel").pack(anchor="w", pady=(2, 0))
+        self._mt_reposition()
+        def show(pairs, err=None):
+            self._ai_busy = False
+            win = getattr(self, "_mini_trans_win", None)
+            if win is None or not win.winfo_exists(): return
+            for c in box.winfo_children(): c.destroy()
+            if err:
+                ttk.Label(box, text=f"{self.t('ai_reply_failed', '智能回复失败')}: {err}", style="Muted.TLabel", wraplength=380).pack(anchor="w", pady=(2, 0))
+            elif not pairs:
+                ttk.Label(box, text=self.t("ai_reply_none", "模型没给出候选回复, 换段文字再试。"), style="Muted.TLabel", wraplength=380).pack(anchor="w", pady=(2, 0))
+            else:
+                for i, (c, tr) in enumerate(pairs, 1):
+                    row = ttk.Frame(box); row.pack(fill="x", pady=2)
+                    texts = ttk.Frame(row); texts.pack(side="left", fill="x", expand=True)
+                    ttk.Label(texts, text=f"{i}. {c}", wraplength=270).pack(anchor="w")
+                    if tr:
+                        ttk.Label(texts, text=tr, style="Muted.TLabel", wraplength=270).pack(anchor="w", pady=(1, 0))
+                    if tr:
+                        ttk.Button(row, text=self.t("tt_copy", "复制译文"), command=lambda t=tr: self.clip_set(t)).pack(side="right", padx=2)
+                    ttk.Button(row, text=self.t("tr_copy_orig", "复制原文"), style="Accent.TButton", command=lambda t=c: self.clip_set(t)).pack(side="right", padx=2)
+                rb = ttk.Frame(box); rb.pack(fill="x", pady=(2, 4))
+                ttk.Button(rb, text=self.t("ai_another", "换一批"), command=self._mt_ai_reply).pack(side="left", padx=2)
+            self._mt_reposition()
+        def work():
+            try:
+                res = self._ai_chat_messages([{"role": "user", "content": self._reply_text_prompt(text)}], timeout=30, route="reply")
+                cands = self._parse_replies(res) or ([res] if res else [])
+                pairs = self._reply_pairs(cands, tgt)
+                self._ui_queue.put(lambda: show(pairs))
+            except Exception as e:
+                msg = str(e)
+                self._ui_queue.put(lambda: show(None, msg))
+        threading.Thread(target=work, daemon=True).start()
 
     # ---------- 复制即译 (独立于迷你翻译: 自己的热键 F11, 结果是光标旁小卡) ----------
     def _ct_auto_enabled(self):
@@ -9600,6 +9667,15 @@ try {
             self._ui_queue.put(done)
         import threading
         threading.Thread(target=work, daemon=True).start()
+    def _fit_text_lines(self, w, cap):
+        """Text 框按内容真实折行定高 (v1.7.25): displaylines 是排版后的真实行数, 中英文都准; 超过 cap 行内部滚动。"""
+        try:
+            w.update_idletasks()
+            dc = w.count("1.0", "end", "displaylines")
+            n = dc[0] if isinstance(dc, tuple) else dc
+            w.configure(height=max(1, min(cap, int(n or 1))))
+        except Exception: pass
+
     def _ct_reposition(self):
         """卡内容长高后重新贴位: 锚点 (光标旁) 不变, 按新高度钳回屏幕内"""
         win = getattr(self, "_copy_trans_win", None)
@@ -9636,12 +9712,13 @@ try {
                            values=[n for n, _ in self._TRANS_TARGETS])
         tcb.pack(side="left")
         for cb in (scb, tcb): cb.bind("<<ComboboxSelected>>", lambda e: self._ct_translate())  # 与截图翻译同款: 改选即重译
-        ot = tk.Text(outer, wrap="word", font=self._ui_font(10), width=42, relief="flat", bd=0, highlightthickness=0,
+        ot = tk.Text(outer, wrap="char", font=self._ui_font(10), width=42, relief="flat", bd=0, highlightthickness=0,
                      background=self.UI_SURFACE, foreground=self.UI_MUTED, padx=10, pady=2,
                      height=max(1, min(3, orig.count("\n") + 1 + len(orig) // 40)))
-        ot.insert("1.0", orig); self._make_readonly_text(ot); ot.pack(fill="x")  # v1.7.22: 只读可划选 (原 disabled 选不中)
+        ot.insert("1.0", orig); self._make_readonly_text(ot); ot.pack(fill="x")
+        self._fit_text_lines(ot, 6)  # v1.7.25: 原文框按真实折行定高  # v1.7.22: 只读可划选 (原 disabled 选不中)
         self._ct_orig = orig
-        self._ct_tran = tk.Text(outer, wrap="word", font=self._ui_font(11), width=42, height=1, relief="flat", bd=0, highlightthickness=0,
+        self._ct_tran = tk.Text(outer, wrap="char", font=self._ui_font(11), width=42, height=1, relief="flat", bd=0, highlightthickness=0,
                                 background=self.UI_SURFACE, foreground=self.UI_TEXT, padx=10, pady=2)
         self._ct_tran.insert("1.0", self.t("tt_translating", "翻译中…")); self._ct_tran.pack(fill="x")
         btns = tk.Frame(outer, background=self.UI_SURFACE); btns.pack(fill="x", padx=10, pady=(2, 8))
@@ -9683,8 +9760,7 @@ try {
         if win is None or not win.winfo_exists(): return
         if res is None: res = self.t("tt_failed", "翻译失败: 检查网络后重试")
         self._ct_tran.delete("1.0", "end"); self._ct_tran.insert("1.0", res)
-        try: self._ct_tran.configure(height=max(1, min(8, res.count("\n") + 1 + len(res) // 40)))
-        except Exception: pass
+        self._fit_text_lines(self._ct_tran, 10)  # v1.7.25: 按真实折行定高 (旧的长度估算对中文差一倍, 译文总被裁)
         self._ct_reposition()
     def _ct_ai_reply(self):
         """复制即译卡上的「AI 智能回复」: 复制的是文字不是截图, 走文本通道按用户自定义三风格出候选;
@@ -12706,7 +12782,20 @@ try {
                 ttk.Button(brow, text=label, style="Small.TButton",
                            command=lambda a=action: self._select_ai_run(win, state, a)).pack(
                                side="left", padx=3, pady=2)
-        body = tk.Frame(card, bg=self.UI_SURFACE); body.pack(fill="both", expand=True, padx=12, pady=8)
+        body_wrap = tk.Frame(card, bg=self.UI_SURFACE); body_wrap.pack(fill="both", expand=True, padx=12, pady=8)
+        _cv = tk.Canvas(body_wrap, bg=self.UI_SURFACE, highlightthickness=0, bd=0, height=110)
+        _sb = tk.Scrollbar(body_wrap, orient="vertical", command=_cv.yview)
+        _cv.configure(yscrollcommand=_sb.set)
+        _cv.pack(side="left", fill="both", expand=True)
+        body = tk.Frame(_cv, bg=self.UI_SURFACE)
+        _cwin = _cv.create_window((0, 0), window=body, anchor="nw")
+        body.bind("<Configure>", lambda e: _cv.configure(scrollregion=_cv.bbox("all")))
+        _cv.bind("<Configure>", lambda e: _cv.itemconfigure(_cwin, width=e.width))
+        def _sel_wheel(e):  # v1.7.25: 内容超高时滚着看 (窗口按内容定高, 见 _sel_fit)
+            try: _cv.yview_scroll(int(-e.delta / 120), "units")
+            except Exception: pass
+            return "break"
+        win._sel_canvas = _cv; win._sel_inner = body; win._sel_scroll = _sb; win._sel_wheel = _sel_wheel
         state["body"] = body
         res_lb = tk.Label(body, text=text[:120], font=self._ui_font(10), bg=self.UI_SURFACE,
                           fg=self.UI_MUTED, justify="left", wraplength=320)
@@ -12733,6 +12822,7 @@ try {
             win.after(150, chk)
         win.bind("<FocusOut>", _sel_out)
         win.focus_set()
+        self._sel_fit(win)  # v1.7.25: 初始高度也按内容 (原文预览) 定, 不再固定 250
     def _sel_ans_set(self, win, ans, txt, fg=None):
         """划词 AI 结果行填字 (v1.7.22: 结果是只读可划选 Text): 按真实折行调高, 窗口只长高不缩 (不超屏幕)。"""
         try:
@@ -12742,14 +12832,46 @@ try {
             _dc = ans.count("1.0", "end", "displaylines")
             n = _dc[0] if isinstance(_dc, tuple) else _dc
             ans.configure(height=max(1, min(14, int(n or 1))))
-            win.update_idletasks()
-            req_h = win.winfo_reqheight()
-            if req_h > win.winfo_height():
-                x, y = win.winfo_x(), win.winfo_y()
-                sh = win.winfo_screenheight()
-                if y + req_h > sh - 8: y = max(0, sh - 8 - req_h)
-                win.geometry("%dx%d+%d+%d" % (max(win.winfo_width(), win.winfo_reqwidth()), req_h, x, y))  # v1.7.23: 宽度兜底 (未映射时 winfo_width 可能为 1)
+            self._sel_fit(win)  # v1.7.25: 统一按内容定尺寸 (含滚动兜底)
         except Exception: pass
+
+    def _sel_fit(self, win):
+        """划词 AI 窗按内容定尺寸 (v1.7.25 用户要求): 高度 = 固定区 + 内容真实高度, 上限屏幕 88%;
+        内容超出上限时出滚动条滚着看, 不再裁掉下半截。"""
+        try:
+            cv = getattr(win, "_sel_canvas", None)
+            if cv is None: return
+            inner = getattr(win, "_sel_inner", None); sb = getattr(win, "_sel_scroll", None)
+            win.update_idletasks()
+            content_h = inner.winfo_reqheight() if inner is not None else 0
+            chrome = win.winfo_reqheight() - cv.winfo_reqheight()
+            sh, sw = win.winfo_screenheight(), win.winfo_screenwidth()
+            cap = max(160, int(sh * 0.88) - chrome)
+            vis = max(60, min(content_h, cap))
+            if int(cv.cget("height")) != vis: cv.configure(height=vis)
+            if sb is not None:
+                if content_h > vis + 2:
+                    if not sb.winfo_ismapped(): sb.pack(side="right", fill="y", before=cv)
+                else:
+                    sb.pack_forget()
+            win.update_idletasks()
+            w = min(max(360, win.winfo_reqwidth()), max(360, sw - 16))
+            h = win.winfo_reqheight()
+            x, y = win.winfo_x(), win.winfo_y()
+            if x + w > sw - 4: x = max(4, sw - 4 - w)
+            if y + h > sh - 8: y = max(0, sh - 8 - h)
+            win.geometry(f"{w}x{h}+{x}+{y}")
+            wh = getattr(win, "_sel_wheel", None)
+            if wh is not None: self._bind_wheel_tree(win, wh)
+        except Exception: pass
+
+    def _bind_wheel_tree(self, root, handler):
+        """给 root 及全部子控件绑滚轮 (浮动窗局部滚动用; 不用 bind_all, 免得影响主窗的滚轮)。"""
+        try: root.bind("<MouseWheel>", handler)
+        except Exception: pass
+        try: kids = root.winfo_children()
+        except Exception: return
+        for k in kids: self._bind_wheel_tree(k, handler)
 
     def _select_ai_run(self, win, state, action):
         if state["busy"]: return
@@ -12760,7 +12882,7 @@ try {
         ans = state.get("ans_lb")
         if ans is None:
             ans = tk.Text(state["body"], font=self._ui_font(10), bg=self.UI_SURFACE, fg=self.UI_TEXT,
-                          wrap="word", width=40, height=1, relief="flat", bd=0, highlightthickness=0,
+                          wrap="char", width=40, height=1, relief="flat", bd=0, highlightthickness=0,
                           selectbackground=self.UI_SEL_BG, selectforeground=self.UI_TEXT)
             ans.pack(anchor="w", fill="x", pady=(4, 0))
             self._make_readonly_text(ans)  # v1.7.22: 结果可划选复制 (原 Label 选不中)
@@ -12796,17 +12918,11 @@ try {
     def _select_ai_reply(self, win, state):
         """划词 AI「AI 智能回复」 (v1.7.19 新增): 按划选文字生成 3 条双语候选 (与复制即译卡同款),
         逐条可复制原文/译文, 点复制后关窗 (与本窗其它复制按钮一致)。"""
-        state["busy"] = True
-        try:  # 候选区更高: 窗口长高, 底部超屏就上移
-            w = win.winfo_width(); x, y = win.winfo_x(), win.winfo_y()
-            h = 480; sh = win.winfo_screenheight()
-            if y + h > sh - 10: y = max(10, sh - h - 10)
-            win.geometry(f"{w}x{h}+{x}+{y}")
-        except Exception: pass
+        state["busy"] = True  # v1.7.25: 不再预设固定 480 高 — 候选渲染后由 _sel_fit 按内容定尺寸 (超高滚动)
         ans = state.get("ans_lb")
         if ans is None:
             ans = tk.Text(state["body"], font=self._ui_font(10), bg=self.UI_SURFACE, fg=self.UI_TEXT,
-                          wrap="word", width=40, height=1, relief="flat", bd=0, highlightthickness=0,
+                          wrap="char", width=40, height=1, relief="flat", bd=0, highlightthickness=0,
                           selectbackground=self.UI_SEL_BG, selectforeground=self.UI_TEXT)
             ans.pack(anchor="w", fill="x", pady=(4, 0))
             self._make_readonly_text(ans)  # v1.7.22: 结果可划选复制 (原 Label 选不中)
@@ -12846,6 +12962,7 @@ try {
         if not pairs:
             tk.Label(box, text=self.t("ai_reply_none", "模型没给出候选回复, 换段文字再试。"), font=self._ui_font(10),
                      bg=self.UI_SURFACE, fg=self.UI_MUTED, justify="left", wraplength=320).pack(anchor="w")
+            self._sel_fit(win)
             return
         for i, (c, tr) in enumerate(pairs, 1):
             tk.Label(box, text=f"{i}. {c}", font=self._ui_font(10), bg=self.UI_SURFACE,
@@ -12859,6 +12976,7 @@ try {
             if tr:
                 ttk.Button(row, text=self.t("tt_copy", "复制译文"), style="Small.TButton",
                            command=lambda t=tr: (self.clip_set(t), win.destroy())).pack(side="left")
+        self._sel_fit(win)
 
     def _select_ai_add_copy(self, win, parent, orig, answer, is_translate=False):
         """结果出来后给复制按钮行 (用户要求与智能回复同款): 「复制原文」复制划选的原文,
@@ -12874,6 +12992,7 @@ try {
                    style="Small.TButton",
                    command=lambda: (self.clip_set(answer), win.destroy())).pack(side="left")
         parent._copy_row = row
+        self._sel_fit(win)
 
     # ---------- 取色器增强 (v1.6.2): 历史色板 + HEX/RGB/HSL 复制 + 独立屏幕取色 ----------
     _COLOR_HISTORY_MAX = 24
