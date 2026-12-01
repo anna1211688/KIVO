@@ -613,7 +613,7 @@ class AiTaskModelRoutingTests(unittest.TestCase):
         body = method_text("_ai_cfg_for")
         self.assertIn('rk + "Model"', body)
         self.assertIn('"ModelProfiles"', body)
-        self.assertIn('if allowed: c["model"] = model', body)
+        self.assertIn('if allowed or want_stt: c["model"] = model', body)  # v1.7.24: 转写分工豁免档案否决, 聊天分工照旧
 
     def test_chat_quick_switch_persists_provider_and_model(self):
         body = method_text("_build_ai_panel")
