@@ -29,11 +29,15 @@ class TestResultReplyTextChannel(unittest.TestCase):
         self.assertIn("_result_ai_reply(orig, bar, reply_box, busy_var, place, text=orig_txt)", SOURCE)
         self.assertIn("on_layout, text=text)", SOURCE)  # 换一批沿用文字通道
 
-    def test_work_prefers_text_channel(self):
+    def test_work_uses_hybrid_channel(self):
         s = _seg("_result_ai_reply", "show_translate_compare")
-        self.assertIn("if text:", s)
+        self.assertIn("if text and img is not None:", s)  # 混合通道优先: 截图+原文一起发
+        self.assertIn("self._reply_anchor_prompt(text)", s)
+        self.assertIn("elif text:", s)  # 没图才纯文字
         self.assertIn("self._reply_text_prompt(text)", s)
-        self.assertIn("self._ai_chat_image(img, self._reply_prompt(), route=\"reply\")", s)  # 无原文才看图
+        self.assertIn("self._ai_chat_image(img, self._reply_prompt(), route=\"reply\")", s)  # 没原文才纯看图
+        self.assertIn("def _reply_anchor_prompt", SOURCE)
+        self.assertIn("不要被截图里的软件界面文字带偏", SOURCE)
 
 
 class TestMiniTransCopyOrig(unittest.TestCase):
