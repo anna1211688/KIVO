@@ -389,7 +389,7 @@ class HardeningTests(unittest.TestCase):
 
 class GptAuditBatch1Tests(unittest.TestCase):
     def test_redact_secrets(self):
-        redact = _load_with_ns("_redact_secrets", {"re": re})
+        from kivo.security import _redact_secrets as redact
         self.assertEqual(redact("Authorization: Bearer abcDEF123-._~+/="), "Authorization: Bearer ***")
         self.assertIn("key=***", redact("https://x.test/v2?key=AIzaSy123456&q=hi"))
         self.assertIn("sk-***", redact("token is sk-abcdefgh12345678 ok"))
@@ -700,8 +700,7 @@ class ModelCenterFixTests(unittest.TestCase):
 
 class AiEngineHardeningTests(unittest.TestCase):
     def test_redact_ai_detail_blocks_known_leak_shapes(self):
-        fn = load_module_function("_redact_ai_detail")
-        fn.__globals__["re"] = re
+        from kivo.security import _redact_ai_detail as fn
         cases = [
             ('Bearer KEYVAL1', 'KEYVAL1'),
             ('{"api_key": "KEYVAL2"}', 'KEYVAL2'),

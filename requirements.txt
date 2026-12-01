@@ -7,6 +7,8 @@ pystray==0.19.5
 keyboard==0.13.5 ; sys_platform == "win32"
 # OCR 文字识别引擎 (v1.4.17 起内置打包进 EXE, 离线可用; 源码运行也要装)
 rapidocr-onnxruntime==1.4.4
+# numpy: main.py 直接使用 (图像数组处理), 原先靠 rapidocr 传递依赖带入, 现显式声明 (版本与全新解析一致, 并纳入依赖审计)
+numpy==2.5.5
 # 时区数据库 (世界时间用 zoneinfo; Windows 自带 Python 没有系统时区库, 打包必须带上)
 tzdata==2026.6
 # 无水印下载引擎 (IG/FB/小红书/抖音/TikTok/B站/微博/YouTube/X 等站点解析)
