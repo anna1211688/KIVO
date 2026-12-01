@@ -84,3 +84,12 @@ class TestSelectAiCloseIcon(unittest.TestCase):
         self.assertIn('text="✕"', s)
         self.assertIn('_sel_x.bind("<Button-1>", lambda e: win.destroy())', s)
         self.assertIn('_sel_x.pack(side="right")', s)
+
+
+class TestSelectAiCopyButton(unittest.TestCase):
+    def test_header_copy_button(self):
+        s = _seg("_select_ai_show", "def _select_ai_run")
+        self.assertIn("_sel_cp", s)
+        self.assertIn('self.t("cmn_copy", "复制")', s)
+        self.assertIn('state.get("answer") or state["text"]', s)
+        self.assertIn('state["answer"] = answer', SOURCE)  # 出结果时记答案供它复制
