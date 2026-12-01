@@ -28,7 +28,7 @@ class ChatCardTests(unittest.TestCase):
 
     def test_single_canvas_card(self):
         self.assertIn("card.create_polygon(_rrect_pts(w, h, 16)", self.panel)
-        self.assertIn("card.create_text(13, 9", self.panel)
+        self.assertIn("card.create_window(13, 9", self.panel)  # v1.7.22: 文字改内嵌只读 Text (仍是单 Canvas 卡)
         self.assertIn("card.create_line(10, text_h + 14", self.panel)
         self.assertIn("card.create_window(4, text_h + 18", self.panel)
 
