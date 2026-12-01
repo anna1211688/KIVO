@@ -72,3 +72,11 @@ class TestSelectAiFixes(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestSelectAiCloseIcon(unittest.TestCase):
+    def test_close_icon_top_right(self):
+        s = _seg("_select_ai_show", "def _select_ai_run")
+        self.assertIn('text="✕"', s)
+        self.assertIn('_sel_x.bind("<Button-1>", lambda e: win.destroy())', s)
+        self.assertIn('_sel_x.pack(side="right")', s)
