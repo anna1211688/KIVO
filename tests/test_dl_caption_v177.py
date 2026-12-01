@@ -47,7 +47,7 @@ class DlCaptionTests(unittest.TestCase):
         self.assertIn("show_caption(title, desc)", seg)
 
     def test_version_bumped(self):
-        self.assertIn('VERSION = "1.7.17"', SOURCE)  # 版本哨兵: 随当前版本推进 (v1.7.7 时钉 1.7.7)
+        self.assertIn('VERSION = "1.7.18"', SOURCE)  # 版本哨兵: 随当前版本推进 (v1.7.7 时钉 1.7.7)
 
     def test_ini_keys_both_languages(self):
         zh = (ROOT / "Chinese.ini").read_text(encoding="utf-8")
