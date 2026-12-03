@@ -468,8 +468,9 @@ _LUCIDE_B64 = {
     "search": "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAEFklEQVR42u1d7W3bMBB9TQcIN4g3qBYoqk4QbRB3gngDe5N4A2sDqxNEmcDqBGYL9F+L9EdphAia6ihK4h11DyAaIIV4uneflHQBFAqFQqFQKBQKxdLwjqFMnwCU7mcDoHA/r9wCgM4tAGjcvxZAC+Cr0hoGA+AOwAOAM4DnyHV217pz11a8ofR7AI8jKLxvHd1eSobDdiRLH+IZ2yUr/g7AKYHiX6+Tk2UxKJko/l9ElLkr/4Gh4l+vh1yT7FGA8v1EnSRJT9EHFM6qiohrPAGovdr+de3v9wSFU14F4EPEni2AL95+YuP9kArHOoWvIy3RuGtcyBtSKYnNC+uBit9NKNNuIBFriZY/RPFzxF3j9golQYwnFIFhp/bi95xYub1DwlHBXfkm8Dhhw0DmTYC8j9yPMI4BIadiJHcVkBuO0pusjqkrF042kc1aGaB8zi5sAkhglZRPxLDDPok5GSnh6CSt3q8gB5Wk/oBi/RvIw0aCF1AamlrwUQqlT9ilEs4QGi6bqMkas1mjNGiGq4vuIB8UL08SYh8J1m8yIMAQqqImhVBLsP4QL5jV2NYE688NfV4wSkl6FdD5/g9NhgQ0kToZFWdk9gBjBK8/czr3MRkSQClJo72AEoL6znOeMs0Bnbu3GN2MQkCfddfIF3WkbmYhwEKRNAS1Getn8kroSm2QvwfcEJJVrugLr9exG1BeTXwe4RqSMen9awgSEIK+ERqWXEHpgSYnoFswAZOX4BqCBISgNtJNJaOvzm/mIMBGuqli4hB0m7F+biONczQ3XOJxtAGj1xUt9IHMJI9hqSGo7vl9lSEBVaROZrWGc4YEsHoMS4mHu4yUv+OY91owfWVvAmPrs/5mrM1CytA9QfBNBgRswPQxrCFUQ2fk/3KuTenplNh4EEzAQUKu67DcDzQ6CQ2KfqLExAtEfGnuZPxOuJ+Wk9Al6FOpOJemNwB+QujsiH0ACQVTy6cqf8/VghrQB19wygkVgB9E2RvGHgxD6JD9dc9A5vsAeX8B+CghidmAmzog3biaA4ZN0WJfTJQDbmyL+QY2bRE/9JU9CWvwmmZ7UfxYU3rFeIIdeHMHxA/cNu4aB0wzHnl0EqYaW7lH/AjJ2qu04Jql1tvj2iP9UtnEKOc3gPeE/2cBfAbz1/JNQInKYTWu2rE5haOQZi3l2g+s6MSQUII+lWrO1b5xvJAlCZcqiQMRHeFUM1sSgOHTbGOXRdjDlKxJMPj7AGSORN2A9px3cST4ZKxdMrQjWfoe8YPAZyGB4/ddJV5G0vt1vvF6C//r/Marz9uJTi8Ld13KR3ki+gSJWEQ4yo2ElaosLQm1qistCWdVVVoSrKopLQkaghKSYDUJz4cVXv5yk0W6P9OiUCgUCoVCoVAoBOAPRTOyZWeFl1cAAAAASUVORK5CYII=",
     "clipboard": "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAACeUlEQVR42u2d/U3jQBBHf6GBCxVgKjh3QKgAl5AOcAd3JVwHhAoIFRA6gAqACuJU4PtnraC7SJs49s7Yfk9aydIqye4875dBHgkAAKbKzEEbckl3khbhet7z71WS3iRtJD2H68lyL6k2LNvQhknyZBz87+VpasEvHQW/KeVUgp87DH4zHeWpg3FhIKBwemPMLdpmIWDheHQmb5vFNnSbYKt5zhb1csgCsrCnL0KQc4c3Rd3iM29BzjqcHT693TmZpIeOFkMlEHBueQh9dkERppV6QgKaXZP5hmLZw3ZwKAKashxT8IcooLYYCVnH087QBWxTrwmrHk+kQxRQh5gku/trBBwsJ4+CNifhY+a7Z0m34VAz+6fsDAMUE7w70N5Z6Murl8csm0gH12d+3rJszmz7JsUIuIrU/zmiE16Jte13pP6HHMyhMfJwrPd291dHPDqZO1jDOmlAqeH+QWYUAhTWCi/BXxv031xAMxIq42mnNOx/q0e/dcffmYft2yJc972Q7bT/t5RVi0fLnfbfg4Ch0Wn/LwSmIAABCAAEIAAQgABAAAIAAQgABCAAEIAAQAACAAEIAAQgABCAAEAAAgABCAAEIAAQgABAAAIAAQgABCAAEIAAQAACAAEIAAQgABCAAEAAAgABCBgTcw8CviL1ixELyCP17ykEfEbqx5wc81ekvkrRiFLHJce8kd98YadyI+lFPeSjbPOOz0zSB8vBQa514otg205Bj8T6Px6VMMFbJp+voLd8B3WW2nhB4O3SWDUsCb5dIrfvI6Ga6LRTeFmAMvWbW8xbWXU15/eRzrbQPp3tz5HscN61T2e7lsN0tgAAMDz+AkWRUqYjfNSDAAAAAElFTkSuQmCC",
     "message-square-quote": "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAACwUlEQVR42u2dzXHbMBhEV04OOTIdIB3omFvkCqISXII6iEtIB1YHoSuwUkGkCuwOyA6SA5mJ88Pg3wCk92ZwomY5swsCID6KlAAAAAAA4NJYef7eSPooaSupk7TGQknSUdIoqZd0L+kp9QmMpDtJ32lO7W72LAlbSQOmerdh9i6KG4yMbjeYX75tQ8Z8hp20w9E/54RXCwF8lvSexU0y3kh6O6+SrMtQI+kRz7Lw7s8l6tXCqsfGvaTrOdUVTdeSvjquKK0cLONZT0cO9u7gIvJoEdng8yIbi3ffXERsMzos0/n6t1oIIOX+0aXh5d8VfpWFAAiAAIAACAAIgABeEiPpi9y2vIf5t6Yi/ew3EjnvhI3Cag2Do0m59bP7lzuAXuGFjb4C/eYDiKm0DRXoJ/WvxBwQs5fUVaDf/CR8aFz/LCbhMWKYKK3f/Bzw06Q+0Kga9JP5V2M9IPf5q9LnTpitCAIAAiAAIAACAAIgACAAAoALDqBrXL/5ANaW46fK9ZsP4JPl+Fi5fhJK/D/gg6QHh3PvKtVP6t9LFWRcn9t53kwl+k0HYBT25MK+Ev3mA+gDzBk9emdu/eYDCOmd24r0mw9gVN6XXeTWv5ghaAzsmbn1z2IStvXSfcSYnFv/bJah/TOjjpqeaNslMia3fjL/+J9wngCc/WM3lM04AgACIAAgAAIAAmiejgDKsrYcPxFAXpLUnHlnnD/BNeece0Gdpm8NbDRtgG3I6e8Xt+a4Arr5UuTd04E155gAjKZ3Y2J4RM05NIA1vT5NzTkkAMxPWHP2DQDzE9ecfQLA/Mia8+vIu74HVfjIdwFO+vUZq16Rn7FyuQJ8e/6t+OZYsgB8zB8xPn0AmF84AMyvPADMLxgA5ifgiPll2WN+WQzml2eH+eW51f+fsz+qojeOnyudpg97Pun3r8HtsAYAACCOH6/RyKUweju6AAAAAElFTkSuQmCC",
+    "arrow-right-left": "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAABrUlEQVR42u3cz0kDQRxH8a+pQDvYElKAFaRZtwQ70ZN42zl7MB4MiH+iZk3mF9nPg4EQCIH3ws7MLpMEAAAAAJbBkOQmybQbN7v30En+lGT7YUxJ1vScnvEL+SJ0ZPomgAgdaD8EEKHwEiRCp0m4iVDLWgQRIIIIEEEEiCAC/luEIW/307dGnpJseson/vN4TnJ9TjezljgeDpV5MSPAlOTSNPEl2ySrQz6wmvElFzwfjzkBbmnby2OvSfi3SzST8AkjjELULEOXshH77VK72Q2TTz7IJx/kkw/yycfPu3jyCxnJr2Uiv5ZG/vlegsjvNAk38usjjDvpbfd6WJoA53TPbBM0iVC/Ax0pqt3+TzTVyd8muaeqTr5LULH8ZhKulW8TRD75IJ98kE8+yCcf37DJ66EEhzMKnmdc5/U4DvlFzzMeyD7ezcQ5R06f46jqPlqSq0M+sOLsqBz8w5wT4JHnvdyahOtG67kSsgx9L35MwcOkdfyz1FnshkUQASKIABFEgAgi4C8RBspqI4x01Ua4o6o2wj1NtRFcggojNJNwP4Ys/JwuAAAAgOXyAlEmOoaAMM+vAAAAAElFTkSuQmCC",
 }  # Lucide 图标 masters 96px (AI 菜单/候选 chip/空状态等, 运行时按令牌色染色) (22px, PIL 手绘线条风: 图标+文字并排, 与常见软件一致)
-VERSION = "1.7.27"  # v1.7.19: 全功能默认简体中文 (用户定版): AI 聊天注入全局语言规则 _AI_LANG_DIRECTIVE (两条发送路径), 内置「通用助手」预设、自动标题、上下文摘要、智能回复 (截图/文字)、划词 AI 五动作、看图翻译与 F4 视觉翻译的含糊「中文」一律钉简体; 翻译类目标语言本已默认简体 (v1.7.9 迁移)。初始窗口改小 (用户要求): 默认屏幕 1/2 宽 x 2/3 高 (v1.7.16 的 80%/85% 应用户反馈改回), 内容需求更大仍防裁切。 AI 智能回复候选行「复制原文/复制译文」位置互换 (用户要求: 原文在左、译文在右, 三处候选渲染同改)。 主界面改可滚动 (body 内套 Canvas, 滚轮 bind_all 同设置面板款), 初始高度 2/3 落地。 三处实测修复: 截图翻译 AI 回复改走文字通道 (双语恢复); 迷你翻译「复制双语」改「复制原文」; 划词 AI 修 FocusOut 误杀 (按钮点不动) 并新增「智能回复」动作。 划词 AI 弹窗右上角加手动关闭 ✕。 截图翻译 AI 回复改混合通道 (截图+OCR 原文锚定提示词)。 划词 AI 加常驻「复制」按钮 (有结果复制结果, 无结果复制原文)。 v1.7.20: 语音转写模型体检 — 聊天/看图模型被误选作转写模型时发送前拦截并给人话提示, 1213 错误同步翻译。 v1.7.21: 转写模型保存同步分工模型 (RouteSttModel), 裸名点选也落盘 — 修面板改模型不生效。 v1.7.22: 全软件文本可划选复制 (聊天汽泡/结果框改只读可选 Text, 列表加 Ctrl+C)。 v1.7.23: 审查整改 — 补 _VOICE_ASR_MODELS 修设置页崩溃 (P0), 设置页故障隔离, 三个结果框恢复可编辑。 v1.7.24: 转写模型最终修复 — 分工模型不受聊天档案否决, 且须通过转写体检才采纳, 残留聊天模型自动回落面板模型。 v1.7.25: 浮动窗按内容定尺寸 — 划词 AI 改可滚动内容区 (不再固定 480 裁候选), 复制即译/迷你翻译改 CJK 断行 + 真实折行定高, 迷你翻译新增 AI 智能回复。 v1.7.26: 全量审查整改 — 修复截图翻译对照窗「AI 智能回复」按钮点击 NameError (orig_txt 作用域), 清理 _fit_window_to_content 死赋值。 v1.7.27: Showcase/HIG 落地 — 二进制设置开关全量一致化 (新增 SwitchCard 卡片底变体; 剪贴板顺序粘贴两项、下载两项、AI 自动切换、对照翻译共 6 处由旧复选框/无样式改 iOS 开关; 全选/逐项勾选等选择型复选框保留), 三处硬编码状态色收编语义令牌 (深色下对比度达标), 启动页白底改 UI_SURFACE 跟随主题。
+VERSION = "1.7.28"  # v1.7.19: 全功能默认简体中文 (用户定版): AI 聊天注入全局语言规则 _AI_LANG_DIRECTIVE (两条发送路径), 内置「通用助手」预设、自动标题、上下文摘要、智能回复 (截图/文字)、划词 AI 五动作、看图翻译与 F4 视觉翻译的含糊「中文」一律钉简体; 翻译类目标语言本已默认简体 (v1.7.9 迁移)。初始窗口改小 (用户要求): 默认屏幕 1/2 宽 x 2/3 高 (v1.7.16 的 80%/85% 应用户反馈改回), 内容需求更大仍防裁切。 AI 智能回复候选行「复制原文/复制译文」位置互换 (用户要求: 原文在左、译文在右, 三处候选渲染同改)。 主界面改可滚动 (body 内套 Canvas, 滚轮 bind_all 同设置面板款), 初始高度 2/3 落地。 三处实测修复: 截图翻译 AI 回复改走文字通道 (双语恢复); 迷你翻译「复制双语」改「复制原文」; 划词 AI 修 FocusOut 误杀 (按钮点不动) 并新增「智能回复」动作。 划词 AI 弹窗右上角加手动关闭 ✕。 截图翻译 AI 回复改混合通道 (截图+OCR 原文锚定提示词)。 划词 AI 加常驻「复制」按钮 (有结果复制结果, 无结果复制原文)。 v1.7.20: 语音转写模型体检 — 聊天/看图模型被误选作转写模型时发送前拦截并给人话提示, 1213 错误同步翻译。 v1.7.21: 转写模型保存同步分工模型 (RouteSttModel), 裸名点选也落盘 — 修面板改模型不生效。 v1.7.22: 全软件文本可划选复制 (聊天汽泡/结果框改只读可选 Text, 列表加 Ctrl+C)。 v1.7.23: 审查整改 — 补 _VOICE_ASR_MODELS 修设置页崩溃 (P0), 设置页故障隔离, 三个结果框恢复可编辑。 v1.7.24: 转写模型最终修复 — 分工模型不受聊天档案否决, 且须通过转写体检才采纳, 残留聊天模型自动回落面板模型。 v1.7.25: 浮动窗按内容定尺寸 — 划词 AI 改可滚动内容区 (不再固定 480 裁候选), 复制即译/迷你翻译改 CJK 断行 + 真实折行定高, 迷你翻译新增 AI 智能回复。 v1.7.26: 全量审查整改 — 修复截图翻译对照窗「AI 智能回复」按钮点击 NameError (orig_txt 作用域), 清理 _fit_window_to_content 死赋值。 v1.7.27: Showcase/HIG 落地 — 二进制设置开关全量一致化 (新增 SwitchCard 卡片底变体; 剪贴板顺序粘贴两项、下载两项、AI 自动切换、对照翻译共 6 处由旧复选框/无样式改 iOS 开关; 全选/逐项勾选等选择型复选框保留), 三处硬编码状态色收编语义令牌 (深色下对比度达标), 启动页白底改 UI_SURFACE 跟随主题。 v1.7.28: 图标统一整改 — 彩色 emoji 图标清零 (迷你翻译 🌐/AI 建议行 🖼✍/项目对话框 📁/附件条 📄/角色指示 🎭 全部换 Lucide 同名图标, 气泡内容里的 emoji 前缀改 [图片]/[文件] 文字标记), ⇄ 五处换新渲染的 Lucide arrow-right-left master (新增 _LUCIDE_B64 条目), 日历 ‹› 换 Lucide chevron (hover 换 accent 图), 快速粘贴 ◆ 换 •; ✕/✓/⚠/● 等单色文字符号保留 (状态语义, 非图标)。
 # v1.4.20: 瘦身版, 功能零变化 — 打包侧剔除未用组件 (cv2 视频插件/级联数据、numpy 测试集、onnxruntime 的 transformers/tools/quantization/datasets/backend), 已模拟验证删除后 OCR 中英文识别正常
 # v1.4.19: ①AI 面板侧边栏去掉「AI 功能」快捷入口组 (功能本体全保留) ②修复 v1.4.18 的 F4 截图翻译主流程 (_translate_lines 误标 @staticmethod 致后台线程静默失败) ③记录上限改硬线 (全锁定时不再突破 2000) ④截图翻译目标语言扩到 13 种 ⑤内嵌微型浏览器 (WebView2 子进程收编: 谷歌翻译主页/书签栏前 8+书签管理/浏览历史/清除数据/页面缩放/下载说明) ⑥文本翻译面板 (打字停笔 350ms 自动翻译, 无缓存每次实时译) + 工具栏按序重排为两行并配线条图标 ⑦品牌头重排 (系统设置移左上挨着 KIVO, 副标题「多功能工作台」居中, 右上留空) + 软件图标换 Jane 的樱花小女孩原图 ⑧窗口最小高度解锁 (最大化/缩放恢复正常) ⑨全界面双语化补齐 (约 330 条文案入语言文件, 英文模式复检残留中文 0 条) + 第八轮深查 (线程/网络/浏览器生命周期/热键英文保存往返全过)
 # v1.4.18: ①截图翻译修复 (OCR 碎片合并+整段翻译, 结果窗改纯文本) ②翻译结果窗内嵌 AI 智能回复 ③AI/热键/翻译设置全并入系统设置 ④AI 功能改内嵌面板+豆包式侧边栏+最近对话存档 (圆角气泡) ⑤主窗口简约重设计 (方角) ⑥货币汇率 ⑦计算器 ⑧常用语库面板化+序号 ⑨世界时间 (全球城市自选+当地天气) ⑩无水印下载 (FB/IG/小红书等, 保存位置可每次询问或固定) ⑪历史截图保存设置 (张数/不保存, 含 GIF) ⑫移除网络搜索 ⑬三轮深查整改: AI 回复防串话/时钟计时链/天气失败重试/设置窗滚轮隔离/下载实际文件名/汇率过期刷新/AI 回复增量渲染 (320ms→24ms)/单实例保护/单对话存档封顶 200 条
@@ -6151,7 +6152,7 @@ try {
             return None
 
     def _ai_chat_thumb(self, rel_path, box=200):
-        """缩略图的 PhotoImage 版 (带小缓存, 同一张图重开对话不反复解码); 拿不到返回 None, 气泡退回 🖼 占位。"""
+        """缩略图的 PhotoImage 版 (带小缓存, 同一张图重开对话不反复解码); 拿不到返回 None, 气泡退回图片占位。"""
         cache = getattr(self, "_chat_thumb_cache", None)
         if cache is None:
             cache = self._chat_thumb_cache = {}
@@ -7267,7 +7268,14 @@ try {
         var = getattr(self, "_prompt_indicator", None)
         if var is None: return
         item = getattr(self, "_active_prompt", None)
-        var.set(("🎭 " + item["title"] + "  ✕") if item else "")
+        var.set((item["title"] + "  ✕") if item else "")
+        _il = getattr(self, "_prompt_icon_lbl", None)
+        if _il is not None:
+            try:
+                _ph = self._lucide_photo("venetian-mask", 15, self.UI_MUTED) if item else None
+                _il.configure(image=_ph if _ph is not None else "")
+                _il.image = _ph
+            except Exception: pass
     def open_prompt_library(self):
         win = tk.Toplevel(self); win.title(self.t("pl_title", "角色 / 提示词库"))
         win.geometry("520x460"); win.transient(self)
@@ -7559,7 +7567,11 @@ try {
             tk.Label(dlg, text=self.t("proj_none", "暂无项目"), background=self.UI_BG, foreground=self.UI_MUTED).pack(padx=14, pady=12)
         for p in projects:
             mark = " ✓" if entry.get("project_id") == p.get("id") else ""
-            ttk.Button(dlg, text=f"📁 {p.get('name', '')}{mark}", command=lambda pid=p["id"]: move(pid)).pack(fill="x", padx=14, pady=2)
+            _mv_btn = ttk.Button(dlg, text=f" {p.get('name', '')}{mark}", command=lambda pid=p["id"]: move(pid))
+            _fld = self._lucide_photo("folder", 15, self.UI_TEXT_2)
+            if _fld is not None: _mv_btn.configure(image=_fld, compound="left"); _mv_btn.image = _fld
+            else: _mv_btn.configure(text=f"{p.get('name', '')}{mark}")
+            _mv_btn.pack(fill="x", padx=14, pady=2)
         ttk.Button(dlg, text=self.t("cmn_cancel", "取消"), command=dlg.destroy).pack(fill="x", padx=14, pady=(8, 12))
         dlg.bind("<Escape>", lambda e: dlg.destroy())
         self._dlg_place(dlg)
@@ -7928,7 +7940,10 @@ try {
         from_var = tk.StringVar(value=f"USD {self._fx_name('USD', '美元')}")
         to_var = tk.StringVar(value=f"CNY {self._fx_name('CNY', '人民币')}")
         ttk.Combobox(row, textvariable=from_var, values=names, width=13, state="readonly").pack(side="left", padx=(8, 0))
-        swap_btn = ttk.Button(row, text="⇄", width=3)
+        swap_btn = ttk.Button(row, width=3)
+        _fx_swap = self._lucide_photo("arrow-right-left", 16, self.UI_TEXT_2)
+        if _fx_swap is not None: swap_btn.configure(image=_fx_swap); swap_btn.image = _fx_swap
+        else: swap_btn.configure(text="⇄")
         swap_btn.pack(side="left", padx=6)
         def swap():
             a, b = from_var.get(), to_var.get()
@@ -8798,11 +8813,19 @@ try {
             self._cal_ym = (y, m); self._cal_render()
         def _cal_home():
             self._cal_ym = None; self._cal_render()
-        for txt, cmd in (("›", lambda: _cal_shift(1)), ("‹", lambda: _cal_shift(-1))):
-            lb = tk.Label(chead, text=txt, font=self._ui_font(13, True), background=self.UI_SURFACE, foreground=self.UI_MUTED, cursor="hand2")
-            lb.pack(side="right", padx=4); lb.bind("<Button-1>", lambda e, f=cmd: f())
-            lb.bind("<Enter>", lambda e, w=lb: w.configure(foreground=self.UI_ACCENT))
-            lb.bind("<Leave>", lambda e, w=lb: w.configure(foreground=self.UI_MUTED))
+        for _icn, cmd in (("chevron-right", lambda: _cal_shift(1)), ("chevron-left", lambda: _cal_shift(-1))):
+            _ph = self._lucide_photo(_icn, 16, self.UI_MUTED); _ph_a = self._lucide_photo(_icn, 16, self.UI_ACCENT)
+            if _ph is not None:
+                lb = tk.Label(chead, image=_ph, background=self.UI_SURFACE, cursor="hand2")
+                lb.image = _ph; lb._ph_hot = _ph_a
+                lb.pack(side="right", padx=4); lb.bind("<Button-1>", lambda e, f=cmd: f())
+                lb.bind("<Enter>", lambda e, w=lb: w.configure(image=w._ph_hot) if w._ph_hot is not None else None)
+                lb.bind("<Leave>", lambda e, w=lb: w.configure(image=w.image))
+            else:
+                lb = tk.Label(chead, text=("›" if _icn == "chevron-right" else "‹"), font=self._ui_font(13, True), background=self.UI_SURFACE, foreground=self.UI_MUTED, cursor="hand2")
+                lb.pack(side="right", padx=4); lb.bind("<Button-1>", lambda e, f=cmd: f())
+                lb.bind("<Enter>", lambda e, w=lb: w.configure(foreground=self.UI_ACCENT))
+                lb.bind("<Leave>", lambda e, w=lb: w.configure(foreground=self.UI_MUTED))
         hb = tk.Label(chead, text=self.t("clk_today_btn", "回到今天"), font=self._ui_font(9), background=self.UI_SURFACE, foreground=self.UI_MUTED, cursor="hand2")
         hb.pack(side="right", padx=4); hb.bind("<Button-1>", lambda e: _cal_home())
         hb.bind("<Enter>", lambda e: hb.configure(foreground=self.UI_ACCENT))
@@ -9249,7 +9272,11 @@ try {
         src_combo = ttk.Combobox(ctrl, textvariable=self._tt_source_var, values=[self.t("tr_auto", "自动检测")] + [n for n, _ in self._TRANS_TARGETS], width=11, state="readonly")
         src_combo.pack(side="left", padx=4)
         src_combo.bind("<<ComboboxSelected>>", lambda e: self._tt_go())
-        tk.Label(ctrl, text="⇄", font=self._ui_font(11), background=self.UI_BG, foreground=self.UI_MUTED).pack(side="left", padx=6)
+        _tt_swap = self._lucide_photo("arrow-right-left", 16, self.UI_MUTED)
+        if _tt_swap is not None:
+            _tt_sl = tk.Label(ctrl, image=_tt_swap, background=self.UI_BG); _tt_sl.image = _tt_swap; _tt_sl.pack(side="left", padx=6)
+        else:
+            tk.Label(ctrl, text="⇄", font=self._ui_font(11), background=self.UI_BG, foreground=self.UI_MUTED).pack(side="left", padx=6)
         tk.Label(ctrl, text=self.t("tt_tgt_label", "目标语言"), font=self._ui_font(10), background=self.UI_BG, foreground=self.UI_TEXT).pack(side="left")
         self._tt_target_var = tk.StringVar(value=self._tgt_name(self.trans_target()))
         combo = ttk.Combobox(ctrl, textvariable=self._tt_target_var, values=[n for n, _ in self._TRANS_TARGETS], width=11, state="readonly")
@@ -9448,7 +9475,12 @@ try {
         win.configure(background=self.UI_BORDER)
         outer = tk.Frame(win, background=self.UI_SURFACE); outer.pack(fill="both", expand=True, padx=1, pady=1)
         head = tk.Frame(outer, background=self.UI_HEAD_BG); head.pack(fill="x")
-        tk.Label(head, text="🌐 " + self.t("mini_trans_title", "迷你翻译"), font=self._ui_font(10, True), background=self.UI_HEAD_BG, foreground=self.UI_TEXT).pack(side="left", padx=10, pady=6)
+        _mt_globe = self._lucide_photo("globe", 15, self.UI_TEXT)
+        if _mt_globe is not None:
+            _mt_il = tk.Label(head, image=_mt_globe, background=self.UI_HEAD_BG); _mt_il.image = _mt_globe; _mt_il.pack(side="left", padx=(10, 0), pady=6)
+            tk.Label(head, text=self.t("mini_trans_title", "迷你翻译"), font=self._ui_font(10, True), background=self.UI_HEAD_BG, foreground=self.UI_TEXT).pack(side="left", padx=(4, 10), pady=6)
+        else:
+            tk.Label(head, text=self.t("mini_trans_title", "迷你翻译"), font=self._ui_font(10, True), background=self.UI_HEAD_BG, foreground=self.UI_TEXT).pack(side="left", padx=10, pady=6)
         xl = tk.Label(head, text="✕", font=self._ui_font(10), background=self.UI_HEAD_BG, foreground=self.UI_MUTED, cursor="hand2")
         xl.pack(side="right", padx=8); xl.bind("<Button-1>", lambda e: win.withdraw())
         drag = {}
@@ -11046,7 +11078,7 @@ try {
                 if shown:
                     bubble(row, text, self.UI_ACCENT, "#FFFFFF").pack(anchor="e")
                 else:
-                    display_text = ("🖼 " + text) if msg_ref and msg_ref.get("image_path") else text
+                    display_text = ("[图片] " + text) if msg_ref and msg_ref.get("image_path") else text
                     bubble(row, display_text, self.UI_ACCENT, "#FFFFFF").pack(anchor="e")
             else:
                 # 豆包式 (Jane 2026-11-27 改主意, 照豆包截图): 图标行在卡片内部、文字下方一条细线隔开;
@@ -11155,14 +11187,16 @@ try {
                                 foreground=TXT_MUTED, font=self._ui_font(10))
                 hint.pack(pady=16); rows.append(hint)
                 sug = tk.Frame(inner, background=CHAT_BG); sug.pack(); rows.append(sug)  # GPT 式建议行: 空对话时给两个最常用的起手动作
-                def sug_row(text, cmd):
-                    lb = tk.Label(sug, text=text, font=self._ui_font(10), background=self.UI_SOFT, foreground=self.UI_TEXT_2, cursor="hand2", padx=12, pady=7)
+                def sug_row(icon, text, cmd):
+                    _ic = self._lucide_photo(icon, 16, self.UI_TEXT_2) if icon else None
+                    lb = tk.Label(sug, text=text, image=_ic, compound="left" if _ic is not None else "none", font=self._ui_font(10), background=self.UI_SOFT, foreground=self.UI_TEXT_2, cursor="hand2", padx=12, pady=7)
+                    if _ic is not None: lb.image = _ic
                     lb.pack(anchor="w", pady=4)
                     lb.bind("<Button-1>", lambda e: cmd())
                     lb.bind("<Enter>", lambda e: lb.configure(background=self.UI_HOVER))
                     lb.bind("<Leave>", lambda e: lb.configure(background=self.UI_SOFT))
-                sug_row("🖼  " + self.t("ai_sug_image", "看图提问 — 截图或选一张图问 AI"), lambda: pick_image_dialog())
-                sug_row("✍  " + self.t("ai_sug_write", "撰写或编辑 — 让 AI 帮你写、帮你改"), lambda: (inp.insert("1.0", self.t("ai_write_prefix", "帮我写: ")), inp.focus_set()))
+                sug_row("image", self.t("ai_sug_image", "看图提问 — 截图或选一张图问 AI"), lambda: pick_image_dialog())
+                sug_row("pencil", self.t("ai_sug_write", "撰写或编辑 — 让 AI 帮你写、帮你改"), lambda: (inp.insert("1.0", self.t("ai_write_prefix", "帮我写: ")), inp.focus_set()))
         def show_typing():
             row = tk.Frame(inner, background=CHAT_BG); row.pack(fill="x", pady=(10, 0), padx=14)
             bubble(row, self.t("ai_thinking", "AI 正在思考…"), BUB_AI, TXT_MUTED).pack(anchor="w")
@@ -11424,7 +11458,9 @@ try {
                                          if n == 1 else self.t("ai_att_images_n", "已附加 {n} 张图片, 发送时一起发给 AI").format(n=n)))
             else:
                 attach_thumb.config(image=""); attach["photo"] = None
-                attach_name.config(text=f"📄 {attach['name']}")
+                _fp = self._lucide_photo("file-text", 20, TXT_MUTED)
+                if _fp is not None: attach_thumb.config(image=_fp); attach["photo"] = _fp
+                attach_name.config(text=attach["name"])
             if not attach_bar.winfo_ismapped():
                 attach_bar.pack(fill="x", pady=(8, 0), before=brow)
         def clear_attach():
@@ -11522,9 +11558,12 @@ try {
         # ---- 当前角色指示条 (点击即清除角色), 位于输入框上方 ----
         self._prompt_indicator = tk.StringVar()
         ind_row = tk.Frame(chatcol, background=CHAT_BG); ind_row.pack(fill="x", padx=18)
+        self._prompt_icon_lbl = tk.Label(ind_row, background=CHAT_BG, cursor="hand2")
+        self._prompt_icon_lbl.pack(side="left")
+        self._prompt_icon_lbl.bind("<Button-1>", lambda e: self.set_active_prompt(None))
         ind_lbl = tk.Label(ind_row, textvariable=self._prompt_indicator, background=CHAT_BG,
                            foreground=self.UI_MUTED, font=self._ui_font(10), cursor="hand2")
-        ind_lbl.pack(side="left")
+        ind_lbl.pack(side="left", padx=(3, 0))
         ind_lbl.bind("<Button-1>", lambda e: self.set_active_prompt(None))
         self._project_indicator = tk.StringVar()
         proj_ind_lbl = tk.Label(ind_row, textvariable=self._project_indicator, background=CHAT_BG,
@@ -11604,7 +11643,7 @@ try {
                 disp = text if text else self.t("ai_img_look", "看看这张图")  # 🖼 前缀由气泡在缩略图画不出时兜底加, 画得出就不重复
                 hist_text = text or "请描述这张图的内容。"
             elif attach["kind"] == "file":
-                disp = (f"📄 {attach['name']}\n" + text) if text else f"📄 {attach['name']}"
+                disp = (f"[文件] {attach['name']}\n" + text) if text else f"[文件] {attach['name']}"
                 hist_text = f"【附件文件 {attach['name']} 内容】\n{attach['text']}\n【附件结束】\n" + (text or "请看看这个文件, 总结要点。")
             else:
                 disp = text; hist_text = text
@@ -12108,7 +12147,11 @@ try {
         src_var = tk.StringVar(value=auto_name if source is None else self._tgt_name(source))
         src_combo = ttk.Combobox(head, textvariable=src_var, values=[auto_name] + [n for n, _ in self._TRANS_TARGETS], width=11, state="readonly")
         src_combo.pack(side="left", padx=(4, 0))
-        ttk.Label(head, text=" ⇄ ").pack(side="left")
+        _cmp_swap = self._lucide_photo("arrow-right-left", 14, self.UI_MUTED)
+        if _cmp_swap is not None:
+            _cmp_sl = ttk.Label(head, image=_cmp_swap); _cmp_sl.image = _cmp_swap; _cmp_sl.pack(side="left", padx=2)
+        else:
+            ttk.Label(head, text=" ⇄ ").pack(side="left")
         tgt_var = tk.StringVar(value=self._tgt_name(target))
         tgt_combo = ttk.Combobox(head, textvariable=tgt_var, values=[n for n, _ in self._TRANS_TARGETS], width=11, state="readonly")
         tgt_combo.pack(side="left")
@@ -12307,7 +12350,11 @@ try {
         src_var = tk.StringVar(value=auto_name)
         src_combo = ttk.Combobox(strip, textvariable=src_var, values=[auto_name] + [n for n, _ in self._TRANS_TARGETS], width=10, state="readonly")
         src_combo.pack(side="left")
-        lab2 = tk.Label(strip, text=" ⇄ ", font=self._ui_font(9), bg=self.UI_BG, fg=self.UI_MUTED); lab2.pack(side="left")
+        _f4_swap = self._lucide_photo("arrow-right-left", 13, self.UI_MUTED)
+        if _f4_swap is not None:
+            lab2 = tk.Label(strip, image=_f4_swap, bg=self.UI_BG); lab2.image = _f4_swap; lab2.pack(side="left", padx=2)
+        else:
+            lab2 = tk.Label(strip, text=" ⇄ ", font=self._ui_font(9), bg=self.UI_BG, fg=self.UI_MUTED); lab2.pack(side="left")
         tgt_var = tk.StringVar(value=self._tgt_name(target))
         tgt_combo = ttk.Combobox(strip, textvariable=tgt_var, values=[n for n, _ in self._TRANS_TARGETS], width=10, state="readonly")
         tgt_combo.pack(side="left")
@@ -12672,7 +12719,7 @@ try {
             for p in self.phrases:
                 t = str(p.get("text", ""))
                 if not q or q in t.lower():
-                    out.append(("◆ " + t.replace("\n", " ")[:78], t))
+                    out.append(("• " + t.replace("\n", " ")[:78], t))
                 if len(out) >= self._QUICK_MAX_RESULTS: break
         return out
     def _quick_refresh(self):
@@ -13114,7 +13161,12 @@ try {
         win.overrideredirect(True); win.attributes("-topmost", True)
         try: win.attributes("-alpha", 0.82)
         except Exception: pass
-        state = {"vertical": False, "length": 600}
+        state = {"vertical": False, "length": 600,
+                 "x_ph": None, "swap_ph": None}
+        try:
+            state["x_ph"] = self._lucide_photo("x", 13, "#B00020")
+            state["swap_ph"] = self._lucide_photo("arrow-right-left", 12, "#5B4A00")
+        except Exception: pass
         cv = tk.Canvas(win, bg="#FFF3C4", highlightthickness=1, highlightbackground="#C9A227")
         cv.pack()
         def draw():
@@ -13135,11 +13187,15 @@ try {
                     if major: cv.create_text(i + 2, thick - 2, text=str(i), anchor="e",
                                              font=("Consolas", 8), fill="#5B4A00")
             if vertical:
-                cv.create_text(thick // 2, 12, text="×", fill="#B00020", font=("Segoe UI", 12, "bold"))
-                cv.create_text(thick // 2, 28, text="⇄", fill="#5B4A00", font=("Segoe UI", 10))
+                if state["x_ph"] is not None: cv.create_image(thick // 2, 12, image=state["x_ph"])
+                else: cv.create_text(thick // 2, 12, text="×", fill="#B00020", font=("Segoe UI", 12, "bold"))
+                if state["swap_ph"] is not None: cv.create_image(thick // 2, 28, image=state["swap_ph"])
+                else: cv.create_text(thick // 2, 28, text="⇄", fill="#5B4A00", font=("Segoe UI", 10))
             else:
-                cv.create_text(10, thick // 2, text="×", fill="#B00020", font=("Segoe UI", 12, "bold"))
-                cv.create_text(26, thick // 2, text="⇄", fill="#5B4A00", font=("Segoe UI", 10))
+                if state["x_ph"] is not None: cv.create_image(10, thick // 2, image=state["x_ph"])
+                else: cv.create_text(10, thick // 2, text="×", fill="#B00020", font=("Segoe UI", 12, "bold"))
+                if state["swap_ph"] is not None: cv.create_image(26, thick // 2, image=state["swap_ph"])
+                else: cv.create_text(26, thick // 2, text="⇄", fill="#5B4A00", font=("Segoe UI", 10))
         def start_drag(e): state["dx"], state["dy"] = e.x, e.y
         def drag(e):
             win.geometry(f"+{win.winfo_x() + e.x - state['dx']}+{win.winfo_y() + e.y - state['dy']}")
