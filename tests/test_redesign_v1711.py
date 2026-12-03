@@ -134,7 +134,7 @@ class IconPipelineTests(unittest.TestCase):
                    "_draw_speak", "_draw_regen", "_draw_up", "_draw_down"):
             self.assertIn(f"def {fn}(d", SOURCE)
         self.assertIn('"ask": _chip_icon(_draw_quote)', SOURCE)
-        self.assertIn('self._stamp_icon(d, "quote", color)', SOURCE)
+        self.assertIn('self._stamp_icon(d, "quote", color or self.UI_MUTED)', SOURCE)  # v1.7.29: 默认色收编 UI_MUTED
         self.assertIn('self._stamp_icon(d, "trash", self.UI_DANGER)', SOURCE)
 
 

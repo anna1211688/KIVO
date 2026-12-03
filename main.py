@@ -469,8 +469,11 @@ _LUCIDE_B64 = {
     "clipboard": "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAACeUlEQVR42u2d/U3jQBBHf6GBCxVgKjh3QKgAl5AOcAd3JVwHhAoIFRA6gAqACuJU4PtnraC7SJs49s7Yfk9aydIqye4875dBHgkAAKbKzEEbckl3khbhet7z71WS3iRtJD2H68lyL6k2LNvQhknyZBz87+VpasEvHQW/KeVUgp87DH4zHeWpg3FhIKBwemPMLdpmIWDheHQmb5vFNnSbYKt5zhb1csgCsrCnL0KQc4c3Rd3iM29BzjqcHT693TmZpIeOFkMlEHBueQh9dkERppV6QgKaXZP5hmLZw3ZwKAKashxT8IcooLYYCVnH087QBWxTrwmrHk+kQxRQh5gku/trBBwsJ4+CNifhY+a7Z0m34VAz+6fsDAMUE7w70N5Z6Murl8csm0gH12d+3rJszmz7JsUIuIrU/zmiE16Jte13pP6HHMyhMfJwrPd291dHPDqZO1jDOmlAqeH+QWYUAhTWCi/BXxv031xAMxIq42mnNOx/q0e/dcffmYft2yJc972Q7bT/t5RVi0fLnfbfg4Ch0Wn/LwSmIAABCAAEIAAQgABAAAIAAQgABCAAEIAAQAACAAEIAAQgABCAAEAAAgABCAAEIAAQgABAAAIAAQgABCAAEIAAQAACAAEIAAQgABCAAEAAAgABCBgTcw8CviL1ixELyCP17ykEfEbqx5wc81ekvkrRiFLHJce8kd98YadyI+lFPeSjbPOOz0zSB8vBQa514otg205Bj8T6Px6VMMFbJp+voLd8B3WW2nhB4O3SWDUsCb5dIrfvI6Ga6LRTeFmAMvWbW8xbWXU15/eRzrbQPp3tz5HscN61T2e7lsN0tgAAMDz+AkWRUqYjfNSDAAAAAElFTkSuQmCC",
     "message-square-quote": "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAACwUlEQVR42u2dzXHbMBhEV04OOTIdIB3omFvkCqISXII6iEtIB1YHoSuwUkGkCuwOyA6SA5mJ88Pg3wCk92ZwomY5swsCID6KlAAAAAAA4NJYef7eSPooaSupk7TGQknSUdIoqZd0L+kp9QmMpDtJ32lO7W72LAlbSQOmerdh9i6KG4yMbjeYX75tQ8Z8hp20w9E/54RXCwF8lvSexU0y3kh6O6+SrMtQI+kRz7Lw7s8l6tXCqsfGvaTrOdUVTdeSvjquKK0cLONZT0cO9u7gIvJoEdng8yIbi3ffXERsMzos0/n6t1oIIOX+0aXh5d8VfpWFAAiAAIAACAAIgABeEiPpi9y2vIf5t6Yi/ew3EjnvhI3Cag2Do0m59bP7lzuAXuGFjb4C/eYDiKm0DRXoJ/WvxBwQs5fUVaDf/CR8aFz/LCbhMWKYKK3f/Bzw06Q+0Kga9JP5V2M9IPf5q9LnTpitCAIAAiAAIAACAAIgACAAAoALDqBrXL/5ANaW46fK9ZsP4JPl+Fi5fhJK/D/gg6QHh3PvKtVP6t9LFWRcn9t53kwl+k0HYBT25MK+Ev3mA+gDzBk9emdu/eYDCOmd24r0mw9gVN6XXeTWv5ghaAzsmbn1z2IStvXSfcSYnFv/bJah/TOjjpqeaNslMia3fjL/+J9wngCc/WM3lM04AgACIAAgAAIAAmiejgDKsrYcPxFAXpLUnHlnnD/BNeece0Gdpm8NbDRtgG3I6e8Xt+a4Arr5UuTd04E155gAjKZ3Y2J4RM05NIA1vT5NzTkkAMxPWHP2DQDzE9ecfQLA/Mia8+vIu74HVfjIdwFO+vUZq16Rn7FyuQJ8e/6t+OZYsgB8zB8xPn0AmF84AMyvPADMLxgA5ifgiPll2WN+WQzml2eH+eW51f+fsz+qojeOnyudpg97Pun3r8HtsAYAACCOH6/RyKUweju6AAAAAElFTkSuQmCC",
     "arrow-right-left": "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAABrUlEQVR42u3cz0kDQRxH8a+pQDvYElKAFaRZtwQ70ZN42zl7MB4MiH+iZk3mF9nPg4EQCIH3ws7MLpMEAAAAAJbBkOQmybQbN7v30En+lGT7YUxJ1vScnvEL+SJ0ZPomgAgdaD8EEKHwEiRCp0m4iVDLWgQRIIIIEEEEiCAC/luEIW/307dGnpJseson/vN4TnJ9TjezljgeDpV5MSPAlOTSNPEl2ySrQz6wmvElFzwfjzkBbmnby2OvSfi3SzST8AkjjELULEOXshH77VK72Q2TTz7IJx/kkw/yycfPu3jyCxnJr2Uiv5ZG/vlegsjvNAk38usjjDvpbfd6WJoA53TPbBM0iVC/Ax0pqt3+TzTVyd8muaeqTr5LULH8ZhKulW8TRD75IJ98kE8+yCcf37DJ66EEhzMKnmdc5/U4DvlFzzMeyD7ezcQ5R06f46jqPlqSq0M+sOLsqBz8w5wT4JHnvdyahOtG67kSsgx9L35MwcOkdfyz1FnshkUQASKIABFEgAgi4C8RBspqI4x01Ua4o6o2wj1NtRFcggojNJNwP4Ys/JwuAAAAgOXyAlEmOoaAMM+vAAAAAElFTkSuQmCC",
+    "arrow-up": "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAABkUlEQVR42u3avW3CUBSG4ZNM4hEYIBNkWo+QUVLR2mkpII1pogT5556bi/28kiWEXdjfI4GEiJAkSZIkSZIkSWqzt4g4R8R1Os7Te6rQ+zT67cdxnc4psVNEXH4Z/35cpmuUNP7wYPz7MUD4v/EhNDA+hAbGh9DA+BAaGB9CA+NDaGB8CA2MD6GB8SFsHH8sdA2EleOfZlx3gpA3fsy4NiDkjT8XAELS+EsAICSMvxQAQuHx1wBAKDj+WoBDI5QcfwvAIRFKj78V4FAIGeOXADgEQtb4pQB2jZA5fkmAXSJkj18aYFcINcbPANgFQq3xswCeGqGrOH4mwBqErgWAvuL42QBLEfoWAIaK49cAWIIwtAAwVhy/FsBchM/WP4JKj18TYA5CEx9B3R83mTF+bYBHCGMrX8J3hH66qXF6nXVztQFSn+/lCX/ku+3pmV5DAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAEfG18hyAQn2sPKdCdfEE/9U8AkIfdf6LKkmSJEmSJEmStKlvlC5zuTgB2XIAAAAASUVORK5CYII=",
+    "arrow-down": "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAABoElEQVR42u3aPW7CQBSF0ZeshCV4Aawgm4UlpUpragqcxmkifgzMmxnM+aSRIoIU+R6BUkyEJEmSJEmSJElSn20iYhcR43x282uqNP4YEdO/M0Ko0/7M+H9nb578xisA46s9zMcLAkxreqZPHygAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAUL8Am1j3Xc2un28Tl+9qDgl/b7pxSjdE53dR93H9quDwwgCXxu/qLup4Y5DSCLUAhoXP1rzDglFKItQAWDL+FBHfvX8FZSBkAywdv5uvoM3CT0EphEyAe8Y/9PSf0FARIQvg3vGH6KxaCBkALz9+TYTSAKsZvxZCSYDVjV8DoRTAasfPRigBsPrxMxGeBXib8bMQngF4u/EzEB4FeNvxSyM8AvD245dEuBfA+IUR7gEwfgLCUgDjJyEsATB+IsKt9xk/GaHEe4z/BEKJY/yGCMZviGD8hgjGb4hg/IYIxm+IYPyGCMZviGD8hgjGT0Y4Xhn/aPz8viLidGb80/w7VWgbET/z6Kf5561ZJEmSJEmSJElSj/0CqJF3ibzomWUAAAAASUVORK5CYII=",
+    "plus": "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAABHUlEQVR42u3cwW3CMBiG4Y9O0G7g/S94BDZyOkF6CapUoVaiTjD4eSRfyAHZrxI4/JAAAAAAAACMqSQ5J2nbOm+vcdDhtyTrj9VEOEa9cfjXVR3P/tovAdqzbeb0hAHWV9rTmxtKAAEQQAAEEAABBEAAARBAAAQQAAEEQAABEEAABBCAcQOUfM9qrjuvv+z9/sPNopaDDn60Ncwsap3w8LvNovYY42tJ3id9hC9JPh79GXDKvP699x4BLhMHGGLvZbsVZ3v+L6N9E6qThFi2vZYhnmEP4PcBCCAAAgiAAAIggAAIIAACCIAAAiCAAAggAAIIgAAC8HoBPu+8JkAnlzuv0UnJ7RHIJf68+9AIdTv0JR1nNQEAAAAAAHr7AqmKVT3Q94G+AAAAAElFTkSuQmCC",
 }  # Lucide 图标 masters 96px (AI 菜单/候选 chip/空状态等, 运行时按令牌色染色) (22px, PIL 手绘线条风: 图标+文字并排, 与常见软件一致)
-VERSION = "1.7.28"  # v1.7.19: 全功能默认简体中文 (用户定版): AI 聊天注入全局语言规则 _AI_LANG_DIRECTIVE (两条发送路径), 内置「通用助手」预设、自动标题、上下文摘要、智能回复 (截图/文字)、划词 AI 五动作、看图翻译与 F4 视觉翻译的含糊「中文」一律钉简体; 翻译类目标语言本已默认简体 (v1.7.9 迁移)。初始窗口改小 (用户要求): 默认屏幕 1/2 宽 x 2/3 高 (v1.7.16 的 80%/85% 应用户反馈改回), 内容需求更大仍防裁切。 AI 智能回复候选行「复制原文/复制译文」位置互换 (用户要求: 原文在左、译文在右, 三处候选渲染同改)。 主界面改可滚动 (body 内套 Canvas, 滚轮 bind_all 同设置面板款), 初始高度 2/3 落地。 三处实测修复: 截图翻译 AI 回复改走文字通道 (双语恢复); 迷你翻译「复制双语」改「复制原文」; 划词 AI 修 FocusOut 误杀 (按钮点不动) 并新增「智能回复」动作。 划词 AI 弹窗右上角加手动关闭 ✕。 截图翻译 AI 回复改混合通道 (截图+OCR 原文锚定提示词)。 划词 AI 加常驻「复制」按钮 (有结果复制结果, 无结果复制原文)。 v1.7.20: 语音转写模型体检 — 聊天/看图模型被误选作转写模型时发送前拦截并给人话提示, 1213 错误同步翻译。 v1.7.21: 转写模型保存同步分工模型 (RouteSttModel), 裸名点选也落盘 — 修面板改模型不生效。 v1.7.22: 全软件文本可划选复制 (聊天汽泡/结果框改只读可选 Text, 列表加 Ctrl+C)。 v1.7.23: 审查整改 — 补 _VOICE_ASR_MODELS 修设置页崩溃 (P0), 设置页故障隔离, 三个结果框恢复可编辑。 v1.7.24: 转写模型最终修复 — 分工模型不受聊天档案否决, 且须通过转写体检才采纳, 残留聊天模型自动回落面板模型。 v1.7.25: 浮动窗按内容定尺寸 — 划词 AI 改可滚动内容区 (不再固定 480 裁候选), 复制即译/迷你翻译改 CJK 断行 + 真实折行定高, 迷你翻译新增 AI 智能回复。 v1.7.26: 全量审查整改 — 修复截图翻译对照窗「AI 智能回复」按钮点击 NameError (orig_txt 作用域), 清理 _fit_window_to_content 死赋值。 v1.7.27: Showcase/HIG 落地 — 二进制设置开关全量一致化 (新增 SwitchCard 卡片底变体; 剪贴板顺序粘贴两项、下载两项、AI 自动切换、对照翻译共 6 处由旧复选框/无样式改 iOS 开关; 全选/逐项勾选等选择型复选框保留), 三处硬编码状态色收编语义令牌 (深色下对比度达标), 启动页白底改 UI_SURFACE 跟随主题。 v1.7.28: 图标统一整改 — 彩色 emoji 图标清零 (迷你翻译 🌐/AI 建议行 🖼✍/项目对话框 📁/附件条 📄/角色指示 🎭 全部换 Lucide 同名图标, 气泡内容里的 emoji 前缀改 [图片]/[文件] 文字标记), ⇄ 五处换新渲染的 Lucide arrow-right-left master (新增 _LUCIDE_B64 条目), 日历 ‹› 换 Lucide chevron (hover 换 accent 图), 快速粘贴 ◆ 换 •; ✕/✓/⚠/● 等单色文字符号保留 (状态语义, 非图标)。
+VERSION = "1.7.29"  # v1.7.19: 全功能默认简体中文 (用户定版): AI 聊天注入全局语言规则 _AI_LANG_DIRECTIVE (两条发送路径), 内置「通用助手」预设、自动标题、上下文摘要、智能回复 (截图/文字)、划词 AI 五动作、看图翻译与 F4 视觉翻译的含糊「中文」一律钉简体; 翻译类目标语言本已默认简体 (v1.7.9 迁移)。初始窗口改小 (用户要求): 默认屏幕 1/2 宽 x 2/3 高 (v1.7.16 的 80%/85% 应用户反馈改回), 内容需求更大仍防裁切。 AI 智能回复候选行「复制原文/复制译文」位置互换 (用户要求: 原文在左、译文在右, 三处候选渲染同改)。 主界面改可滚动 (body 内套 Canvas, 滚轮 bind_all 同设置面板款), 初始高度 2/3 落地。 三处实测修复: 截图翻译 AI 回复改走文字通道 (双语恢复); 迷你翻译「复制双语」改「复制原文」; 划词 AI 修 FocusOut 误杀 (按钮点不动) 并新增「智能回复」动作。 划词 AI 弹窗右上角加手动关闭 ✕。 截图翻译 AI 回复改混合通道 (截图+OCR 原文锚定提示词)。 划词 AI 加常驻「复制」按钮 (有结果复制结果, 无结果复制原文)。 v1.7.20: 语音转写模型体检 — 聊天/看图模型被误选作转写模型时发送前拦截并给人话提示, 1213 错误同步翻译。 v1.7.21: 转写模型保存同步分工模型 (RouteSttModel), 裸名点选也落盘 — 修面板改模型不生效。 v1.7.22: 全软件文本可划选复制 (聊天汽泡/结果框改只读可选 Text, 列表加 Ctrl+C)。 v1.7.23: 审查整改 — 补 _VOICE_ASR_MODELS 修设置页崩溃 (P0), 设置页故障隔离, 三个结果框恢复可编辑。 v1.7.24: 转写模型最终修复 — 分工模型不受聊天档案否决, 且须通过转写体检才采纳, 残留聊天模型自动回落面板模型。 v1.7.25: 浮动窗按内容定尺寸 — 划词 AI 改可滚动内容区 (不再固定 480 裁候选), 复制即译/迷你翻译改 CJK 断行 + 真实折行定高, 迷你翻译新增 AI 智能回复。 v1.7.26: 全量审查整改 — 修复截图翻译对照窗「AI 智能回复」按钮点击 NameError (orig_txt 作用域), 清理 _fit_window_to_content 死赋值。 v1.7.27: Showcase/HIG 落地 — 二进制设置开关全量一致化 (新增 SwitchCard 卡片底变体; 剪贴板顺序粘贴两项、下载两项、AI 自动切换、对照翻译共 6 处由旧复选框/无样式改 iOS 开关; 全选/逐项勾选等选择型复选框保留), 三处硬编码状态色收编语义令牌 (深色下对比度达标), 启动页白底改 UI_SURFACE 跟随主题。 v1.7.28: 图标统一整改 — 彩色 emoji 图标清零 (迷你翻译 🌐/AI 建议行 🖼✍/项目对话框 📁/附件条 📄/角色指示 🎭 全部换 Lucide 同名图标, 气泡内容里的 emoji 前缀改 [图片]/[文件] 文字标记), ⇄ 五处换新渲染的 Lucide arrow-right-left master (新增 _LUCIDE_B64 条目), 日历 ‹› 换 Lucide chevron (hover 换 accent 图), 快速粘贴 ◆ 换 •; ✕/✓/⚠/● 等单色文字符号保留 (状态语义, 非图标)。 v1.7.29: 全面整改 (同一套设计系统复查) — 日历周末/节日红收编 UI_DANGER (深色下达标), AI 气泡动作图标默认灰收编 UI_MUTED (含输入区 + 圆钮), 图库文件名标签裸字体 ("",8) 改 _ui_font(8), 纯字形按钮换 Lucide (迷你窗 ↑↓ -> arrow-up/down, 项目 ＋ -> plus, 新增 3 个 masters); 领域色不动 (各国国旗/截图标注调色板/放大镜读数), #FF00FE 透明魔法色与图片预览深色底是机制/观看设计不动。
 # v1.4.20: 瘦身版, 功能零变化 — 打包侧剔除未用组件 (cv2 视频插件/级联数据、numpy 测试集、onnxruntime 的 transformers/tools/quantization/datasets/backend), 已模拟验证删除后 OCR 中英文识别正常
 # v1.4.19: ①AI 面板侧边栏去掉「AI 功能」快捷入口组 (功能本体全保留) ②修复 v1.4.18 的 F4 截图翻译主流程 (_translate_lines 误标 @staticmethod 致后台线程静默失败) ③记录上限改硬线 (全锁定时不再突破 2000) ④截图翻译目标语言扩到 13 种 ⑤内嵌微型浏览器 (WebView2 子进程收编: 谷歌翻译主页/书签栏前 8+书签管理/浏览历史/清除数据/页面缩放/下载说明) ⑥文本翻译面板 (打字停笔 350ms 自动翻译, 无缓存每次实时译) + 工具栏按序重排为两行并配线条图标 ⑦品牌头重排 (系统设置移左上挨着 KIVO, 副标题「多功能工作台」居中, 右上留空) + 软件图标换 Jane 的樱花小女孩原图 ⑧窗口最小高度解锁 (最大化/缩放恢复正常) ⑨全界面双语化补齐 (约 330 条文案入语言文件, 英文模式复检残留中文 0 条) + 第八轮深查 (线程/网络/浏览器生命周期/热键英文保存往返全过)
 # v1.4.18: ①截图翻译修复 (OCR 碎片合并+整段翻译, 结果窗改纯文本) ②翻译结果窗内嵌 AI 智能回复 ③AI/热键/翻译设置全并入系统设置 ④AI 功能改内嵌面板+豆包式侧边栏+最近对话存档 (圆角气泡) ⑤主窗口简约重设计 (方角) ⑥货币汇率 ⑦计算器 ⑧常用语库面板化+序号 ⑨世界时间 (全球城市自选+当地天气) ⑩无水印下载 (FB/IG/小红书等, 保存位置可每次询问或固定) ⑪历史截图保存设置 (张数/不保存, 含 GIF) ⑫移除网络搜索 ⑬三轮深查整改: AI 回复防串话/时钟计时链/天气失败重试/设置窗滚轮隔离/下载实际文件名/汇率过期刷新/AI 回复增量渲染 (320ms→24ms)/单实例保护/单对话存档封顶 200 条
@@ -2135,8 +2138,16 @@ class App(tk.Tk):
                 ttk.Button(bar, text=self.t("set_mini_lock", "锁定"), width=5, command=mini_lock, style="Small.TButton").pack(side="left", padx=(0, 4))
                 ttk.Button(bar, text=self.t("cmn_delete", "删除"), width=5, command=mini_del, style="Small.TButton").pack(side="left", padx=(0, 4))
                 ttk.Button(bar, text=self.t("set_mini_delall", "删全部"), width=6, command=self.delete_all, style="Small.TButton").pack(side="left", padx=(0, 10))
-                ttk.Button(bar, text="↑", width=3, command=lambda: mini_move(-1), style="Small.TButton").pack(side="left", padx=(0, 4))
-                ttk.Button(bar, text="↓", width=3, command=lambda: mini_move(1), style="Small.TButton").pack(side="left", padx=(0, 4))
+                _up_ph = self._lucide_photo("arrow-up", 14, self.UI_TEXT_2)
+                _up_btn = ttk.Button(bar, width=3, command=lambda: mini_move(-1), style="Small.TButton")
+                if _up_ph is not None: _up_btn.configure(image=_up_ph); _up_btn.image = _up_ph
+                else: _up_btn.configure(text="↑")
+                _up_btn.pack(side="left", padx=(0, 4))
+                _dn_ph = self._lucide_photo("arrow-down", 14, self.UI_TEXT_2)
+                _dn_btn = ttk.Button(bar, width=3, command=lambda: mini_move(1), style="Small.TButton")
+                if _dn_ph is not None: _dn_btn.configure(image=_dn_ph); _dn_btn.image = _dn_ph
+                else: _dn_btn.configure(text="↓")
+                _dn_btn.pack(side="left", padx=(0, 4))
                 self._mini_list.bind("<Double-Button-1>", mini_goto)
                 self._mini_win = w
             w = self._mini_win; w.deiconify(); w.lift(); self._refresh_mini()  # 先显示再刷: _refresh_mini 对不可见窗口会跳过
@@ -8451,7 +8462,7 @@ try {
         wds = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] if en else ["一", "二", "三", "四", "五", "六", "日"]
         for di, wdn in enumerate(wds):
             tk.Label(grid, text=wdn, font=self._ui_font(9, True), background=self.UI_SURFACE,
-                     foreground="#C44536" if di >= 5 else self.UI_MUTED).grid(row=0, column=di, sticky="ew", pady=(0, 2))
+                     foreground=self.UI_DANGER if di >= 5 else self.UI_MUTED).grid(row=0, column=di, sticky="ew", pady=(0, 2))
         for c in range(7): grid.columnconfigure(c, weight=1, uniform="cal")
         for wi, wk in enumerate(_calmod.monthcalendar(y, m)):
             for di, dd in enumerate(wk):
@@ -8460,10 +8471,10 @@ try {
                 cellbg = self.UI_ACCENT if is_today else self.UI_SURFACE
                 cell = tk.Frame(grid, background=cellbg); cell.grid(row=wi + 1, column=di, sticky="ew", padx=1, pady=1)
                 tk.Label(cell, text=str(dd), font=self._ui_font(11, True), background=cellbg,
-                         foreground="#FFFFFF" if is_today else ("#C44536" if di >= 5 else self.UI_TEXT)).pack(anchor="w", padx=6, pady=(3, 0))
+                         foreground="#FFFFFF" if is_today else (self.UI_DANGER if di >= 5 else self.UI_TEXT)).pack(anchor="w", padx=6, pady=(3, 0))
                 h = hols.get((m, dd))
                 tk.Label(cell, text=(h[1] if en else h[0]) if h else "", font=self._ui_font(8), background=cellbg,
-                         foreground="#FFFFFF" if is_today else "#C44536").pack(anchor="w", padx=6, pady=(0, 3))
+                         foreground="#FFFFFF" if is_today else self.UI_DANGER).pack(anchor="w", padx=6, pady=(0, 3))
 
     def open_world_clock(self):
         self._nav_show("clock")
@@ -10596,11 +10607,20 @@ try {
             tk.Label(side, text=text, font=self._ui_font(9, True), background=SIDE_BG, foreground=TXT_MUTED).pack(anchor="w", padx=14, pady=(10, 2))
         proj_head = tk.Frame(side, background=SIDE_BG); proj_head.pack(fill="x", padx=14, pady=(10, 2))
         tk.Label(proj_head, text=self.t("proj_title", "项目"), font=self._ui_font(9, True), background=SIDE_BG, foreground=TXT_MUTED).pack(side="left")
-        proj_new_lb = tk.Label(proj_head, text="＋", font=self._ui_font(12, True), background=SIDE_BG, foreground=TXT_MUTED, cursor="hand2")
+        _pn_ph = self._lucide_photo("plus", 16, self.UI_MUTED); _pn_ph_a = self._lucide_photo("plus", 16, self.UI_ACCENT)
+        if _pn_ph is not None:
+            proj_new_lb = tk.Label(proj_head, image=_pn_ph, background=SIDE_BG, cursor="hand2")
+            proj_new_lb.image = _pn_ph; proj_new_lb._ph_hot = _pn_ph_a
+        else:
+            proj_new_lb = tk.Label(proj_head, text="＋", font=self._ui_font(12, True), background=SIDE_BG, foreground=TXT_MUTED, cursor="hand2")
         proj_new_lb.pack(side="right")
         proj_new_lb.bind("<Button-1>", lambda e: self._open_project_editor(None, on_done=lambda p: (enter_project(p["id"]), refresh_projects(), refresh_recent())))
-        proj_new_lb.bind("<Enter>", lambda e: proj_new_lb.configure(foreground=self.UI_ACCENT))
-        proj_new_lb.bind("<Leave>", lambda e: proj_new_lb.configure(foreground=TXT_MUTED))
+        if _pn_ph is not None:
+            proj_new_lb.bind("<Enter>", lambda e: proj_new_lb.configure(image=proj_new_lb._ph_hot) if proj_new_lb._ph_hot is not None else None)
+            proj_new_lb.bind("<Leave>", lambda e: proj_new_lb.configure(image=proj_new_lb.image))
+        else:
+            proj_new_lb.bind("<Enter>", lambda e: proj_new_lb.configure(foreground=self.UI_ACCENT))
+            proj_new_lb.bind("<Leave>", lambda e: proj_new_lb.configure(foreground=TXT_MUTED))
         proj_box = tk.Frame(side, background=SIDE_BG); proj_box.pack(fill="x", padx=6)
         side_head(self.t("ai_recent", "最近对话"))
         # 最近对话: 自定义行 (对话图标+标题+置顶标记, 悬停/选中高亮), 右键弹菜单 置顶/重命名/删除 (仿 GPT, Jane 2026-11-27 说旧 Listbox 太古板)
@@ -10633,28 +10653,28 @@ try {
             self._stamp_icon(d, "sparkles", self.UI_MUTED)  # v1.7.11: 手绘改 Lucide 渲染 (形状/描线规范统一)
         def _draw_mask(d):
             self._stamp_icon(d, "venetian-mask", self.UI_MUTED)  # v1.7.11: 手绘改 Lucide 渲染 (形状/描线规范统一)
-        def _draw_copy(d, color="#64748B", fill="#FFFFFF"):
-            self._stamp_icon(d, "copy", color)  # v1.7.11: 手绘改 Lucide 渲染 (形状/描线规范统一)
-        def _draw_up(d, color="#64748B"):
-            self._stamp_icon(d, "thumbs-up", color)  # v1.7.11: 手绘改 Lucide 渲染 (形状/描线规范统一)
-        def _draw_down(d, color="#64748B"):
-            self._stamp_icon(d, "thumbs-down", color)  # v1.7.11: 手绘改 Lucide 渲染 (形状/描线规范统一)
-        def _draw_speak(d, color="#64748B"):
-            self._stamp_icon(d, "volume-2", color)  # v1.7.11: 手绘改 Lucide 渲染 (形状/描线规范统一)
+        def _draw_copy(d, color=None, fill="#FFFFFF"):
+            self._stamp_icon(d, "copy", color or self.UI_MUTED)  # v1.7.11: 手绘改 Lucide 渲染 (形状/描线规范统一)
+        def _draw_up(d, color=None):
+            self._stamp_icon(d, "thumbs-up", color or self.UI_MUTED)  # v1.7.11: 手绘改 Lucide 渲染 (形状/描线规范统一)
+        def _draw_down(d, color=None):
+            self._stamp_icon(d, "thumbs-down", color or self.UI_MUTED)  # v1.7.11: 手绘改 Lucide 渲染 (形状/描线规范统一)
+        def _draw_speak(d, color=None):
+            self._stamp_icon(d, "volume-2", color or self.UI_MUTED)  # v1.7.11: 手绘改 Lucide 渲染 (形状/描线规范统一)
         def _arc_pts(cx, cy, r, a0, a1, n=24):
             import math as _m
             return [(cx + r * _m.cos(_m.radians(a0 + (a1 - a0) * i / n)),
                      cy - r * _m.sin(_m.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
-        def _draw_fwd(d, color="#64748B"):
-            self._stamp_icon(d, "forward", color)  # v1.7.11: 手绘改 Lucide 渲染 (形状/描线规范统一)
-        def _draw_quote(d, color="#64748B"):
-            self._stamp_icon(d, "quote", color)  # v1.7.11: 手绘改 Lucide 渲染 (形状/描线规范统一)
+        def _draw_fwd(d, color=None):
+            self._stamp_icon(d, "forward", color or self.UI_MUTED)  # v1.7.11: 手绘改 Lucide 渲染 (形状/描线规范统一)
+        def _draw_quote(d, color=None):
+            self._stamp_icon(d, "quote", color or self.UI_MUTED)  # v1.7.11: 手绘改 Lucide 渲染 (形状/描线规范统一)
         def _draw_share(d):
             self._stamp_icon(d, "share-2", self.UI_MUTED)  # v1.7.11: 手绘改 Lucide 渲染 (形状/描线规范统一)
         def _draw_dots(d):
             self._stamp_icon(d, "ellipsis-vertical", self.UI_MUTED)  # v1.7.11: 手绘改 Lucide 渲染 (形状/描线规范统一)
-        def _draw_regen(d, color="#64748B"):
-            self._stamp_icon(d, "refresh-ccw", color)  # v1.7.11: 手绘改 Lucide 渲染 (形状/描线规范统一)
+        def _draw_regen(d, color=None):
+            self._stamp_icon(d, "refresh-ccw", color or self.UI_MUTED)  # v1.7.11: 手绘改 Lucide 渲染 (形状/描线规范统一)
         def _draw_chat(d):
             self._stamp_icon(d, "message-square", self.UI_MUTED)  # v1.7.11: 手绘改 Lucide 渲染 (形状/描线规范统一)
         def _draw_folder(d):
@@ -11580,7 +11600,11 @@ try {
         plus_cv = tk.Canvas(brow, width=42, height=42, highlightthickness=0, background=CHAT_BG, cursor="hand2")
         plus_cv.pack(side="left", padx=(0, 8))
         plus_cv.create_oval(2, 2, 40, 40, outline=self.UI_BORDER_STRONG, fill=self.UI_SURFACE)  # v1.7.11 深色修复: 原写死白圆
-        plus_cv.create_text(21, 20, text="+", font=self._ui_font(16), fill="#64748B")
+        _plus_ph = self._lucide_photo("plus", 18, self.UI_MUTED)
+        if _plus_ph is not None:
+            plus_cv.create_image(21, 21, image=_plus_ph); plus_cv._plus_ph = _plus_ph
+        else:
+            plus_cv.create_text(21, 20, text="+", font=self._ui_font(16), fill=self.UI_MUTED)
         def toggle_thinking():
             self._ai_think_var.set(not self._ai_think_var.get()); self._save_ai_thinking()
         def popup_plus(_e=None):
@@ -12536,7 +12560,7 @@ try {
             cell = ttk.Frame(grid); cell.grid(row=i // 4, column=i % 4, padx=8, pady=8)
             img_lbl = tk.Label(cell); img_lbl.pack()
             label = ("GIF " if name.lower().endswith(".gif") else "") + (name[5:20] if name.startswith("shot_") else name[4:19])
-            ttk.Label(cell, text=label, font=("", 8)).pack()
+            ttk.Label(cell, text=label, font=self._ui_font(8)).pack()
             btns = ttk.Frame(cell); btns.pack()
             ttk.Button(btns, text=self.t("gal_pin", "钉图"), width=6, command=lambda n=name: self._pin_file(n)).pack(side="left", padx=1)
             def delete(n=name, cell=cell):
