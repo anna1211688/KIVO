@@ -469,7 +469,7 @@ _LUCIDE_B64 = {
     "clipboard": "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAACeUlEQVR42u2d/U3jQBBHf6GBCxVgKjh3QKgAl5AOcAd3JVwHhAoIFRA6gAqACuJU4PtnraC7SJs49s7Yfk9aydIqye4875dBHgkAAKbKzEEbckl3khbhet7z71WS3iRtJD2H68lyL6k2LNvQhknyZBz87+VpasEvHQW/KeVUgp87DH4zHeWpg3FhIKBwemPMLdpmIWDheHQmb5vFNnSbYKt5zhb1csgCsrCnL0KQc4c3Rd3iM29BzjqcHT693TmZpIeOFkMlEHBueQh9dkERppV6QgKaXZP5hmLZw3ZwKAKashxT8IcooLYYCVnH087QBWxTrwmrHk+kQxRQh5gku/trBBwsJ4+CNifhY+a7Z0m34VAz+6fsDAMUE7w70N5Z6Murl8csm0gH12d+3rJszmz7JsUIuIrU/zmiE16Jte13pP6HHMyhMfJwrPd291dHPDqZO1jDOmlAqeH+QWYUAhTWCi/BXxv031xAMxIq42mnNOx/q0e/dcffmYft2yJc972Q7bT/t5RVi0fLnfbfg4Ch0Wn/LwSmIAABCAAEIAAQgABAAAIAAQgABCAAEIAAQAACAAEIAAQgABCAAEAAAgABCAAEIAAQgABAAAIAAQgABCAAEIAAQAACAAEIAAQgABCAAEAAAgABCBgTcw8CviL1ixELyCP17ykEfEbqx5wc81ekvkrRiFLHJce8kd98YadyI+lFPeSjbPOOz0zSB8vBQa514otg205Bj8T6Px6VMMFbJp+voLd8B3WW2nhB4O3SWDUsCb5dIrfvI6Ga6LRTeFmAMvWbW8xbWXU15/eRzrbQPp3tz5HscN61T2e7lsN0tgAAMDz+AkWRUqYjfNSDAAAAAElFTkSuQmCC",
     "message-square-quote": "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAACwUlEQVR42u2dzXHbMBhEV04OOTIdIB3omFvkCqISXII6iEtIB1YHoSuwUkGkCuwOyA6SA5mJ88Pg3wCk92ZwomY5swsCID6KlAAAAAAA4NJYef7eSPooaSupk7TGQknSUdIoqZd0L+kp9QmMpDtJ32lO7W72LAlbSQOmerdh9i6KG4yMbjeYX75tQ8Z8hp20w9E/54RXCwF8lvSexU0y3kh6O6+SrMtQI+kRz7Lw7s8l6tXCqsfGvaTrOdUVTdeSvjquKK0cLONZT0cO9u7gIvJoEdng8yIbi3ffXERsMzos0/n6t1oIIOX+0aXh5d8VfpWFAAiAAIAACAAIgABeEiPpi9y2vIf5t6Yi/ew3EjnvhI3Cag2Do0m59bP7lzuAXuGFjb4C/eYDiKm0DRXoJ/WvxBwQs5fUVaDf/CR8aFz/LCbhMWKYKK3f/Bzw06Q+0Kga9JP5V2M9IPf5q9LnTpitCAIAAiAAIAACAAIgACAAAoALDqBrXL/5ANaW46fK9ZsP4JPl+Fi5fhJK/D/gg6QHh3PvKtVP6t9LFWRcn9t53kwl+k0HYBT25MK+Ev3mA+gDzBk9emdu/eYDCOmd24r0mw9gVN6XXeTWv5ghaAzsmbn1z2IStvXSfcSYnFv/bJah/TOjjpqeaNslMia3fjL/+J9wngCc/WM3lM04AgACIAAgAAIAAmiejgDKsrYcPxFAXpLUnHlnnD/BNeece0Gdpm8NbDRtgG3I6e8Xt+a4Arr5UuTd04E155gAjKZ3Y2J4RM05NIA1vT5NzTkkAMxPWHP2DQDzE9ecfQLA/Mia8+vIu74HVfjIdwFO+vUZq16Rn7FyuQJ8e/6t+OZYsgB8zB8xPn0AmF84AMyvPADMLxgA5ifgiPll2WN+WQzml2eH+eW51f+fsz+qojeOnyudpg97Pun3r8HtsAYAACCOH6/RyKUweju6AAAAAElFTkSuQmCC",
 }  # Lucide 图标 masters 96px (AI 菜单/候选 chip/空状态等, 运行时按令牌色染色) (22px, PIL 手绘线条风: 图标+文字并排, 与常见软件一致)
-VERSION = "1.7.26"  # v1.7.19: 全功能默认简体中文 (用户定版): AI 聊天注入全局语言规则 _AI_LANG_DIRECTIVE (两条发送路径), 内置「通用助手」预设、自动标题、上下文摘要、智能回复 (截图/文字)、划词 AI 五动作、看图翻译与 F4 视觉翻译的含糊「中文」一律钉简体; 翻译类目标语言本已默认简体 (v1.7.9 迁移)。初始窗口改小 (用户要求): 默认屏幕 1/2 宽 x 2/3 高 (v1.7.16 的 80%/85% 应用户反馈改回), 内容需求更大仍防裁切。 AI 智能回复候选行「复制原文/复制译文」位置互换 (用户要求: 原文在左、译文在右, 三处候选渲染同改)。 主界面改可滚动 (body 内套 Canvas, 滚轮 bind_all 同设置面板款), 初始高度 2/3 落地。 三处实测修复: 截图翻译 AI 回复改走文字通道 (双语恢复); 迷你翻译「复制双语」改「复制原文」; 划词 AI 修 FocusOut 误杀 (按钮点不动) 并新增「智能回复」动作。 划词 AI 弹窗右上角加手动关闭 ✕。 截图翻译 AI 回复改混合通道 (截图+OCR 原文锚定提示词)。 划词 AI 加常驻「复制」按钮 (有结果复制结果, 无结果复制原文)。 v1.7.20: 语音转写模型体检 — 聊天/看图模型被误选作转写模型时发送前拦截并给人话提示, 1213 错误同步翻译。 v1.7.21: 转写模型保存同步分工模型 (RouteSttModel), 裸名点选也落盘 — 修面板改模型不生效。 v1.7.22: 全软件文本可划选复制 (聊天汽泡/结果框改只读可选 Text, 列表加 Ctrl+C)。 v1.7.23: 审查整改 — 补 _VOICE_ASR_MODELS 修设置页崩溃 (P0), 设置页故障隔离, 三个结果框恢复可编辑。 v1.7.24: 转写模型最终修复 — 分工模型不受聊天档案否决, 且须通过转写体检才采纳, 残留聊天模型自动回落面板模型。 v1.7.25: 浮动窗按内容定尺寸 — 划词 AI 改可滚动内容区 (不再固定 480 裁候选), 复制即译/迷你翻译改 CJK 断行 + 真实折行定高, 迷你翻译新增 AI 智能回复。 v1.7.26: 全量审查整改 — 修复截图翻译对照窗「AI 智能回复」按钮点击 NameError (orig_txt 作用域), 清理 _fit_window_to_content 死赋值。
+VERSION = "1.7.27"  # v1.7.19: 全功能默认简体中文 (用户定版): AI 聊天注入全局语言规则 _AI_LANG_DIRECTIVE (两条发送路径), 内置「通用助手」预设、自动标题、上下文摘要、智能回复 (截图/文字)、划词 AI 五动作、看图翻译与 F4 视觉翻译的含糊「中文」一律钉简体; 翻译类目标语言本已默认简体 (v1.7.9 迁移)。初始窗口改小 (用户要求): 默认屏幕 1/2 宽 x 2/3 高 (v1.7.16 的 80%/85% 应用户反馈改回), 内容需求更大仍防裁切。 AI 智能回复候选行「复制原文/复制译文」位置互换 (用户要求: 原文在左、译文在右, 三处候选渲染同改)。 主界面改可滚动 (body 内套 Canvas, 滚轮 bind_all 同设置面板款), 初始高度 2/3 落地。 三处实测修复: 截图翻译 AI 回复改走文字通道 (双语恢复); 迷你翻译「复制双语」改「复制原文」; 划词 AI 修 FocusOut 误杀 (按钮点不动) 并新增「智能回复」动作。 划词 AI 弹窗右上角加手动关闭 ✕。 截图翻译 AI 回复改混合通道 (截图+OCR 原文锚定提示词)。 划词 AI 加常驻「复制」按钮 (有结果复制结果, 无结果复制原文)。 v1.7.20: 语音转写模型体检 — 聊天/看图模型被误选作转写模型时发送前拦截并给人话提示, 1213 错误同步翻译。 v1.7.21: 转写模型保存同步分工模型 (RouteSttModel), 裸名点选也落盘 — 修面板改模型不生效。 v1.7.22: 全软件文本可划选复制 (聊天汽泡/结果框改只读可选 Text, 列表加 Ctrl+C)。 v1.7.23: 审查整改 — 补 _VOICE_ASR_MODELS 修设置页崩溃 (P0), 设置页故障隔离, 三个结果框恢复可编辑。 v1.7.24: 转写模型最终修复 — 分工模型不受聊天档案否决, 且须通过转写体检才采纳, 残留聊天模型自动回落面板模型。 v1.7.25: 浮动窗按内容定尺寸 — 划词 AI 改可滚动内容区 (不再固定 480 裁候选), 复制即译/迷你翻译改 CJK 断行 + 真实折行定高, 迷你翻译新增 AI 智能回复。 v1.7.26: 全量审查整改 — 修复截图翻译对照窗「AI 智能回复」按钮点击 NameError (orig_txt 作用域), 清理 _fit_window_to_content 死赋值。 v1.7.27: Showcase/HIG 落地 — 二进制设置开关全量一致化 (新增 SwitchCard 卡片底变体; 剪贴板顺序粘贴两项、下载两项、AI 自动切换、对照翻译共 6 处由旧复选框/无样式改 iOS 开关; 全选/逐项勾选等选择型复选框保留), 三处硬编码状态色收编语义令牌 (深色下对比度达标), 启动页白底改 UI_SURFACE 跟随主题。
 # v1.4.20: 瘦身版, 功能零变化 — 打包侧剔除未用组件 (cv2 视频插件/级联数据、numpy 测试集、onnxruntime 的 transformers/tools/quantization/datasets/backend), 已模拟验证删除后 OCR 中英文识别正常
 # v1.4.19: ①AI 面板侧边栏去掉「AI 功能」快捷入口组 (功能本体全保留) ②修复 v1.4.18 的 F4 截图翻译主流程 (_translate_lines 误标 @staticmethod 致后台线程静默失败) ③记录上限改硬线 (全锁定时不再突破 2000) ④截图翻译目标语言扩到 13 种 ⑤内嵌微型浏览器 (WebView2 子进程收编: 谷歌翻译主页/书签栏前 8+书签管理/浏览历史/清除数据/页面缩放/下载说明) ⑥文本翻译面板 (打字停笔 350ms 自动翻译, 无缓存每次实时译) + 工具栏按序重排为两行并配线条图标 ⑦品牌头重排 (系统设置移左上挨着 KIVO, 副标题「多功能工作台」居中, 右上留空) + 软件图标换 Jane 的樱花小女孩原图 ⑧窗口最小高度解锁 (最大化/缩放恢复正常) ⑨全界面双语化补齐 (约 330 条文案入语言文件, 英文模式复检残留中文 0 条) + 第八轮深查 (线程/网络/浏览器生命周期/热键英文保存往返全过)
 # v1.4.18: ①截图翻译修复 (OCR 碎片合并+整段翻译, 结果窗改纯文本) ②翻译结果窗内嵌 AI 智能回复 ③AI/热键/翻译设置全并入系统设置 ④AI 功能改内嵌面板+豆包式侧边栏+最近对话存档 (圆角气泡) ⑤主窗口简约重设计 (方角) ⑥货币汇率 ⑦计算器 ⑧常用语库面板化+序号 ⑨世界时间 (全球城市自选+当地天气) ⑩无水印下载 (FB/IG/小红书等, 保存位置可每次询问或固定) ⑪历史截图保存设置 (张数/不保存, 含 GIF) ⑫移除网络搜索 ⑬三轮深查整改: AI 回复防串话/时钟计时链/天气失败重试/设置窗滚轮隔离/下载实际文件名/汇率过期刷新/AI 回复增量渲染 (320ms→24ms)/单实例保护/单对话存档封顶 200 条
@@ -1169,15 +1169,15 @@ class App(tk.Tk):
             sp = tk.Toplevel(self); sp.overrideredirect(True)
             try: sp.attributes("-topmost", True)
             except Exception: pass
-            card = tk.Frame(sp, background="#FFFFFF", highlightthickness=1, highlightbackground=self.UI_BORDER); card.pack()
+            card = tk.Frame(sp, background=self.UI_SURFACE, highlightthickness=1, highlightbackground=self.UI_BORDER); card.pack()
             try:
                 img = tk.PhotoImage(data=_ICON_PNG_B64).subsample(3, 3)
-                lb = tk.Label(card, image=img, background="#FFFFFF"); lb.image = img; lb.pack(padx=64, pady=(26, 6))
+                lb = tk.Label(card, image=img, background=self.UI_SURFACE); lb.image = img; lb.pack(padx=64, pady=(26, 6))
             except Exception: pass
-            tk.Label(card, text="KIVO", font=self._ui_font(20, True), background="#FFFFFF", foreground=self.UI_TEXT).pack()
-            tk.Label(card, text=self.t("splash_sub", "启沃智能工作台"), font=self._ui_font(10), background="#FFFFFF", foreground=self.UI_MUTED).pack(pady=(2, 0))
-            tk.Label(card, text=self.t("about_slogan", "让效率, 自然发生 · Make Work Flow"), font=self._ui_font(9), background="#FFFFFF", foreground=self.UI_ACCENT).pack(pady=(10, 2))
-            tk.Label(card, text=self.t("splash_loading", "正在启动…"), font=self._ui_font(9), background="#FFFFFF", foreground=self.UI_MUTED).pack(pady=(0, 22))
+            tk.Label(card, text="KIVO", font=self._ui_font(20, True), background=self.UI_SURFACE, foreground=self.UI_TEXT).pack()
+            tk.Label(card, text=self.t("splash_sub", "启沃智能工作台"), font=self._ui_font(10), background=self.UI_SURFACE, foreground=self.UI_MUTED).pack(pady=(2, 0))
+            tk.Label(card, text=self.t("about_slogan", "让效率, 自然发生 · Make Work Flow"), font=self._ui_font(9), background=self.UI_SURFACE, foreground=self.UI_ACCENT).pack(pady=(10, 2))
+            tk.Label(card, text=self.t("splash_loading", "正在启动…"), font=self._ui_font(9), background=self.UI_SURFACE, foreground=self.UI_MUTED).pack(pady=(0, 22))
             sp.update_idletasks()
             w, h = sp.winfo_reqwidth(), sp.winfo_reqheight()
             sp.geometry(f"+{(sp.winfo_screenwidth() - w) // 2}+{(sp.winfo_screenheight() - h) // 2}")
@@ -1710,6 +1710,10 @@ class App(tk.Tk):
                     return (nm, opts)
                 st.layout("Switch.TCheckbutton", [_sw_rec(n) for n in st.layout("TCheckbutton")])
             except Exception: pass
+            try:  # 开关的卡片底变体 (v1.7.27 Showcase/HIG 落地): 与 Switch 同图元/布局, 仅底色换 UI_SURFACE, 供白色卡片上的设置开关用 (Switch 本体底色是页面 bg, 放白卡上会露底色块)
+                st.configure("SwitchCard.TCheckbutton", background=self.UI_SURFACE, foreground=tx)
+                st.layout("SwitchCard.TCheckbutton", [_sw_rec(n) for n in st.layout("TCheckbutton")])
+            except Exception: pass
             st.configure("TCheckbutton", background=bg, foreground=tx)
             st.configure("TRadiobutton", background=bg, foreground=tx)
             st.configure("Treeview", background=self.UI_SURFACE, fieldbackground=self.UI_SURFACE,
@@ -1906,9 +1910,9 @@ class App(tk.Tk):
         self.autorun_var = tk.BooleanVar(value=self.cfg.get("Config", "AutoRun", fallback="0") == "1")  # 开机自启的勾选框已搬进「系统设置」
         self.wave_var = tk.BooleanVar(value=self.cfg.get("Wave", "WaveSet", fallback=self.cfg.get("Config", "WaveSet", fallback="0")) == "1")  # 提示音开关 (在系统设置里)
         self.paste_enter_var = tk.BooleanVar(value=self.cfg.get("Config", "PasteEnter", fallback="0") == "1")
-        ttk.Checkbutton(opt2, text=self.t("paste_enter", "顺序粘贴后自动回车"), variable=self.paste_enter_var, command=self._toggle_paste_enter, style="Card.TCheckbutton").pack(side="left", padx=4)
+        ttk.Checkbutton(opt2, text=self.t("paste_enter", "顺序粘贴后自动回车"), variable=self.paste_enter_var, command=self._toggle_paste_enter, style="SwitchCard.TCheckbutton").pack(side="left", padx=4)
         self.paste_remove_var = tk.BooleanVar(value=self.cfg.get("Config", "PasteRemove", fallback="1") == "1")
-        ttk.Checkbutton(opt2, text=self.t("paste_remove", "顺序粘贴后自动删除该条"), variable=self.paste_remove_var, command=self._toggle_paste_remove, style="Card.TCheckbutton").pack(side="left", padx=(10, 0))
+        ttk.Checkbutton(opt2, text=self.t("paste_remove", "顺序粘贴后自动删除该条"), variable=self.paste_remove_var, command=self._toggle_paste_remove, style="SwitchCard.TCheckbutton").pack(side="left", padx=(10, 0))
         # 迷你窗口的设置界面已搬进「系统设置」窗口, 这里只建变量供各处读写 (改设置走 _save_mini_settings)
         self.mini_time_var = tk.StringVar(value=self.cfg.get("Config", "MiniFormTime", fallback="5"))
         self.mini_always_var = tk.BooleanVar(value=self.cfg.get("Config", "MiniFormSet", fallback="0") == "1")
@@ -6912,8 +6916,8 @@ try {
                   style="Muted.TLabel", wraplength=550).pack(anchor="w", pady=(0, 8))
         fallback_var = tk.BooleanVar(value=(self.cfg.get("AI", "AutoFallback", fallback="0") or "0").strip() == "1")
         ttk.Checkbutton(test_tab, text=self.t("ai_mc_fallback", "当前模型失败时，自动尝试同一服务商的其他已启用模型"),
-                        variable=fallback_var).pack(anchor="w", pady=(0, 6))
-        ttk.Label(test_tab, textvariable=test_var, foreground="#1673D1",
+                        variable=fallback_var, style="Switch.TCheckbutton").pack(anchor="w", pady=(0, 6))
+        ttk.Label(test_tab, textvariable=test_var, foreground=self.UI_ACCENT_TEXT,
                   wraplength=550, justify="left").pack(anchor="w", pady=6)
         def do_test():
             stash()
@@ -8587,11 +8591,11 @@ try {
     def _daypart(self, hour):
         """对方作息时段 (Jane 2026-11-27: 和外国人聊天, 卡片上标对方现在白天还是凌晨, 免得打扰):
         返回 (文案, 颜色): 白天绿 (适宜聊天) / 晚上橙 (别太晚) / 凌晨红 (在睡觉别打扰)"""
-        if 7 <= hour < 12: return (self.t("clk_part_morning", "上午 · 适宜聊天"), "#1F9D66")
-        if 12 <= hour < 18: return (self.t("clk_part_afternoon", "下午 · 适宜聊天"), "#1F9D66")
-        if 18 <= hour < 23: return (self.t("clk_part_evening", "晚上 · 可以聊, 别太晚"), "#B26A00")
-        if hour == 23: return (self.t("clk_part_night", "夜里 · 对方快休息了"), "#B26A00")
-        return (self.t("clk_part_late", "凌晨 · 对方在睡觉, 别打扰"), "#D64545")
+        if 7 <= hour < 12: return (self.t("clk_part_morning", "上午 · 适宜聊天"), self.UI_SUCCESS)
+        if 12 <= hour < 18: return (self.t("clk_part_afternoon", "下午 · 适宜聊天"), self.UI_SUCCESS)
+        if 18 <= hour < 23: return (self.t("clk_part_evening", "晚上 · 可以聊, 别太晚"), self.UI_WARNING)
+        if hour == 23: return (self.t("clk_part_night", "夜里 · 对方快休息了"), self.UI_WARNING)
+        return (self.t("clk_part_late", "凌晨 · 对方在睡觉, 别打扰"), self.UI_DANGER)
 
     def _clock_convert(self):
         """约时间换算 (Jane 2026-11-27: 世界时间面板底部): 我的时间 -> 对方城市的当地时间,
@@ -8691,7 +8695,7 @@ try {
         self._conv_result = tk.StringVar(value="")
         tk.Label(conv, textvariable=self._conv_result, font=self._ui_font(9), background=self.UI_SURFACE, foreground=self.UI_TEXT).pack(anchor="w", padx=12)
         self._conv_warn = tk.StringVar(value="")
-        tk.Label(conv, textvariable=self._conv_warn, font=self._ui_font(9), background=self.UI_SURFACE, foreground="#D64545").pack(anchor="w", padx=12, pady=(0, 6))
+        tk.Label(conv, textvariable=self._conv_warn, font=self._ui_font(9), background=self.UI_SURFACE, foreground=self.UI_DANGER).pack(anchor="w", padx=12, pady=(0, 6))
         self._conv_msg = ""
         scv = tk.Canvas(panel, background=self.UI_BG, highlightthickness=0, borderwidth=0); self._clock_scv = scv
         ssb = ttk.Scrollbar(panel, orient="vertical", command=scv.yview)
@@ -8746,7 +8750,7 @@ try {
             dl2.pack(side="left", padx=(4, 0))
             hl = tk.Label(card, text="", font=self._ui_font(10), background=W, foreground=self.UI_ACCENT)
             hl.pack(anchor="w", padx=12, pady=(3, 0))
-            tip = tk.Label(card, text="", font=self._ui_font(9), background=W, foreground="#B26A00", wraplength=300, justify="left")
+            tip = tk.Label(card, text="", font=self._ui_font(9), background=W, foreground=self.UI_WARNING, wraplength=300, justify="left")
             tip.pack(anchor="w", padx=12, pady=(3, 12))
             tz = None if tzname is None else self._clock_tz(tzname, stdh)
             items.append((tz, tl, dl, fl, pdot, plab))
@@ -9931,14 +9935,14 @@ try {
                 self.cfg.set("Config", "DownloadDir", d); self.save_config()
         ttk.Button(row2, text=self.t("dl_pick_dir", "选择文件夹"), command=do_pick_dir).pack(side="left")
         ck_var = tk.BooleanVar(value=False)
-        ttk.Checkbutton(row2, text=self.t("dl_chrome", "使用 Chrome 登录状态 (IG/FB 受限内容, 需先关 Chrome)"), variable=ck_var, style="Card.TCheckbutton").pack(side="left", padx=(12, 0))
+        ttk.Checkbutton(row2, text=self.t("dl_chrome", "使用 Chrome 登录状态 (IG/FB 受限内容, 需先关 Chrome)"), variable=ck_var, style="SwitchCard.TCheckbutton").pack(side="left", padx=(12, 0))
         row2b = ttk.Frame(card, style="Card.TFrame"); row2b.pack(fill="x", padx=12, pady=(2, 0))
         ask_var = tk.BooleanVar(value=self.cfg.get("Config", "DownloadAsk", fallback="1").strip() != "0")
         self._dl_ask_var = ask_var
         def on_ask_toggle():
             if not self.cfg.has_section("Config"): self.cfg.add_section("Config")
             self.cfg.set("Config", "DownloadAsk", "1" if ask_var.get() else "0"); self.save_config()
-        ttk.Checkbutton(row2b, text=self.t("dl_ask", "每次下载前弹出选择保存位置 (可存到桌面或任意文件夹); 不勾选 = 一直保存到上面这个文件夹"), variable=ask_var, command=on_ask_toggle, style="Card.TCheckbutton").pack(side="left")
+        ttk.Checkbutton(row2b, text=self.t("dl_ask", "每次下载前弹出选择保存位置 (可存到桌面或任意文件夹); 不勾选 = 一直保存到上面这个文件夹"), variable=ask_var, command=on_ask_toggle, style="SwitchCard.TCheckbutton").pack(side="left")
         ckfile_btn = ttk.Button(row2b, text=self.t("dl_cookies_import", "导入登录文件"))
         ckfile_btn.pack(side="left", padx=(12, 0))
         ckfile_var = tk.StringVar(value="")
@@ -12109,7 +12113,7 @@ try {
         tgt_combo = ttk.Combobox(head, textvariable=tgt_var, values=[n for n, _ in self._TRANS_TARGETS], width=11, state="readonly")
         tgt_combo.pack(side="left")
         compare_var = tk.BooleanVar(value=(self.cfg.get("Snip", "TransCompare", fallback="1") or "1") != "0")
-        ttk.Checkbutton(head, text=self.t("tr_compare", "对照翻译"), variable=compare_var).pack(side="left", padx=10)
+        ttk.Checkbutton(head, text=self.t("tr_compare", "对照翻译"), variable=compare_var, style="SwitchCard.TCheckbutton").pack(side="left", padx=10)
         busy_var = tk.StringVar(); ttk.Label(head, textvariable=busy_var, foreground=self.UI_ACCENT).pack(side="left", padx=4)
         bar = ttk.Frame(win); bar.pack(side="bottom", fill="x", padx=8, pady=6)
         reply_box = ttk.Frame(win); reply_box.pack(side="bottom", fill="x")  # AI 智能回复的结果显示在按钮行下方 (先占位, 空着不占高度)
