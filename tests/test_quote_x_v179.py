@@ -18,9 +18,10 @@ SEG = ast.get_source_segment(SOURCE, next(
 
 class QuoteXTests(unittest.TestCase):
     def test_x_on_bar_right_side(self):
-        self.assertIn('quote_x = tk.Label(quote_bar, text="✕"', SEG)
+        # v1.7.31: 文字 ✕ 换 Lucide 图 (helper 统一), v1.7.9 的要求不变: 条右端 + 大尺寸醒目
+        self.assertIn('quote_x = self._make_x_label(quote_bar', SEG)
+        self.assertIn("size=15", SEG)
         self.assertIn('quote_x.pack(side="right"', SEG)
-        self.assertIn("_ui_font(12, True)", SEG)
         self.assertNotIn("quote_x = tk.Label(qrow1", SEG)
 
     def test_x_still_clears_quote(self):
