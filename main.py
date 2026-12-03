@@ -473,7 +473,7 @@ _LUCIDE_B64 = {
     "arrow-down": "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAABoElEQVR42u3aPW7CQBSF0ZeshCV4Aawgm4UlpUpragqcxmkifgzMmxnM+aSRIoIU+R6BUkyEJEmSJEmSJElSn20iYhcR43x282uqNP4YEdO/M0Ko0/7M+H9nb578xisA46s9zMcLAkxreqZPHygAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAUL8Am1j3Xc2un28Tl+9qDgl/b7pxSjdE53dR93H9quDwwgCXxu/qLup4Y5DSCLUAhoXP1rzDglFKItQAWDL+FBHfvX8FZSBkAywdv5uvoM3CT0EphEyAe8Y/9PSf0FARIQvg3vGH6KxaCBkALz9+TYTSAKsZvxZCSYDVjV8DoRTAasfPRigBsPrxMxGeBXib8bMQngF4u/EzEB4FeNvxSyM8AvD245dEuBfA+IUR7gEwfgLCUgDjJyEsATB+IsKt9xk/GaHEe4z/BEKJY/yGCMZviGD8hgjGb4hg/IYIxm+IYPyGCMZviGD8hgjGT0Y4Xhn/aPz8viLidGb80/w7VWgbET/z6Kf5561ZJEmSJEmSJElSj/0CqJF3ibzomWUAAAAASUVORK5CYII=",
     "plus": "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAABHUlEQVR42u3cwW3CMBiG4Y9O0G7g/S94BDZyOkF6CapUoVaiTjD4eSRfyAHZrxI4/JAAAAAAAACMqSQ5J2nbOm+vcdDhtyTrj9VEOEa9cfjXVR3P/tovAdqzbeb0hAHWV9rTmxtKAAEQQAAEEAABBEAAARBAAAQQAAEEQAABEEAABBCAcQOUfM9qrjuvv+z9/sPNopaDDn60Ncwsap3w8LvNovYY42tJ3id9hC9JPh79GXDKvP699x4BLhMHGGLvZbsVZ3v+L6N9E6qThFi2vZYhnmEP4PcBCCAAAgiAAAIggAAIIAACCIAAAiCAAAggAAIIgAAC8HoBPu+8JkAnlzuv0UnJ7RHIJf68+9AIdTv0JR1nNQEAAAAAAHr7AqmKVT3Q94G+AAAAAElFTkSuQmCC",
 }  # Lucide 图标 masters 96px (AI 菜单/候选 chip/空状态等, 运行时按令牌色染色) (22px, PIL 手绘线条风: 图标+文字并排, 与常见软件一致)
-VERSION = "1.7.29"  # v1.7.19: 全功能默认简体中文 (用户定版): AI 聊天注入全局语言规则 _AI_LANG_DIRECTIVE (两条发送路径), 内置「通用助手」预设、自动标题、上下文摘要、智能回复 (截图/文字)、划词 AI 五动作、看图翻译与 F4 视觉翻译的含糊「中文」一律钉简体; 翻译类目标语言本已默认简体 (v1.7.9 迁移)。初始窗口改小 (用户要求): 默认屏幕 1/2 宽 x 2/3 高 (v1.7.16 的 80%/85% 应用户反馈改回), 内容需求更大仍防裁切。 AI 智能回复候选行「复制原文/复制译文」位置互换 (用户要求: 原文在左、译文在右, 三处候选渲染同改)。 主界面改可滚动 (body 内套 Canvas, 滚轮 bind_all 同设置面板款), 初始高度 2/3 落地。 三处实测修复: 截图翻译 AI 回复改走文字通道 (双语恢复); 迷你翻译「复制双语」改「复制原文」; 划词 AI 修 FocusOut 误杀 (按钮点不动) 并新增「智能回复」动作。 划词 AI 弹窗右上角加手动关闭 ✕。 截图翻译 AI 回复改混合通道 (截图+OCR 原文锚定提示词)。 划词 AI 加常驻「复制」按钮 (有结果复制结果, 无结果复制原文)。 v1.7.20: 语音转写模型体检 — 聊天/看图模型被误选作转写模型时发送前拦截并给人话提示, 1213 错误同步翻译。 v1.7.21: 转写模型保存同步分工模型 (RouteSttModel), 裸名点选也落盘 — 修面板改模型不生效。 v1.7.22: 全软件文本可划选复制 (聊天汽泡/结果框改只读可选 Text, 列表加 Ctrl+C)。 v1.7.23: 审查整改 — 补 _VOICE_ASR_MODELS 修设置页崩溃 (P0), 设置页故障隔离, 三个结果框恢复可编辑。 v1.7.24: 转写模型最终修复 — 分工模型不受聊天档案否决, 且须通过转写体检才采纳, 残留聊天模型自动回落面板模型。 v1.7.25: 浮动窗按内容定尺寸 — 划词 AI 改可滚动内容区 (不再固定 480 裁候选), 复制即译/迷你翻译改 CJK 断行 + 真实折行定高, 迷你翻译新增 AI 智能回复。 v1.7.26: 全量审查整改 — 修复截图翻译对照窗「AI 智能回复」按钮点击 NameError (orig_txt 作用域), 清理 _fit_window_to_content 死赋值。 v1.7.27: Showcase/HIG 落地 — 二进制设置开关全量一致化 (新增 SwitchCard 卡片底变体; 剪贴板顺序粘贴两项、下载两项、AI 自动切换、对照翻译共 6 处由旧复选框/无样式改 iOS 开关; 全选/逐项勾选等选择型复选框保留), 三处硬编码状态色收编语义令牌 (深色下对比度达标), 启动页白底改 UI_SURFACE 跟随主题。 v1.7.28: 图标统一整改 — 彩色 emoji 图标清零 (迷你翻译 🌐/AI 建议行 🖼✍/项目对话框 📁/附件条 📄/角色指示 🎭 全部换 Lucide 同名图标, 气泡内容里的 emoji 前缀改 [图片]/[文件] 文字标记), ⇄ 五处换新渲染的 Lucide arrow-right-left master (新增 _LUCIDE_B64 条目), 日历 ‹› 换 Lucide chevron (hover 换 accent 图), 快速粘贴 ◆ 换 •; ✕/✓/⚠/● 等单色文字符号保留 (状态语义, 非图标)。 v1.7.29: 全面整改 (同一套设计系统复查) — 日历周末/节日红收编 UI_DANGER (深色下达标), AI 气泡动作图标默认灰收编 UI_MUTED (含输入区 + 圆钮), 图库文件名标签裸字体 ("",8) 改 _ui_font(8), 纯字形按钮换 Lucide (迷你窗 ↑↓ -> arrow-up/down, 项目 ＋ -> plus, 新增 3 个 masters); 领域色不动 (各国国旗/截图标注调色板/放大镜读数), #FF00FE 透明魔法色与图片预览深色底是机制/观看设计不动。
+VERSION = "1.7.30"  # v1.7.19: 全功能默认简体中文 (用户定版): AI 聊天注入全局语言规则 _AI_LANG_DIRECTIVE (两条发送路径), 内置「通用助手」预设、自动标题、上下文摘要、智能回复 (截图/文字)、划词 AI 五动作、看图翻译与 F4 视觉翻译的含糊「中文」一律钉简体; 翻译类目标语言本已默认简体 (v1.7.9 迁移)。初始窗口改小 (用户要求): 默认屏幕 1/2 宽 x 2/3 高 (v1.7.16 的 80%/85% 应用户反馈改回), 内容需求更大仍防裁切。 AI 智能回复候选行「复制原文/复制译文」位置互换 (用户要求: 原文在左、译文在右, 三处候选渲染同改)。 主界面改可滚动 (body 内套 Canvas, 滚轮 bind_all 同设置面板款), 初始高度 2/3 落地。 三处实测修复: 截图翻译 AI 回复改走文字通道 (双语恢复); 迷你翻译「复制双语」改「复制原文」; 划词 AI 修 FocusOut 误杀 (按钮点不动) 并新增「智能回复」动作。 划词 AI 弹窗右上角加手动关闭 ✕。 截图翻译 AI 回复改混合通道 (截图+OCR 原文锚定提示词)。 划词 AI 加常驻「复制」按钮 (有结果复制结果, 无结果复制原文)。 v1.7.20: 语音转写模型体检 — 聊天/看图模型被误选作转写模型时发送前拦截并给人话提示, 1213 错误同步翻译。 v1.7.21: 转写模型保存同步分工模型 (RouteSttModel), 裸名点选也落盘 — 修面板改模型不生效。 v1.7.22: 全软件文本可划选复制 (聊天汽泡/结果框改只读可选 Text, 列表加 Ctrl+C)。 v1.7.23: 审查整改 — 补 _VOICE_ASR_MODELS 修设置页崩溃 (P0), 设置页故障隔离, 三个结果框恢复可编辑。 v1.7.24: 转写模型最终修复 — 分工模型不受聊天档案否决, 且须通过转写体检才采纳, 残留聊天模型自动回落面板模型。 v1.7.25: 浮动窗按内容定尺寸 — 划词 AI 改可滚动内容区 (不再固定 480 裁候选), 复制即译/迷你翻译改 CJK 断行 + 真实折行定高, 迷你翻译新增 AI 智能回复。 v1.7.26: 全量审查整改 — 修复截图翻译对照窗「AI 智能回复」按钮点击 NameError (orig_txt 作用域), 清理 _fit_window_to_content 死赋值。 v1.7.27: Showcase/HIG 落地 — 二进制设置开关全量一致化 (新增 SwitchCard 卡片底变体; 剪贴板顺序粘贴两项、下载两项、AI 自动切换、对照翻译共 6 处由旧复选框/无样式改 iOS 开关; 全选/逐项勾选等选择型复选框保留), 三处硬编码状态色收编语义令牌 (深色下对比度达标), 启动页白底改 UI_SURFACE 跟随主题。 v1.7.28: 图标统一整改 — 彩色 emoji 图标清零 (迷你翻译 🌐/AI 建议行 🖼✍/项目对话框 📁/附件条 📄/角色指示 🎭 全部换 Lucide 同名图标, 气泡内容里的 emoji 前缀改 [图片]/[文件] 文字标记), ⇄ 五处换新渲染的 Lucide arrow-right-left master (新增 _LUCIDE_B64 条目), 日历 ‹› 换 Lucide chevron (hover 换 accent 图), 快速粘贴 ◆ 换 •; ✕/✓/⚠/● 等单色文字符号保留 (状态语义, 非图标)。 v1.7.29: 全面整改 (同一套设计系统复查) — 日历周末/节日红收编 UI_DANGER (深色下达标), AI 气泡动作图标默认灰收编 UI_MUTED (含输入区 + 圆钮), 图库文件名标签裸字体 ("",8) 改 _ui_font(8), 纯字形按钮换 Lucide (迷你窗 ↑↓ -> arrow-up/down, 项目 ＋ -> plus, 新增 3 个 masters); 领域色不动 (各国国旗/截图标注调色板/放大镜读数), #FF00FE 透明魔法色与图片预览深色底是机制/观看设计不动。 v1.7.30: AI 面板自适应宽度 — 头部模型下拉 (原固定 30 字符宽, 是面板最小宽度的主因) 改为最小 16 字符 + 在右侧链接之后最后 pack 并 fill/expand 吃剩余空间; 默认 960 窗口下发送按钮不再被裁, 宽窗下下拉自动变宽显示全模型名; 输入框画布内嵌窗初始宽 380 同步改小 (它把画布请求宽度撑到约 560, 是第二个顶出源, 实测定位)。
 # v1.4.20: 瘦身版, 功能零变化 — 打包侧剔除未用组件 (cv2 视频插件/级联数据、numpy 测试集、onnxruntime 的 transformers/tools/quantization/datasets/backend), 已模拟验证删除后 OCR 中英文识别正常
 # v1.4.19: ①AI 面板侧边栏去掉「AI 功能」快捷入口组 (功能本体全保留) ②修复 v1.4.18 的 F4 截图翻译主流程 (_translate_lines 误标 @staticmethod 致后台线程静默失败) ③记录上限改硬线 (全锁定时不再突破 2000) ④截图翻译目标语言扩到 13 种 ⑤内嵌微型浏览器 (WebView2 子进程收编: 谷歌翻译主页/书签栏前 8+书签管理/浏览历史/清除数据/页面缩放/下载说明) ⑥文本翻译面板 (打字停笔 350ms 自动翻译, 无缓存每次实时译) + 工具栏按序重排为两行并配线条图标 ⑦品牌头重排 (系统设置移左上挨着 KIVO, 副标题「多功能工作台」居中, 右上留空) + 软件图标换 Jane 的樱花小女孩原图 ⑧窗口最小高度解锁 (最大化/缩放恢复正常) ⑨全界面双语化补齐 (约 330 条文案入语言文件, 英文模式复检残留中文 0 条) + 第八轮深查 (线程/网络/浏览器生命周期/热键英文保存往返全过)
 # v1.4.18: ①截图翻译修复 (OCR 碎片合并+整段翻译, 结果窗改纯文本) ②翻译结果窗内嵌 AI 智能回复 ③AI/热键/翻译设置全并入系统设置 ④AI 功能改内嵌面板+豆包式侧边栏+最近对话存档 (圆角气泡) ⑤主窗口简约重设计 (方角) ⑥货币汇率 ⑦计算器 ⑧常用语库面板化+序号 ⑨世界时间 (全球城市自选+当地天气) ⑩无水印下载 (FB/IG/小红书等, 保存位置可每次询问或固定) ⑪历史截图保存设置 (张数/不保存, 含 GIF) ⑫移除网络搜索 ⑬三轮深查整改: AI 回复防串话/时钟计时链/天气失败重试/设置窗滚轮隔离/下载实际文件名/汇率过期刷新/AI 回复增量渲染 (320ms→24ms)/单实例保护/单对话存档封顶 200 条
@@ -10994,8 +10994,9 @@ try {
             self.cfg.set("AI", "RouteChatModel", model_id)
             self.save_config()
             self.status.set(self.t("ai_model_switched", "AI 聊天模型已切换: ") + chat_model_var.get())
-        chat_model_box = ttk.Combobox(head, textvariable=chat_model_var, width=30, state="readonly")
-        chat_model_box.pack(side="left", padx=(8, 4))
+        chat_model_box = ttk.Combobox(head, textvariable=chat_model_var, width=16, state="readonly")
+        # v1.7.30: 这里先不 pack — 等 head 右侧链接 pack 完后再 pack 并 expand (见链接下方),
+        # 让下拉吃剩余宽度: 窗口窄时它自动变窄, 不再把整个 AI 面板顶出屏幕裁掉发送按钮。
         chat_model_box.bind("<<ComboboxSelected>>", switch_chat_model)
         refresh_chat_models()
         self._refresh_chat_models = refresh_chat_models  # _show_ai_panel 每次打开时刷新: 设置里新增/改动的模型立即同步到顶栏下拉, 不用重启 (v1.7.10 用户真机反馈)
@@ -11460,6 +11461,7 @@ try {
         link(head, self.t("ai_mem_open", "记忆"), lambda: self._open_ai_memory_window()).pack(side="right", padx=(0, 14))
         link(head, self.t("ai_clear", "清空对话"), clear).pack(side="right")
         link(head, self.t("cmn_back", "返回"), lambda: self._show_main_view()).pack(side="right", padx=(0, 14))
+        chat_model_box.pack(side="left", fill="x", expand=True, padx=(8, 4))  # v1.7.30: 最后 pack, 宽度随窗口自适应
         # ---- 附件条 (仿 GPT): 截图/选图/文本文件先挂在这里, 发送时跟问题一起走; 平时藏着 ----
         attach = {"kind": None, "img": None, "images": [], "name": "", "text": "", "photo": None}
         self._chat_attach_state = attach
@@ -11622,12 +11624,12 @@ try {
             ]
             self._popup_menu(plus_cv.winfo_rootx(), plus_cv.winfo_rooty(), items, above=True)
         plus_cv.bind("<Button-1>", popup_plus)
-        inbox = tk.Canvas(brow, height=76, highlightthickness=0, background=CHAT_BG)
+        inbox = tk.Canvas(brow, width=60, height=76, highlightthickness=0, background=CHAT_BG)
         inbox.pack(side="left", fill="x", expand=True)
         inp = tk.Text(inbox, height=3, width=12, wrap="word", font=self._ui_font(11), background=BUB_AI, foreground=self.UI_TEXT,
                       relief="flat", borderwidth=0, highlightthickness=0, padx=4, pady=2, insertbackground=self.UI_ACCENT)
         self._ai_input = inp
-        inp_win = inbox.create_window(13, 9, anchor="nw", window=inp, width=380, height=58)
+        inp_win = inbox.create_window(13, 9, anchor="nw", window=inp, width=60, height=58)  # v1.7.30: 初始宽改小 (原 380 会把画布请求宽度撑到 ~560, 窄窗顶出发送按钮); draw_inbox 按实际宽重设
         def draw_inbox(_e=None):
             wdt = inbox.winfo_width()
             if wdt < 60: return
